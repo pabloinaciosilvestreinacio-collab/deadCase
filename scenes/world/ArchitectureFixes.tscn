@@ -1,0 +1,350 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/Door.tscn" id="1_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/rusty_metal_02_diff_1k.jpg" id="tex_roof"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/rusty_metal_02_nor_gl_1k.jpg" id="tex_roof_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_diff_1k.jpg" id="tex_trim"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_nor_gl_1k.jpg" id="tex_trim_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/aged_concrete.png" id="tex_concrete"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_shell"]
+size = Vector3(1, 1, 1)
+[sub_resource type="BoxShape3D" id="BoxShape_shell"]
+size = Vector3(1, 1, 1)
+[sub_resource type="StandardMaterial3D" id="RoofMaterial"]
+albedo_color = Color(0.74, 0.76, 0.73, 1)
+albedo_texture = ExtResource("tex_concrete")
+uv1_scale = Vector3(2, 2, 2)
+metallic = 0.05
+roughness = 0.92
+[sub_resource type="StandardMaterial3D" id="RoofSheetMaterial"]
+albedo_color = Color(0.76, 0.78, 0.75, 1)
+albedo_texture = ExtResource("tex_roof")
+normal_enabled = true
+normal_texture = ExtResource("tex_roof_nor")
+uv1_scale = Vector3(3, 3, 3)
+metallic = 0.34
+roughness = 0.82
+[sub_resource type="StandardMaterial3D" id="TrimMaterial"]
+albedo_color = Color(0.78, 0.68, 0.56, 1)
+albedo_texture = ExtResource("tex_trim")
+normal_enabled = true
+normal_texture = ExtResource("tex_trim_nor")
+uv1_scale = Vector3(2, 2, 2)
+roughness = 0.92
+[sub_resource type="StandardMaterial3D" id="GlassMaterial"]
+albedo_color = Color(0.12, 0.20, 0.22, 1)
+metallic = 0.2
+roughness = 0.18
+[sub_resource type="StandardMaterial3D" id="WarningMaterial"]
+albedo_color = Color(0.18, 0.19, 0.17, 1)
+metallic = 0.1
+roughness = 0.65
+[sub_resource type="BoxMesh" id="BoxMesh_Window"]
+size = Vector3(1, 1, 1)
+
+[node name="ArchitectureFixes" type="Node3D"]
+
+; Covered roofs over the four existing building footprints.
+[node name="Roof_Reception" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.30, 14)
+scale = Vector3(16.55, 0.36, 12.55)
+[node name="Mesh" type="MeshInstance3D" parent="Roof_Reception"]
+visible = false
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_Reception"]
+shape = SubResource("BoxShape_shell")
+
+[node name="Roof_Cabana07" type="StaticBody3D" parent="."]
+position = Vector3(-20, 3.30, 0)
+scale = Vector3(12.55, 0.36, 10.55)
+[node name="Mesh" type="MeshInstance3D" parent="Roof_Cabana07"]
+visible = false
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_Cabana07"]
+shape = SubResource("BoxShape_shell")
+
+[node name="Roof_Storage" type="StaticBody3D" parent="."]
+position = Vector3(18, 3.30, 0)
+scale = Vector3(12.55, 0.36, 10.55)
+[node name="Mesh" type="MeshInstance3D" parent="Roof_Storage"]
+visible = false
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_Storage"]
+shape = SubResource("BoxShape_shell")
+
+[node name="Roof_Infirmary" type="StaticBody3D" parent="."]
+position = Vector3(20, 3.30, -20)
+scale = Vector3(16.55, 0.36, 12.55)
+[node name="Mesh" type="MeshInstance3D" parent="Roof_Infirmary"]
+visible = false
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_Infirmary"]
+shape = SubResource("BoxShape_shell")
+
+; Generator building: closed room with a 3 m entrance on the south side.
+[node name="GeneratorRoom_Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.07, -30)
+scale = Vector3(14.2, 0.18, 12.2)
+[node name="Mesh" type="MeshInstance3D" parent="GeneratorRoom_Floor"]
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorRoom_Floor"]
+shape = SubResource("BoxShape_shell")
+
+[node name="GeneratorRoom_BackWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.60, -36.05)
+scale = Vector3(14.2, 3.2, 0.28)
+[node name="Mesh" type="MeshInstance3D" parent="GeneratorRoom_BackWall"]
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorRoom_BackWall"]
+shape = SubResource("BoxShape_shell")
+
+[node name="GeneratorRoom_LeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-7.05, 1.60, -30)
+scale = Vector3(0.28, 3.2, 12.2)
+[node name="Mesh" type="MeshInstance3D" parent="GeneratorRoom_LeftWall"]
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorRoom_LeftWall"]
+shape = SubResource("BoxShape_shell")
+
+[node name="GeneratorRoom_RightWall" type="StaticBody3D" parent="."]
+position = Vector3(7.05, 1.60, -30)
+scale = Vector3(0.28, 3.2, 12.2)
+[node name="Mesh" type="MeshInstance3D" parent="GeneratorRoom_RightWall"]
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorRoom_RightWall"]
+shape = SubResource("BoxShape_shell")
+
+[node name="GeneratorRoom_FrontLeft" type="StaticBody3D" parent="."]
+position = Vector3(-4.10, 1.60, -23.95)
+scale = Vector3(6.0, 3.2, 0.28)
+[node name="Mesh" type="MeshInstance3D" parent="GeneratorRoom_FrontLeft"]
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorRoom_FrontLeft"]
+shape = SubResource("BoxShape_shell")
+
+[node name="GeneratorRoom_FrontRight" type="StaticBody3D" parent="."]
+position = Vector3(4.10, 1.60, -23.95)
+scale = Vector3(6.0, 3.2, 0.28)
+[node name="Mesh" type="MeshInstance3D" parent="GeneratorRoom_FrontRight"]
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratorRoom_FrontRight"]
+shape = SubResource("BoxShape_shell")
+
+[node name="Roof_GeneratorRoom" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.30, -30)
+scale = Vector3(14.55, 0.36, 12.55)
+[node name="Mesh" type="MeshInstance3D" parent="Roof_GeneratorRoom"]
+visible = false
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofMaterial")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof_GeneratorRoom"]
+shape = SubResource("BoxShape_shell")
+
+[node name="Door_GeneratorRoom" parent="." instance=ExtResource("1_door")]
+position = Vector3(0, 0, -23.80)
+display_name = "porta da sala do gerador"
+open_angle_degrees = 105.0
+
+[node name="GeneratorAccessPath" type="MeshInstance3D" parent="."]
+position = Vector3(6.0, 0.025, -24.4)
+rotation = Vector3(0, 0.40, 0)
+scale = Vector3(12.0, 0.05, 4.4)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("WarningMaterial")
+
+; Interior practical lights; they illuminate the covered rooms.
+[node name="Light_Reception" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.70, 14)
+light_color = Color(1.0, 0.78, 0.56, 1)
+light_energy = 0.75
+omni_range = 10.0
+shadow_enabled = false
+[node name="Light_Cabana" type="OmniLight3D" parent="."]
+position = Vector3(-20, 2.65, 0)
+light_color = Color(1.0, 0.76, 0.54, 1)
+light_energy = 0.7
+omni_range = 8.0
+shadow_enabled = false
+[node name="Light_Storage" type="OmniLight3D" parent="."]
+position = Vector3(18, 2.65, 0)
+light_color = Color(1.0, 0.78, 0.60, 1)
+light_energy = 0.8
+omni_range = 8.5
+shadow_enabled = false
+[node name="Light_Infirmary" type="OmniLight3D" parent="."]
+position = Vector3(20, 2.65, -20)
+light_color = Color(0.77, 0.85, 0.80, 1)
+light_energy = 0.85
+omni_range = 10.0
+shadow_enabled = false
+[node name="Light_Generator" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.65, -30)
+light_color = Color(1.0, 0.72, 0.42, 1)
+light_energy = 1.05
+omni_range = 9.5
+shadow_enabled = false
+
+; Physical wooden/metal sector plaques above each entrance.
+[node name="Plaque_Reception" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.86, 20.22)
+scale = Vector3(2.2, 0.44, 0.08)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="Sign_Reception" type="Label3D" parent="."]
+position = Vector3(0, 2.86, 20.28)
+text = "RECEPÇÃO"
+font_size = 38
+pixel_size = 0.0055
+outline_size = 6
+modulate = Color(0.96, 0.88, 0.70, 1)
+
+[node name="Plaque_Cabana" type="MeshInstance3D" parent="."]
+position = Vector3(-20, 2.86, 5.22)
+scale = Vector3(2.2, 0.44, 0.08)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="Sign_Cabana" type="Label3D" parent="."]
+position = Vector3(-20, 2.86, 5.28)
+text = "CABANA 07"
+font_size = 38
+pixel_size = 0.0055
+outline_size = 6
+modulate = Color(0.96, 0.88, 0.70, 1)
+
+[node name="Plaque_Storage" type="MeshInstance3D" parent="."]
+position = Vector3(18, 2.86, 5.22)
+scale = Vector3(2.2, 0.44, 0.08)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="Sign_Storage" type="Label3D" parent="."]
+position = Vector3(18, 2.86, 5.28)
+text = "DEPÓSITO"
+font_size = 38
+pixel_size = 0.0055
+outline_size = 6
+modulate = Color(0.96, 0.88, 0.70, 1)
+
+[node name="Plaque_Infirmary" type="MeshInstance3D" parent="."]
+position = Vector3(20, 2.86, -13.78)
+scale = Vector3(2.4, 0.44, 0.08)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="Sign_Infirmary" type="Label3D" parent="."]
+position = Vector3(20, 2.86, -13.72)
+text = "ENFERMARIA"
+font_size = 36
+pixel_size = 0.0055
+outline_size = 6
+modulate = Color(0.84, 0.94, 0.88, 1)
+
+[node name="Plaque_Generator" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.86, -23.78)
+scale = Vector3(2.9, 0.44, 0.08)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="Sign_Generator" type="Label3D" parent="."]
+position = Vector3(0, 2.86, -23.72)
+text = "SALA DO GERADOR"
+font_size = 34
+pixel_size = 0.0052
+outline_size = 6
+modulate = Color(0.98, 0.78, 0.48, 1)
+
+
+[node name="RoofPanel_Reception_Left" type="MeshInstance3D" parent="."]
+position = Vector3(-4.05, 3.84, 14)
+rotation = Vector3(0, 0, 0.145)
+scale = Vector3(8.25, 0.18, 12.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Reception_Right" type="MeshInstance3D" parent="."]
+position = Vector3(4.05, 3.84, 14)
+rotation = Vector3(0, 0, -0.145)
+scale = Vector3(8.25, 0.18, 12.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Cabana_Left" type="MeshInstance3D" parent="."]
+position = Vector3(-23.05, 3.82, 0)
+rotation = Vector3(0, 0, 0.205)
+scale = Vector3(6.25, 0.18, 10.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Cabana_Right" type="MeshInstance3D" parent="."]
+position = Vector3(-16.95, 3.82, 0)
+rotation = Vector3(0, 0, -0.205)
+scale = Vector3(6.25, 0.18, 10.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Storage_Left" type="MeshInstance3D" parent="."]
+position = Vector3(14.95, 3.82, 0)
+rotation = Vector3(0, 0, 0.205)
+scale = Vector3(6.25, 0.18, 10.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Storage_Right" type="MeshInstance3D" parent="."]
+position = Vector3(21.05, 3.82, 0)
+rotation = Vector3(0, 0, -0.205)
+scale = Vector3(6.25, 0.18, 10.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Infirmary_Left" type="MeshInstance3D" parent="."]
+position = Vector3(15.95, 3.84, -20)
+rotation = Vector3(0, 0, 0.145)
+scale = Vector3(8.25, 0.18, 12.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Infirmary_Right" type="MeshInstance3D" parent="."]
+position = Vector3(24.05, 3.84, -20)
+rotation = Vector3(0, 0, -0.145)
+scale = Vector3(8.25, 0.18, 12.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Generator_Left" type="MeshInstance3D" parent="."]
+position = Vector3(-3.55, 3.84, -30)
+rotation = Vector3(0, 0, 0.165)
+scale = Vector3(7.25, 0.18, 12.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+[node name="RoofPanel_Generator_Right" type="MeshInstance3D" parent="."]
+position = Vector3(3.55, 3.84, -30)
+rotation = Vector3(0, 0, -0.165)
+scale = Vector3(7.25, 0.18, 12.75)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("RoofSheetMaterial")
+
+[node name="ReceptionRoofBeam_Front" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.31, 20.12)
+scale = Vector3(16.7, 0.22, 0.22)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="CabinRoofBeam_Front" type="MeshInstance3D" parent="."]
+position = Vector3(-20, 3.31, 5.12)
+scale = Vector3(12.7, 0.22, 0.22)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="StorageRoofBeam_Front" type="MeshInstance3D" parent="."]
+position = Vector3(18, 3.31, 5.12)
+scale = Vector3(12.7, 0.22, 0.22)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="InfirmaryRoofBeam_Front" type="MeshInstance3D" parent="."]
+position = Vector3(20, 3.31, -13.88)
+scale = Vector3(16.7, 0.22, 0.22)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")
+[node name="GeneratorRoofBeam_Front" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.31, -23.88)
+scale = Vector3(14.7, 0.22, 0.22)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("TrimMaterial")

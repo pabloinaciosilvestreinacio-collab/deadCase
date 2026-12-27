@@ -1,0 +1,174 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/actor.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_actor"]
+radius = 0.50
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_Shirt"]
+albedo_color = Color(0.24, 0.31, 0.28, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Apron"]
+albedo_color = Color(0.14, 0.16, 0.17, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Pants"]
+albedo_color = Color(0.12, 0.13, 0.14, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_Skin"]
+albedo_color = Color(0.62, 0.50, 0.41, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Hair"]
+albedo_color = Color(0.14, 0.10, 0.08, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="Mat_Tag"]
+albedo_color = Color(0.84, 0.72, 0.34, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_Torso"]
+size = Vector3(0.45, 0.58, 0.25)
+
+[sub_resource type="BoxMesh" id="Mesh_Vest"]
+size = Vector3(0.47, 0.46, 0.27)
+
+[sub_resource type="BoxMesh" id="Mesh_Pelvis"]
+size = Vector3(0.40, 0.20, 0.23)
+
+[sub_resource type="BoxMesh" id="Mesh_Tag"]
+size = Vector3(0.10, 0.055, 0.02)
+
+[sub_resource type="CylinderMesh" id="Mesh_Neck"]
+top_radius = 0.072
+bottom_radius = 0.085
+height = 0.14
+
+[sub_resource type="SphereMesh" id="Mesh_Head"]
+radius = 0.145
+height = 0.30
+
+[sub_resource type="CapsuleMesh" id="Mesh_Limb"]
+radius = 0.075
+height = 0.42
+
+[sub_resource type="BoxMesh" id="Mesh_Shoe"]
+size = Vector3(0.13, 0.11, 0.25)
+
+[node name="Actor" type="Area3D" groups=["interactables"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_actor")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Pelvis" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 0.87, 0)
+mesh = SubResource("Mesh_Pelvis")
+material_override = SubResource("Mat_Pants")
+
+[node name="Body" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.24, 0)
+mesh = SubResource("Mesh_Torso")
+material_override = SubResource("Mat_Shirt")
+
+[node name="Vest" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.24, 0)
+mesh = SubResource("Mesh_Vest")
+material_override = SubResource("Mat_Apron")
+
+[node name="NameTag" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.12, 1.35, -0.145)
+mesh = SubResource("Mesh_Tag")
+material_override = SubResource("Mat_Tag")
+
+[node name="Neck" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.56, 0)
+mesh = SubResource("Mesh_Neck")
+material_override = SubResource("Mat_Skin")
+
+[node name="Head" type="Node3D" parent="Visual"]
+position = Vector3(0, 1.71, 0)
+
+[node name="Skull" type="MeshInstance3D" parent="Visual/Head"]
+mesh = SubResource("Mesh_Head")
+material_override = SubResource("Mat_Skin")
+
+[node name="Hair" type="MeshInstance3D" parent="Visual/Head"]
+position = Vector3(0, 0.075, 0.025)
+scale = Vector3(1.04, 0.78, 1.06)
+mesh = SubResource("Mesh_Head")
+material_override = SubResource("Mat_Hair")
+
+[node name="LeftArm" type="Node3D" parent="Visual"]
+position = Vector3(-0.29, 1.43, 0)
+
+[node name="Upper" type="MeshInstance3D" parent="Visual/LeftArm"]
+position = Vector3(0, -0.18, 0)
+mesh = SubResource("Mesh_Limb")
+material_override = SubResource("Mat_Shirt")
+
+[node name="Hand" type="MeshInstance3D" parent="Visual/LeftArm"]
+position = Vector3(0, -0.45, -0.02)
+scale = Vector3(0.45, 0.45, 0.45)
+mesh = SubResource("Mesh_Head")
+material_override = SubResource("Mat_Skin")
+
+[node name="RightArm" type="Node3D" parent="Visual"]
+position = Vector3(0.29, 1.43, 0)
+
+[node name="Upper" type="MeshInstance3D" parent="Visual/RightArm"]
+position = Vector3(0, -0.18, 0)
+mesh = SubResource("Mesh_Limb")
+material_override = SubResource("Mat_Shirt")
+
+[node name="Hand" type="MeshInstance3D" parent="Visual/RightArm"]
+position = Vector3(0, -0.45, -0.02)
+scale = Vector3(0.45, 0.45, 0.45)
+mesh = SubResource("Mesh_Head")
+material_override = SubResource("Mat_Skin")
+
+[node name="LeftLeg" type="Node3D" parent="Visual"]
+position = Vector3(-0.125, 0.80, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Visual/LeftLeg"]
+position = Vector3(0, -0.22, 0)
+mesh = SubResource("Mesh_Limb")
+material_override = SubResource("Mat_Pants")
+
+[node name="Shin" type="MeshInstance3D" parent="Visual/LeftLeg"]
+position = Vector3(0, -0.54, 0)
+scale = Vector3(0.88, 0.92, 0.88)
+mesh = SubResource("Mesh_Limb")
+material_override = SubResource("Mat_Pants")
+
+[node name="Shoe" type="MeshInstance3D" parent="Visual/LeftLeg"]
+position = Vector3(0, -0.74, -0.04)
+mesh = SubResource("Mesh_Shoe")
+material_override = SubResource("Mat_Apron")
+
+[node name="RightLeg" type="Node3D" parent="Visual"]
+position = Vector3(0.125, 0.80, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Visual/RightLeg"]
+position = Vector3(0, -0.22, 0)
+mesh = SubResource("Mesh_Limb")
+material_override = SubResource("Mat_Pants")
+
+[node name="Shin" type="MeshInstance3D" parent="Visual/RightLeg"]
+position = Vector3(0, -0.54, 0)
+scale = Vector3(0.88, 0.92, 0.88)
+mesh = SubResource("Mesh_Limb")
+material_override = SubResource("Mat_Pants")
+
+[node name="Shoe" type="MeshInstance3D" parent="Visual/RightLeg"]
+position = Vector3(0, -0.74, -0.04)
+mesh = SubResource("Mesh_Shoe")
+material_override = SubResource("Mat_Apron")

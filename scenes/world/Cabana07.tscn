@@ -1,0 +1,1550 @@
+[gd_scene load_steps=179 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/Interactable.tscn" id="1_interactable"]
+[ext_resource type="PackedScene" path="res://scenes/props/Door.tscn" id="2_door"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Actor.tscn" id="3_actor"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Infected.tscn" id="4_infected"]
+[ext_resource type="PackedScene" path="res://scenes/props/Tree.tscn" id="5_tree"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/forest_ground_06_diff_1k.jpg" id="tex_ground"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/forest_ground_06_nor_gl_1k.jpg" id="tex_ground_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/aged_concrete.png" id="tex_concrete"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_diff_1k.jpg" id="tex_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_nor_gl_1k.jpg" id="tex_wood_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/rusty_metal_02_diff_1k.jpg" id="tex_metal"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/rusty_metal_02_nor_gl_1k.jpg" id="tex_metal_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/medical_tile.png" id="tex_medical"]
+[ext_resource type="Texture2D" path="res://assets/textures/old_paper.png" id="tex_paper"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/mud_forest_diff_1k.jpg" id="tex_gravel"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/mud_forest_nor_gl_1k.jpg" id="tex_gravel_nor"]
+[ext_resource type="PackedScene" path="res://scenes/world/ArchitectureFixes.tscn" id="6_architecture"]
+[ext_resource type="PackedScene" path="res://scenes/world/ModelEnhancements.tscn" id="7_models"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ground"]
+albedo_color = Color(0.32, 0.36, 0.30, 1)
+albedo_texture = ExtResource("tex_ground")
+normal_enabled = true
+normal_texture = ExtResource("tex_ground_nor")
+uv1_scale = Vector3(24, 20, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.30, 0.28, 0.25, 1)
+albedo_texture = ExtResource("tex_concrete")
+uv1_scale = Vector3(4, 4, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wall"]
+albedo_color = Color(0.36, 0.33, 0.29, 1)
+albedo_texture = ExtResource("tex_wood")
+normal_enabled = true
+normal_texture = ExtResource("tex_wood_nor")
+uv1_scale = Vector3(3, 2, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.45, 0.36, 0.28, 1)
+albedo_texture = ExtResource("tex_wood")
+normal_enabled = true
+normal_texture = ExtResource("tex_wood_nor")
+uv1_scale = Vector3(2, 2, 1)
+roughness = 0.90
+
+[sub_resource type="StandardMaterial3D" id="Mat_Metal"]
+albedo_color = Color(0.42, 0.45, 0.44, 1)
+albedo_texture = ExtResource("tex_metal")
+normal_enabled = true
+normal_texture = ExtResource("tex_metal_nor")
+uv1_scale = Vector3(2, 2, 1)
+metallic = 0.42
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Mat_Furniture"]
+albedo_color = Color(0.31, 0.24, 0.17, 1)
+albedo_texture = ExtResource("tex_wood")
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Paper"]
+albedo_color = Color(0.72, 0.69, 0.58, 1)
+albedo_texture = ExtResource("tex_paper")
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Medical"]
+albedo_color = Color(0.63, 0.68, 0.63, 1)
+albedo_texture = ExtResource("tex_medical")
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Red"]
+albedo_color = Color(0.38, 0.075, 0.055, 1)
+albedo_texture = ExtResource("tex_metal")
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Yellow"]
+albedo_color = Color(0.68, 0.48, 0.11, 1)
+albedo_texture = ExtResource("tex_metal")
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Glass"]
+albedo_color = Color(0.10, 0.16, 0.18, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Road"]
+albedo_color = Color(0.36, 0.33, 0.29, 1)
+albedo_texture = ExtResource("tex_gravel")
+normal_enabled = true
+normal_texture = ExtResource("tex_gravel_nor")
+uv1_scale = Vector3(8, 3, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_Fence"]
+albedo_color = Color(0.18, 0.18, 0.16, 1)
+albedo_texture = ExtResource("tex_wood")
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="Mesh_Document"]
+size = Vector3(0.48, 0.035, 0.34)
+
+[sub_resource type="CylinderMesh" id="Mesh_Item"]
+top_radius = 0.12
+bottom_radius = 0.15
+height = 0.32
+
+[sub_resource type="BoxMesh" id="Mesh_Generator"]
+size = Vector3(1.35, 1.0, 0.85)
+
+[sub_resource type="BoxMesh" id="Mesh_Extraction"]
+size = Vector3(1.0, 0.12, 1.0)
+
+[sub_resource type="BoxMesh" id="BM_1_Terrain"]
+size = Vector3(120.000, 0.560, 100.000)
+
+[sub_resource type="BoxShape3D" id="BS_1_Terrain"]
+size = Vector3(120.000, 0.560, 100.000)
+
+[sub_resource type="BoxMesh" id="BM_2_Boundary_North"]
+size = Vector3(120.000, 3.600, 1.200)
+
+[sub_resource type="BoxShape3D" id="BS_2_Boundary_North"]
+size = Vector3(120.000, 3.600, 1.200)
+
+[sub_resource type="BoxMesh" id="BM_3_Boundary_South"]
+size = Vector3(120.000, 3.600, 1.200)
+
+[sub_resource type="BoxShape3D" id="BS_3_Boundary_South"]
+size = Vector3(120.000, 3.600, 1.200)
+
+[sub_resource type="BoxMesh" id="BM_4_Boundary_West"]
+size = Vector3(1.200, 3.600, 100.000)
+
+[sub_resource type="BoxShape3D" id="BS_4_Boundary_West"]
+size = Vector3(1.200, 3.600, 100.000)
+
+[sub_resource type="BoxMesh" id="BM_5_Boundary_East"]
+size = Vector3(1.200, 3.600, 100.000)
+
+[sub_resource type="BoxShape3D" id="BS_5_Boundary_East"]
+size = Vector3(1.200, 3.600, 100.000)
+
+[sub_resource type="BoxMesh" id="BM_6_MainRoad"]
+size = Vector3(8.000, 0.025, 18.000)
+
+[sub_resource type="BoxMesh" id="BM_7_Path_Reception_Cabin"]
+size = Vector3(22.000, 0.025, 3.600)
+
+[sub_resource type="BoxMesh" id="BM_8_Path_Reception_Storage"]
+size = Vector3(20.000, 0.025, 3.600)
+
+[sub_resource type="BoxMesh" id="BM_9_Path_Storage_Infirmary"]
+size = Vector3(3.600, 0.025, 20.000)
+
+[sub_resource type="BoxMesh" id="BM_10_Path_Infirmary_Generator"]
+size = Vector3(20.000, 0.025, 3.600)
+
+[sub_resource type="BoxMesh" id="BM_11_Path_Generator_Extraction"]
+size = Vector3(22.000, 0.025, 3.600)
+
+[sub_resource type="BoxMesh" id="BM_12_Reception_Floor"]
+size = Vector3(16.000, 0.016, 12.000)
+
+[sub_resource type="BoxMesh" id="BM_13_Reception_BackWall"]
+size = Vector3(16.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_13_Reception_BackWall"]
+size = Vector3(16.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_14_Reception_LeftWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxShape3D" id="BS_14_Reception_LeftWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxMesh" id="BM_15_Reception_RightWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxShape3D" id="BS_15_Reception_RightWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxMesh" id="BM_16_Reception_FrontWall_Left"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_16_Reception_FrontWall_Left"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_17_Reception_FrontWall_Right"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_17_Reception_FrontWall_Right"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_18_Cabana07_Floor"]
+size = Vector3(12.000, 0.016, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_19_Cabana07_BackWall"]
+size = Vector3(12.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_19_Cabana07_BackWall"]
+size = Vector3(12.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_20_Cabana07_LeftWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxShape3D" id="BS_20_Cabana07_LeftWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_21_Cabana07_RightWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxShape3D" id="BS_21_Cabana07_RightWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_22_Cabana07_FrontWall_Left"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_22_Cabana07_FrontWall_Left"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_23_Cabana07_FrontWall_Right"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_23_Cabana07_FrontWall_Right"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_24_Storage_Floor"]
+size = Vector3(12.000, 0.016, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_25_Storage_BackWall"]
+size = Vector3(12.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_25_Storage_BackWall"]
+size = Vector3(12.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_26_Storage_LeftWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxShape3D" id="BS_26_Storage_LeftWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_27_Storage_RightWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxShape3D" id="BS_27_Storage_RightWall"]
+size = Vector3(0.320, 3.200, 10.000)
+
+[sub_resource type="BoxMesh" id="BM_28_Storage_FrontWall_Left"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_28_Storage_FrontWall_Left"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_29_Storage_FrontWall_Right"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_29_Storage_FrontWall_Right"]
+size = Vector3(5.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_30_Infirmary_Floor"]
+size = Vector3(16.000, 0.016, 12.000)
+
+[sub_resource type="BoxMesh" id="BM_31_Infirmary_BackWall"]
+size = Vector3(16.000, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_31_Infirmary_BackWall"]
+size = Vector3(16.000, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_32_Infirmary_LeftWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxShape3D" id="BS_32_Infirmary_LeftWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxMesh" id="BM_33_Infirmary_RightWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxShape3D" id="BS_33_Infirmary_RightWall"]
+size = Vector3(0.320, 3.200, 12.000)
+
+[sub_resource type="BoxMesh" id="BM_34_Infirmary_FrontWall_Left"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_34_Infirmary_FrontWall_Left"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_35_Infirmary_FrontWall_Right"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_35_Infirmary_FrontWall_Right"]
+size = Vector3(6.900, 3.200, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_36_Reception_Counter"]
+size = Vector3(5.000, 1.050, 1.150)
+
+[sub_resource type="BoxShape3D" id="BS_36_Reception_Counter"]
+size = Vector3(5.000, 1.050, 1.150)
+
+[sub_resource type="BoxMesh" id="BM_37_Reception_CounterTop"]
+size = Vector3(5.150, 0.120, 1.250)
+
+[sub_resource type="BoxMesh" id="BM_38_CRT_Monitor"]
+size = Vector3(0.800, 0.620, 0.580)
+
+[sub_resource type="BoxMesh" id="BM_39_CRT_Screen"]
+size = Vector3(0.630, 0.430, 0.035)
+
+[sub_resource type="BoxMesh" id="BM_40_Landline_Phone"]
+size = Vector3(0.420, 0.180, 0.280)
+
+[sub_resource type="BoxMesh" id="BM_41_Reception_Radio"]
+size = Vector3(0.420, 0.200, 0.340)
+
+[sub_resource type="BoxMesh" id="BM_42_Filing_Cabinet"]
+size = Vector3(1.000, 2.000, 0.850)
+
+[sub_resource type="BoxShape3D" id="BS_42_Filing_Cabinet"]
+size = Vector3(1.000, 2.000, 0.850)
+
+[sub_resource type="BoxMesh" id="BM_43_Reception_Chair"]
+size = Vector3(0.750, 1.100, 0.750)
+
+[sub_resource type="BoxShape3D" id="BS_43_Reception_Chair"]
+size = Vector3(0.750, 1.100, 0.750)
+
+[sub_resource type="BoxMesh" id="BM_44_Reception_SideTable"]
+size = Vector3(1.200, 1.000, 0.900)
+
+[sub_resource type="BoxShape3D" id="BS_44_Reception_SideTable"]
+size = Vector3(1.200, 1.000, 0.900)
+
+[sub_resource type="BoxMesh" id="BM_45_Cabin_BedA_Base"]
+size = Vector3(3.200, 0.450, 1.400)
+
+[sub_resource type="BoxShape3D" id="BS_45_Cabin_BedA_Base"]
+size = Vector3(3.200, 0.450, 1.400)
+
+[sub_resource type="BoxMesh" id="BM_46_Cabin_BedA_Mattress"]
+size = Vector3(3.050, 0.180, 1.280)
+
+[sub_resource type="BoxMesh" id="BM_47_Cabin_BedB_Base"]
+size = Vector3(3.200, 0.450, 1.400)
+
+[sub_resource type="BoxShape3D" id="BS_47_Cabin_BedB_Base"]
+size = Vector3(3.200, 0.450, 1.400)
+
+[sub_resource type="BoxMesh" id="BM_48_Cabin_BedB_Mattress"]
+size = Vector3(3.050, 0.180, 1.280)
+
+[sub_resource type="BoxMesh" id="BM_49_Cabin_Wardrobe"]
+size = Vector3(1.400, 2.500, 1.000)
+
+[sub_resource type="BoxShape3D" id="BS_49_Cabin_Wardrobe"]
+size = Vector3(1.400, 2.500, 1.000)
+
+[sub_resource type="BoxMesh" id="BM_50_Cabin_Desk"]
+size = Vector3(2.400, 1.100, 0.900)
+
+[sub_resource type="BoxShape3D" id="BS_50_Cabin_Desk"]
+size = Vector3(2.400, 1.100, 0.900)
+
+[sub_resource type="BoxMesh" id="BM_51_Cabin_Backpack"]
+size = Vector3(0.650, 0.700, 0.320)
+
+[sub_resource type="BoxShape3D" id="BS_51_Cabin_Backpack"]
+size = Vector3(0.650, 0.700, 0.320)
+
+[sub_resource type="BoxMesh" id="BM_52_Cabin_Locker"]
+size = Vector3(0.800, 2.000, 0.700)
+
+[sub_resource type="BoxShape3D" id="BS_52_Cabin_Locker"]
+size = Vector3(0.800, 2.000, 0.700)
+
+[sub_resource type="BoxMesh" id="BM_53_Storage_Shelf_Left"]
+size = Vector3(0.450, 2.300, 3.000)
+
+[sub_resource type="BoxShape3D" id="BS_53_Storage_Shelf_Left"]
+size = Vector3(0.450, 2.300, 3.000)
+
+[sub_resource type="BoxMesh" id="BM_54_Storage_Shelf_Right"]
+size = Vector3(0.450, 2.300, 3.000)
+
+[sub_resource type="BoxShape3D" id="BS_54_Storage_Shelf_Right"]
+size = Vector3(0.450, 2.300, 3.000)
+
+[sub_resource type="BoxMesh" id="BM_55_Storage_Shelf_Top"]
+size = Vector3(6.400, 0.180, 3.000)
+
+[sub_resource type="BoxShape3D" id="BS_55_Storage_Shelf_Top"]
+size = Vector3(6.400, 0.180, 3.000)
+
+[sub_resource type="BoxMesh" id="BM_56_Storage_CrateA"]
+size = Vector3(1.000, 0.900, 0.900)
+
+[sub_resource type="BoxShape3D" id="BS_56_Storage_CrateA"]
+size = Vector3(1.000, 0.900, 0.900)
+
+[sub_resource type="BoxMesh" id="BM_57_Storage_CrateB"]
+size = Vector3(1.000, 0.900, 0.900)
+
+[sub_resource type="BoxShape3D" id="BS_57_Storage_CrateB"]
+size = Vector3(1.000, 0.900, 0.900)
+
+[sub_resource type="BoxMesh" id="BM_58_Storage_Workbench"]
+size = Vector3(6.200, 1.000, 1.250)
+
+[sub_resource type="BoxShape3D" id="BS_58_Storage_Workbench"]
+size = Vector3(6.200, 1.000, 1.250)
+
+[sub_resource type="BoxMesh" id="BM_59_Storage_WorkbenchTop"]
+size = Vector3(6.350, 0.120, 1.350)
+
+[sub_resource type="BoxMesh" id="BM_60_Infirmary_Bed1_Frame"]
+size = Vector3(3.000, 0.550, 1.250)
+
+[sub_resource type="BoxShape3D" id="BS_60_Infirmary_Bed1_Frame"]
+size = Vector3(3.000, 0.550, 1.250)
+
+[sub_resource type="BoxMesh" id="BM_61_Infirmary_Bed1_Mattress"]
+size = Vector3(2.850, 0.200, 1.150)
+
+[sub_resource type="BoxMesh" id="BM_62_Infirmary_Bed2_Frame"]
+size = Vector3(3.000, 0.550, 1.250)
+
+[sub_resource type="BoxShape3D" id="BS_62_Infirmary_Bed2_Frame"]
+size = Vector3(3.000, 0.550, 1.250)
+
+[sub_resource type="BoxMesh" id="BM_63_Infirmary_Bed2_Mattress"]
+size = Vector3(2.850, 0.200, 1.150)
+
+[sub_resource type="BoxMesh" id="BM_64_Infirmary_MedicalCabinet"]
+size = Vector3(1.000, 2.300, 0.650)
+
+[sub_resource type="BoxShape3D" id="BS_64_Infirmary_MedicalCabinet"]
+size = Vector3(1.000, 2.300, 0.650)
+
+[sub_resource type="BoxMesh" id="BM_65_Infirmary_Desk"]
+size = Vector3(2.100, 1.050, 0.900)
+
+[sub_resource type="BoxShape3D" id="BS_65_Infirmary_Desk"]
+size = Vector3(2.100, 1.050, 0.900)
+
+[sub_resource type="BoxMesh" id="BM_66_Infirmary_Stretcher"]
+size = Vector3(2.100, 0.150, 0.750)
+
+[sub_resource type="BoxShape3D" id="BS_66_Infirmary_Stretcher"]
+size = Vector3(2.100, 0.150, 0.750)
+
+[sub_resource type="BoxMesh" id="BM_67_Infirmary_Nightstand"]
+size = Vector3(1.000, 0.900, 0.800)
+
+[sub_resource type="BoxShape3D" id="BS_67_Infirmary_Nightstand"]
+size = Vector3(1.000, 0.900, 0.800)
+
+[sub_resource type="BoxMesh" id="BM_68_Generator_ConcretePad"]
+size = Vector3(7.500, 0.240, 5.000)
+
+[sub_resource type="BoxShape3D" id="BS_68_Generator_ConcretePad"]
+size = Vector3(7.500, 0.240, 5.000)
+
+[sub_resource type="BoxMesh" id="BM_69_Diesel_Generator_Base"]
+size = Vector3(2.600, 1.250, 1.500)
+
+[sub_resource type="BoxShape3D" id="BS_69_Diesel_Generator_Base"]
+size = Vector3(2.600, 1.250, 1.500)
+
+[sub_resource type="BoxMesh" id="BM_70_Diesel_Generator_Cover"]
+size = Vector3(2.350, 0.550, 1.350)
+
+[sub_resource type="BoxMesh" id="BM_71_Generator_Exhaust"]
+size = Vector3(0.180, 0.800, 0.180)
+
+[sub_resource type="BoxMesh" id="BM_72_Generator_ControlPanel"]
+size = Vector3(1.200, 1.800, 0.450)
+
+[sub_resource type="BoxShape3D" id="BS_72_Generator_ControlPanel"]
+size = Vector3(1.200, 1.800, 0.450)
+
+[sub_resource type="BoxMesh" id="BM_73_EmergencyRadio_Stand"]
+size = Vector3(1.300, 1.200, 0.800)
+
+[sub_resource type="BoxShape3D" id="BS_73_EmergencyRadio_Stand"]
+size = Vector3(1.300, 1.200, 0.800)
+
+[sub_resource type="BoxMesh" id="BM_74_Generator_LogTable"]
+size = Vector3(2.000, 1.000, 1.100)
+
+[sub_resource type="BoxShape3D" id="BS_74_Generator_LogTable"]
+size = Vector3(2.000, 1.000, 1.100)
+
+[sub_resource type="BoxMesh" id="BM_75_EmergencyRadio"]
+size = Vector3(0.850, 0.350, 0.550)
+
+[sub_resource type="BoxMesh" id="BM_76_Extraction_Clearance"]
+size = Vector3(16.000, 0.080, 13.000)
+
+[sub_resource type="BoxShape3D" id="BS_76_Extraction_Clearance"]
+size = Vector3(16.000, 0.080, 13.000)
+
+[sub_resource type="BoxMesh" id="BM_77_RescueVehicle_Body"]
+size = Vector3(5.200, 1.500, 2.300)
+
+[sub_resource type="BoxShape3D" id="BS_77_RescueVehicle_Body"]
+size = Vector3(5.200, 1.500, 2.300)
+
+[sub_resource type="BoxMesh" id="BM_78_RescueVehicle_Hood"]
+size = Vector3(1.250, 0.400, 2.200)
+
+[sub_resource type="BoxMesh" id="BM_79_RescueVehicle_Cabin"]
+size = Vector3(2.600, 1.150, 2.000)
+
+[sub_resource type="BoxMesh" id="BM_80_Extraction_LightLeft"]
+size = Vector3(0.220, 2.000, 0.220)
+
+[sub_resource type="BoxMesh" id="BM_81_Extraction_LightRight"]
+size = Vector3(0.220, 2.000, 0.220)
+
+[sub_resource type="BoxMesh" id="BM_82_ResortSign_Post"]
+size = Vector3(0.220, 2.600, 0.220)
+
+[sub_resource type="BoxShape3D" id="BS_82_ResortSign_Post"]
+size = Vector3(0.220, 2.600, 0.220)
+
+[sub_resource type="BoxMesh" id="BM_83_ResortSign_Board"]
+size = Vector3(4.000, 1.200, 0.220)
+
+[sub_resource type="BoxShape3D" id="BS_83_ResortSign_Board"]
+size = Vector3(4.000, 1.200, 0.220)
+
+[sub_resource type="BoxMesh" id="BM_84_WarningSign_Post"]
+size = Vector3(0.160, 2.200, 0.160)
+
+[sub_resource type="BoxShape3D" id="BS_84_WarningSign_Post"]
+size = Vector3(0.160, 2.200, 0.160)
+
+[sub_resource type="BoxMesh" id="BM_85_WarningSign_Board"]
+size = Vector3(2.200, 0.800, 0.180)
+
+[sub_resource type="BoxShape3D" id="BS_85_WarningSign_Board"]
+size = Vector3(2.200, 0.800, 0.180)
+
+[node name="Cabana07" type="Node3D"]
+
+[node name="ArchitectureFixes" parent="." instance=ExtResource("6_architecture")]
+[node name="ModelEnhancements" parent="." instance=ExtResource("7_models")]
+
+[node name="Terrain" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, -0.280, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain"]
+mesh = SubResource("BM_1_Terrain")
+material_override = SubResource("Mat_Ground")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain"]
+shape = SubResource("BS_1_Terrain")
+
+[node name="Boundary_North" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.800, -49.200)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_North"]
+mesh = SubResource("BM_2_Boundary_North")
+material_override = SubResource("Mat_Fence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_North"]
+shape = SubResource("BS_2_Boundary_North")
+
+[node name="Boundary_South" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.800, 49.200)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_South"]
+mesh = SubResource("BM_3_Boundary_South")
+material_override = SubResource("Mat_Fence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_South"]
+shape = SubResource("BS_3_Boundary_South")
+
+[node name="Boundary_West" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.200, 1.800, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_West"]
+mesh = SubResource("BM_4_Boundary_West")
+material_override = SubResource("Mat_Fence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_West"]
+shape = SubResource("BS_4_Boundary_West")
+
+[node name="Boundary_East" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.200, 1.800, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_East"]
+mesh = SubResource("BM_5_Boundary_East")
+material_override = SubResource("Mat_Fence")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_East"]
+shape = SubResource("BS_5_Boundary_East")
+
+[node name="MainRoad" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.012, 25.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MainRoad"]
+mesh = SubResource("BM_6_MainRoad")
+material_override = SubResource("Mat_Road")
+
+[node name="Path_Reception_Cabin" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.000, 0.014, 8.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Reception_Cabin"]
+mesh = SubResource("BM_7_Path_Reception_Cabin")
+material_override = SubResource("Mat_Road")
+
+[node name="Path_Reception_Storage" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.000, 0.014, 8.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Reception_Storage"]
+mesh = SubResource("BM_8_Path_Reception_Storage")
+material_override = SubResource("Mat_Road")
+
+[node name="Path_Storage_Infirmary" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000, 0.014, -10.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Storage_Infirmary"]
+mesh = SubResource("BM_9_Path_Storage_Infirmary")
+material_override = SubResource("Mat_Road")
+
+[node name="Path_Infirmary_Generator" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.000, 0.014, -27.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Infirmary_Generator"]
+mesh = SubResource("BM_10_Path_Infirmary_Generator")
+material_override = SubResource("Mat_Road")
+
+[node name="Path_Generator_Extraction" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.000, 0.014, -31.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Generator_Extraction"]
+mesh = SubResource("BM_11_Path_Generator_Extraction")
+material_override = SubResource("Mat_Road")
+
+[node name="Reception_Floor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.008, 14.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_Floor"]
+mesh = SubResource("BM_12_Reception_Floor")
+material_override = SubResource("Mat_Floor")
+
+[node name="Reception_BackWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.600, 8.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_BackWall"]
+mesh = SubResource("BM_13_Reception_BackWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_BackWall"]
+shape = SubResource("BS_13_Reception_BackWall")
+
+[node name="Reception_LeftWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.000, 1.600, 14.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_LeftWall"]
+mesh = SubResource("BM_14_Reception_LeftWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_LeftWall"]
+shape = SubResource("BS_14_Reception_LeftWall")
+
+[node name="Reception_RightWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.000, 1.600, 14.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_RightWall"]
+mesh = SubResource("BM_15_Reception_RightWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_RightWall"]
+shape = SubResource("BS_15_Reception_RightWall")
+
+[node name="Reception_FrontWall_Left" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.550, 1.600, 20.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_FrontWall_Left"]
+mesh = SubResource("BM_16_Reception_FrontWall_Left")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_FrontWall_Left"]
+shape = SubResource("BS_16_Reception_FrontWall_Left")
+
+[node name="Reception_FrontWall_Right" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.550, 1.600, 20.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_FrontWall_Right"]
+mesh = SubResource("BM_17_Reception_FrontWall_Right")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_FrontWall_Right"]
+shape = SubResource("BS_17_Reception_FrontWall_Right")
+
+[node name="Cabana07_Floor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.000, 0.008, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_Floor"]
+mesh = SubResource("BM_18_Cabana07_Floor")
+material_override = SubResource("Mat_Floor")
+
+[node name="Cabana07_BackWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.000, 1.600, -5.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_BackWall"]
+mesh = SubResource("BM_19_Cabana07_BackWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabana07_BackWall"]
+shape = SubResource("BS_19_Cabana07_BackWall")
+
+[node name="Cabana07_LeftWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.000, 1.600, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_LeftWall"]
+mesh = SubResource("BM_20_Cabana07_LeftWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabana07_LeftWall"]
+shape = SubResource("BS_20_Cabana07_LeftWall")
+
+[node name="Cabana07_RightWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.000, 1.600, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_RightWall"]
+mesh = SubResource("BM_21_Cabana07_RightWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabana07_RightWall"]
+shape = SubResource("BS_21_Cabana07_RightWall")
+
+[node name="Cabana07_FrontWall_Left" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.500, 1.600, 5.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_FrontWall_Left"]
+mesh = SubResource("BM_22_Cabana07_FrontWall_Left")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabana07_FrontWall_Left"]
+shape = SubResource("BS_22_Cabana07_FrontWall_Left")
+
+[node name="Cabana07_FrontWall_Right" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.500, 1.600, 5.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_FrontWall_Right"]
+mesh = SubResource("BM_23_Cabana07_FrontWall_Right")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabana07_FrontWall_Right"]
+shape = SubResource("BS_23_Cabana07_FrontWall_Right")
+
+[node name="Storage_Floor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.000, 0.008, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_Floor"]
+mesh = SubResource("BM_24_Storage_Floor")
+material_override = SubResource("Mat_Floor")
+
+[node name="Storage_BackWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.000, 1.600, -5.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_BackWall"]
+mesh = SubResource("BM_25_Storage_BackWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_BackWall"]
+shape = SubResource("BS_25_Storage_BackWall")
+
+[node name="Storage_LeftWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.000, 1.600, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_LeftWall"]
+mesh = SubResource("BM_26_Storage_LeftWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_LeftWall"]
+shape = SubResource("BS_26_Storage_LeftWall")
+
+[node name="Storage_RightWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.000, 1.600, 0.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_RightWall"]
+mesh = SubResource("BM_27_Storage_RightWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_RightWall"]
+shape = SubResource("BS_27_Storage_RightWall")
+
+[node name="Storage_FrontWall_Left" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.500, 1.600, 5.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_FrontWall_Left"]
+mesh = SubResource("BM_28_Storage_FrontWall_Left")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_FrontWall_Left"]
+shape = SubResource("BS_28_Storage_FrontWall_Left")
+
+[node name="Storage_FrontWall_Right" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.500, 1.600, 5.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_FrontWall_Right"]
+mesh = SubResource("BM_29_Storage_FrontWall_Right")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_FrontWall_Right"]
+shape = SubResource("BS_29_Storage_FrontWall_Right")
+
+[node name="Infirmary_Floor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000, 0.008, -20.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Floor"]
+mesh = SubResource("BM_30_Infirmary_Floor")
+material_override = SubResource("Mat_Floor")
+
+[node name="Infirmary_BackWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000, 1.600, -26.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_BackWall"]
+mesh = SubResource("BM_31_Infirmary_BackWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_BackWall"]
+shape = SubResource("BS_31_Infirmary_BackWall")
+
+[node name="Infirmary_LeftWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.000, 1.600, -20.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_LeftWall"]
+mesh = SubResource("BM_32_Infirmary_LeftWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_LeftWall"]
+shape = SubResource("BS_32_Infirmary_LeftWall")
+
+[node name="Infirmary_RightWall" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.000, 1.600, -20.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_RightWall"]
+mesh = SubResource("BM_33_Infirmary_RightWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_RightWall"]
+shape = SubResource("BS_33_Infirmary_RightWall")
+
+[node name="Infirmary_FrontWall_Left" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.450, 1.600, -14.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_FrontWall_Left"]
+mesh = SubResource("BM_34_Infirmary_FrontWall_Left")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_FrontWall_Left"]
+shape = SubResource("BS_34_Infirmary_FrontWall_Left")
+
+[node name="Infirmary_FrontWall_Right" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.550, 1.600, -14.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_FrontWall_Right"]
+mesh = SubResource("BM_35_Infirmary_FrontWall_Right")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_FrontWall_Right"]
+shape = SubResource("BS_35_Infirmary_FrontWall_Right")
+
+[node name="Door_Reception" parent="." instance=ExtResource("2_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.000, 20.000)
+display_name = "porta da recepção"
+
+[node name="Door_Cabana07" parent="." instance=ExtResource("2_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.000, 0.000, 5.000)
+display_name = "porta da Cabana 07"
+opening_width = 2.0
+
+[node name="Door_Storage" parent="." instance=ExtResource("2_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.000, 0.000, 5.000)
+display_name = "porta do depósito"
+opening_width = 2.0
+
+[node name="Door_Infirmary" parent="." instance=ExtResource("2_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000, 0.000, -14.000)
+display_name = "porta da enfermaria"
+
+[node name="Reception_Counter" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.620, 16.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_Counter"]
+mesh = SubResource("BM_36_Reception_Counter")
+material_override = SubResource("Mat_Furniture")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_Counter"]
+shape = SubResource("BS_36_Reception_Counter")
+
+[node name="Reception_CounterTop" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.190, 16.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_CounterTop"]
+mesh = SubResource("BM_37_Reception_CounterTop")
+material_override = SubResource("Mat_Wood")
+
+[node name="CRT_Monitor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.600, 1.480, 16.150)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CRT_Monitor"]
+mesh = SubResource("BM_38_CRT_Monitor")
+material_override = SubResource("Mat_Metal")
+
+[node name="CRT_Screen" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.600, 1.500, 16.460)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CRT_Screen"]
+mesh = SubResource("BM_39_CRT_Screen")
+material_override = SubResource("Mat_Glass")
+
+[node name="Landline_Phone" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.800, 1.340, 16.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Landline_Phone"]
+mesh = SubResource("BM_40_Landline_Phone")
+material_override = SubResource("Mat_Metal")
+
+[node name="Reception_Radio" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.650, 1.340, 16.250)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_Radio"]
+mesh = SubResource("BM_41_Reception_Radio")
+material_override = SubResource("Mat_Red")
+
+[node name="Filing_Cabinet" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.400, 1.000, 11.100)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Filing_Cabinet"]
+mesh = SubResource("BM_42_Filing_Cabinet")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Filing_Cabinet"]
+shape = SubResource("BS_42_Filing_Cabinet")
+
+[node name="Reception_Chair" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.800, 0.550, 12.100)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_Chair"]
+mesh = SubResource("BM_43_Reception_Chair")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_Chair"]
+shape = SubResource("BS_43_Reception_Chair")
+
+[node name="Employee" parent="." instance=ExtResource("3_actor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.000, 18.100)
+actor_type = "employee"
+actor_id = "reception_employee"
+display_name = "Funcionário da recepção"
+
+[node name="Document_D01" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.900, 1.300, 16.400)
+interaction_type = "document"
+display_name = "Registro de hóspedes D-01"
+document_id = "D-01"
+document_title = "D-01 — Registro de hóspedes e excursão"
+document_content = "PINEWOOD ECO RESORT — REGISTRO DE HÓSPEDES\nData: 17 de outubro de 2003\nGrupo visitante: excursão estudantil / 14 participantes.\nResponsável: enfermeira de plantão.\nAcomodação especial: Cabana 07 — voluntários identificados apenas por números.\nObservação manuscrita: “A lista nominal foi retirada pela administração a pedido do setor médico.”\n\nO registro indica que a excursão foi recebida normalmente, mas a relação nominal dos estudantes foi removida."
+visual_mesh = SubResource("Mesh_Document")
+visual_material = SubResource("Mat_Paper")
+
+[node name="Reception_SideTable" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.200, 0.520, 13.900)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_SideTable"]
+mesh = SubResource("BM_44_Reception_SideTable")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_SideTable"]
+shape = SubResource("BS_44_Reception_SideTable")
+
+[node name="Document_D04" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.200, 1.120, 13.900)
+interaction_type = "document"
+display_name = "Registro de acesso D-04"
+document_id = "D-04"
+document_title = "D-04 — Registro de acesso à área restrita"
+document_content = "PINEWOOD ECO RESORT — CONTROLE DE CHAVES\n17/10/2003 — 21:40: chave da trilha norte retirada pela equipe médica.\n17/10/2003 — 22:15: acesso à Cabana 07 autorizado sem registro de hóspedes.\n18/10/2003 — 00:32: solicitação de bloqueio do rádio externo.\n\nAssinatura: Administração do resort.\nNota: o livro de chaves foi mantido na recepção para conferência policial."
+visual_mesh = SubResource("Mesh_Document")
+visual_material = SubResource("Mat_Paper")
+
+[node name="Cabin_BedA_Base" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.600, 0.330, -1.400)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedA_Base"]
+mesh = SubResource("BM_45_Cabin_BedA_Base")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_BedA_Base"]
+shape = SubResource("BS_45_Cabin_BedA_Base")
+
+[node name="Cabin_BedA_Mattress" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.600, 0.620, -1.400)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedA_Mattress"]
+mesh = SubResource("BM_46_Cabin_BedA_Mattress")
+material_override = SubResource("Mat_Medical")
+
+[node name="Cabin_BedB_Base" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.500, 0.330, -1.400)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedB_Base"]
+mesh = SubResource("BM_47_Cabin_BedB_Base")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_BedB_Base"]
+shape = SubResource("BS_47_Cabin_BedB_Base")
+
+[node name="Cabin_BedB_Mattress" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.500, 0.620, -1.400)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedB_Mattress"]
+mesh = SubResource("BM_48_Cabin_BedB_Mattress")
+material_override = SubResource("Mat_Medical")
+
+[node name="Cabin_Wardrobe" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.200, 1.250, 1.400)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_Wardrobe"]
+mesh = SubResource("BM_49_Cabin_Wardrobe")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_Wardrobe"]
+shape = SubResource("BS_49_Cabin_Wardrobe")
+
+[node name="Cabin_Desk" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.800, 0.650, 1.600)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_Desk"]
+mesh = SubResource("BM_50_Cabin_Desk")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_Desk"]
+shape = SubResource("BS_50_Cabin_Desk")
+
+[node name="Cabin_Backpack" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.400, 0.350, 2.500)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_Backpack"]
+mesh = SubResource("BM_51_Cabin_Backpack")
+material_override = SubResource("Mat_Red")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_Backpack"]
+shape = SubResource("BS_51_Cabin_Backpack")
+
+[node name="Cabin_Locker" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.600, 1.000, -1.800)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_Locker"]
+mesh = SubResource("BM_52_Cabin_Locker")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_Locker"]
+shape = SubResource("BS_52_Cabin_Locker")
+
+[node name="Document_D02" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.700, 1.250, 1.550)
+interaction_type = "document"
+display_name = "Prontuário do voluntário 07 D-02"
+document_id = "D-02"
+document_title = "D-02 — Prontuário do voluntário 07"
+document_content = "AMSC — ALBERT’S MEDICAL STUDY CENTER\nREGISTRO EXPERIMENTAL: VOLUNTÁRIO 07\nData: 17/10/2003\nOrigem: excursão estudantil — Pinewood Eco Resort.\n\nAmostra: V-07 / identificação civil retida pela administração.\nAdministração do composto: dose noturna, sob supervisão clínica.\nReação observada: febre, agitação, hipersensibilidade auditiva e perda progressiva de resposta verbal.\n\nAVISO: interromper a exposição e isolar o indivíduo em caso de comportamento agressivo. Não transportar para a enfermaria comum.\n\nAnotação a lápis: “Sam foi levado para a cabana. A enfermeira disse que seria temporário.”"
+visual_mesh = SubResource("Mesh_Document")
+visual_material = SubResource("Mat_Paper")
+
+[node name="Infected_Cabin" parent="." instance=ExtResource("4_infected")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.700, 0.000, 0.100)
+
+[node name="Infected_Cabin_Second" parent="." instance=ExtResource("4_infected")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.000, -3.000)
+health = 75
+move_speed = 2.1
+
+[node name="Storage_Shelf_Left" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.000, 1.150, -0.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_Shelf_Left"]
+mesh = SubResource("BM_53_Storage_Shelf_Left")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_Shelf_Left"]
+shape = SubResource("BS_53_Storage_Shelf_Left")
+
+[node name="Storage_Shelf_Right" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.000, 1.150, -0.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_Shelf_Right"]
+mesh = SubResource("BM_54_Storage_Shelf_Right")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_Shelf_Right"]
+shape = SubResource("BS_54_Storage_Shelf_Right")
+
+[node name="Storage_Shelf_Top" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.000, 2.150, -0.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_Shelf_Top"]
+mesh = SubResource("BM_55_Storage_Shelf_Top")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_Shelf_Top"]
+shape = SubResource("BS_55_Storage_Shelf_Top")
+
+[node name="Storage_CrateA" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.200, 0.450, 1.900)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_CrateA"]
+mesh = SubResource("BM_56_Storage_CrateA")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_CrateA"]
+shape = SubResource("BS_56_Storage_CrateA")
+
+[node name="Storage_CrateB" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000, 0.450, 1.800)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_CrateB"]
+mesh = SubResource("BM_57_Storage_CrateB")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_CrateB"]
+shape = SubResource("BS_57_Storage_CrateB")
+
+[node name="Storage_Workbench" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.200, 0.580, -1.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_Workbench"]
+mesh = SubResource("BM_58_Storage_Workbench")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Storage_Workbench"]
+shape = SubResource("BS_58_Storage_Workbench")
+
+[node name="Storage_WorkbenchTop" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.200, 1.130, -1.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_WorkbenchTop"]
+mesh = SubResource("BM_59_Storage_WorkbenchTop")
+material_override = SubResource("Mat_Metal")
+
+[node name="PistolPickup" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.200, 1.360, -0.880)
+interaction_type = "item"
+display_name = "Pistola 9 mm"
+item_id = "pistol"
+item_kind = "weapon"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Metal")
+
+[node name="AmmoPickup" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.200, 1.360, -1.100)
+interaction_type = "item"
+display_name = "Munição 9 mm"
+item_id = "ammo_9mm"
+item_kind = "ammo"
+quantity = 24
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Yellow")
+
+[node name="FusePickup" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.200, 1.360, -0.900)
+interaction_type = "item"
+display_name = "Fusível industrial"
+item_id = "fuse"
+item_kind = "key"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Red")
+
+[node name="MedkitPickup" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 1.360, -0.850)
+interaction_type = "item"
+display_name = "Kit médico"
+item_id = "medkit"
+item_kind = "medical"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Medical")
+
+[node name="BandagePickup" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.100, 1.360, -1.300)
+interaction_type = "item"
+display_name = "Atadura"
+item_id = "bandage"
+item_kind = "medical"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Paper")
+
+[node name="Infirmary_Bed1_Frame" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 0.380, -19.600)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed1_Frame"]
+mesh = SubResource("BM_60_Infirmary_Bed1_Frame")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_Bed1_Frame"]
+shape = SubResource("BS_60_Infirmary_Bed1_Frame")
+
+[node name="Infirmary_Bed1_Mattress" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 0.720, -19.600)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed1_Mattress"]
+mesh = SubResource("BM_61_Infirmary_Bed1_Mattress")
+material_override = SubResource("Mat_Medical")
+
+[node name="Infirmary_Bed2_Frame" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.500, 0.380, -22.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed2_Frame"]
+mesh = SubResource("BM_62_Infirmary_Bed2_Frame")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_Bed2_Frame"]
+shape = SubResource("BS_62_Infirmary_Bed2_Frame")
+
+[node name="Infirmary_Bed2_Mattress" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.500, 0.720, -22.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed2_Mattress"]
+mesh = SubResource("BM_63_Infirmary_Bed2_Mattress")
+material_override = SubResource("Mat_Medical")
+
+[node name="Infirmary_MedicalCabinet" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.300, 1.150, -18.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_MedicalCabinet"]
+mesh = SubResource("BM_64_Infirmary_MedicalCabinet")
+material_override = SubResource("Mat_Medical")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_MedicalCabinet"]
+shape = SubResource("BS_64_Infirmary_MedicalCabinet")
+
+[node name="Infirmary_Desk" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.800, 0.580, -16.500)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Desk"]
+mesh = SubResource("BM_65_Infirmary_Desk")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_Desk"]
+shape = SubResource("BS_65_Infirmary_Desk")
+
+[node name="Infirmary_Stretcher" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.000, 0.550, -23.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Stretcher"]
+mesh = SubResource("BM_66_Infirmary_Stretcher")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_Stretcher"]
+shape = SubResource("BS_66_Infirmary_Stretcher")
+
+[node name="Infirmary_Nightstand" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.800, 0.500, -22.600)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Nightstand"]
+mesh = SubResource("BM_67_Infirmary_Nightstand")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_Nightstand"]
+shape = SubResource("BS_67_Infirmary_Nightstand")
+
+[node name="InjuredSurvivor" parent="." instance=ExtResource("3_actor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 0.000, -19.600)
+actor_type = "injured_survivor"
+actor_id = "injured_survivor"
+display_name = "Sobrevivente ferido"
+
+[node name="Document_D03" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.800, 1.200, -16.500)
+interaction_type = "document"
+display_name = "Registro de administração D-03"
+document_id = "D-03"
+document_title = "D-03 — Registro de administração clínica"
+document_content = "PINEWOOD ECO RESORT — POSTO MÉDICO\n18/10/2003\n\nPaciente V-07: febre elevada, desorientação, resposta motora irregular.\nPaciente V-03: agitação, agressividade e ausência de resposta a estímulos verbais.\n\nO composto experimental foi entregue em frascos sem identificação comercial. A equipe recebeu instruções para registrar apenas os códigos dos voluntários.\n\nNota de plantão: “Não há autorização para encaminhar os alunos ao hospital local. A administração pediu que aguardássemos novas instruções.”"
+visual_mesh = SubResource("Mesh_Document")
+visual_material = SubResource("Mat_Paper")
+
+[node name="Document_D05" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.800, 1.200, -22.600)
+interaction_type = "document"
+display_name = "Bilhete da enfermeira D-05"
+document_id = "D-05"
+document_title = "D-05 — Bilhete da enfermeira"
+document_content = "Bilhete dobrado — 18/10/2003\n\nEu não sabia que o protocolo seria aplicado aos estudantes. Disseram que era apenas uma observação clínica e que todos haviam concordado.\n\nSam piorou durante a noite. A direção mandou que eu não chamasse a polícia e que mantivesse os outros alunos na enfermaria. Ouvi algo tentando sair da Cabana 07.\n\nSe alguém encontrar isto, leve os registros. A AMSC está escondendo o que aconteceu."
+visual_mesh = SubResource("Mesh_Document")
+visual_material = SubResource("Mat_Paper")
+
+[node name="Generator_ConcretePad" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.120, -30.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Generator_ConcretePad"]
+mesh = SubResource("BM_68_Generator_ConcretePad")
+material_override = SubResource("Mat_Floor")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Generator_ConcretePad"]
+shape = SubResource("BS_68_Generator_ConcretePad")
+
+[node name="Diesel_Generator_Base" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.400, 0.700, -30.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Diesel_Generator_Base"]
+mesh = SubResource("BM_69_Diesel_Generator_Base")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diesel_Generator_Base"]
+shape = SubResource("BS_69_Diesel_Generator_Base")
+
+[node name="Diesel_Generator_Cover" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.400, 1.550, -30.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Diesel_Generator_Cover"]
+mesh = SubResource("BM_70_Diesel_Generator_Cover")
+material_override = SubResource("Mat_Red")
+
+[node name="Generator_Exhaust" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.200, 2.150, -30.200)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Generator_Exhaust"]
+mesh = SubResource("BM_71_Generator_Exhaust")
+material_override = SubResource("Mat_Metal")
+
+[node name="Generator_ControlPanel" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.200, 1.050, -29.400)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Generator_ControlPanel"]
+mesh = SubResource("BM_72_Generator_ControlPanel")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Generator_ControlPanel"]
+shape = SubResource("BS_72_Generator_ControlPanel")
+
+[node name="EmergencyRadio_Stand" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.200, 0.650, -30.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EmergencyRadio_Stand"]
+mesh = SubResource("BM_73_EmergencyRadio_Stand")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EmergencyRadio_Stand"]
+shape = SubResource("BS_73_EmergencyRadio_Stand")
+
+[node name="Generator_LogTable" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.100, 0.580, -30.400)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Generator_LogTable"]
+mesh = SubResource("BM_74_Generator_LogTable")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Generator_LogTable"]
+shape = SubResource("BS_74_Generator_LogTable")
+
+[node name="EmergencyRadio" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.200, 1.500, -30.300)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EmergencyRadio"]
+mesh = SubResource("BM_75_EmergencyRadio")
+material_override = SubResource("Mat_Red")
+
+[node name="GeneratorInteractable" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.200, 1.600, -29.000)
+interaction_type = "generator"
+display_name = "painel do gerador"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Yellow")
+
+[node name="EmergencyRadioInteractable" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.200, 1.900, -29.700)
+interaction_type = "radio"
+display_name = "rádio de emergência"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Red")
+
+[node name="Document_D06" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.100, 1.160, -30.400)
+interaction_type = "document"
+display_name = "Registro de comunicações D-06"
+document_id = "D-06"
+document_title = "D-06 — Registro de comunicações"
+document_content = "POSTO DE RÁDIO — PINEWOOD ECO RESORT\n18/10/2003\n\n00:14 — Administração solicita desligamento do rádio externo.\n00:28 — Chamada não identificada: “Não enviem ambulância. A equipe da AMSC está a caminho.”\n01:06 — Ruído contínuo vindo da trilha norte.\n01:19 — Última transmissão da enfermaria: “Há pessoas feridas. Precisamos de ajuda.”\n\nObservação: o gerador foi desligado manualmente após a última chamada."
+visual_mesh = SubResource("Mesh_Document")
+visual_material = SubResource("Mat_Paper")
+
+[node name="Extraction_Clearance" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.035, -31.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_Clearance"]
+mesh = SubResource("BM_76_Extraction_Clearance")
+material_override = SubResource("Mat_Road")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Extraction_Clearance"]
+shape = SubResource("BS_76_Extraction_Clearance")
+
+[node name="RescueVehicle_Body" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.950, -32.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RescueVehicle_Body"]
+mesh = SubResource("BM_77_RescueVehicle_Body")
+material_override = SubResource("Mat_Metal")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RescueVehicle_Body"]
+shape = SubResource("BS_77_RescueVehicle_Body")
+
+[node name="RescueVehicle_Hood" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.000, 1.350, -32.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RescueVehicle_Hood"]
+mesh = SubResource("BM_78_RescueVehicle_Hood")
+material_override = SubResource("Mat_Red")
+
+[node name="RescueVehicle_Cabin" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.900, 1.950, -32.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RescueVehicle_Cabin"]
+mesh = SubResource("BM_79_RescueVehicle_Cabin")
+material_override = SubResource("Mat_Glass")
+
+[node name="Extraction_LightLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.000, 2.200, -28.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_LightLeft"]
+mesh = SubResource("BM_80_Extraction_LightLeft")
+material_override = SubResource("Mat_Red")
+
+[node name="Extraction_LightRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.000, 2.200, -28.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_LightRight"]
+mesh = SubResource("BM_81_Extraction_LightRight")
+material_override = SubResource("Mat_Red")
+
+[node name="ExtractionPoint" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.900, -27.500)
+interaction_type = "extraction"
+display_name = "ponto de extração"
+visual_mesh = SubResource("Mesh_Extraction")
+visual_material = SubResource("Mat_Yellow")
+
+[node name="PineTree_01" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -52.000, 0, -42.000)
+
+[node name="PineTree_02" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, -42.000, 0, -44.000)
+
+[node name="PineTree_03" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, -30.000, 0, -43.000)
+
+[node name="PineTree_04" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, -12.000, 0, -43.000)
+
+[node name="PineTree_05" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, 8.000, 0, -43.000)
+
+[node name="PineTree_06" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 27.000, 0, -44.000)
+
+[node name="PineTree_07" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 43.000, 0, -42.000)
+
+[node name="PineTree_08" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 53.000, 0, -30.000)
+
+[node name="PineTree_09" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -54.000, 0, -25.000)
+
+[node name="PineTree_10" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, -48.000, 0, -8.000)
+
+[node name="PineTree_11" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, -52.000, 0, 12.000)
+
+[node name="PineTree_12" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, -45.000, 0, 31.000)
+
+[node name="PineTree_13" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -34.000, 0, 43.000)
+
+[node name="PineTree_14" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, -18.000, 0, 44.000)
+
+[node name="PineTree_15" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 0.000, 0, 44.000)
+
+[node name="PineTree_16" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 18.000, 0, 44.000)
+
+[node name="PineTree_17" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, 35.000, 0, 42.000)
+
+[node name="PineTree_18" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 51.000, 0, 35.000)
+
+[node name="PineTree_19" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 54.000, 0, 15.000)
+
+[node name="PineTree_20" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 51.000, 0, -2.000)
+
+[node name="PineTree_21" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, 47.000, 0, -18.000)
+
+[node name="PineTree_22" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 38.000, 0, -34.000)
+
+[node name="PineTree_23" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, -38.000, 0, -30.000)
+
+[node name="PineTree_24" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, -34.000, 0, -18.000)
+
+[node name="PineTree_25" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -35.000, 0, 16.000)
+
+[node name="PineTree_26" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 34.000, 0, 16.000)
+
+[node name="PineTree_27" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 39.000, 0, 5.000)
+
+[node name="PineTree_28" parent="." instance=ExtResource("5_tree")]
+transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 34.000, 0, -9.000)
+
+[node name="ResortSign_Post" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.300, 36.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ResortSign_Post"]
+mesh = SubResource("BM_82_ResortSign_Post")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ResortSign_Post"]
+shape = SubResource("BS_82_ResortSign_Post")
+
+[node name="ResortSign_Board" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 2.500, 36.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ResortSign_Board"]
+mesh = SubResource("BM_83_ResortSign_Board")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ResortSign_Board"]
+shape = SubResource("BS_83_ResortSign_Board")
+
+[node name="WarningSign_Post" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.000, 1.100, -11.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WarningSign_Post"]
+mesh = SubResource("BM_84_WarningSign_Post")
+material_override = SubResource("Mat_Wood")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WarningSign_Post"]
+shape = SubResource("BS_84_WarningSign_Post")
+
+[node name="WarningSign_Board" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.000, 2.000, -11.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WarningSign_Board"]
+mesh = SubResource("BM_85_WarningSign_Board")
+material_override = SubResource("Mat_Red")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WarningSign_Board"]
+shape = SubResource("BS_85_WarningSign_Board")
+
+[node name="Infected_Trail" parent="." instance=ExtResource("4_infected")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.000, 0.000, -9.000)
+move_speed = 2.0
+health = 85
+
+[node name="Infected_Infirmary" parent="." instance=ExtResource("4_infected")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.000, 0.000, -24.000)
+move_speed = 1.6
+health = 120

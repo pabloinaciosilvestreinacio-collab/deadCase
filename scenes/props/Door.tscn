@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_diff_1k.jpg" id="tex_door"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_nor_gl_1k.jpg" id="tex_door_nor"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(1.22, 2.40, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+size = Vector3(1.22, 2.40, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="Material_door"]
+albedo_color = Color(0.38, 0.28, 0.20, 1)
+albedo_texture = ExtResource("tex_door")
+normal_enabled = true
+normal_texture = ExtResource("tex_door_nor")
+uv1_scale = Vector3(1.5, 2.0, 1.0)
+roughness = 0.88
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door_sensor"]
+size = Vector3(2.8, 2.8, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_handle"]
+size = Vector3(0.06, 0.18, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Material_door_knob"]
+albedo_color = Color(0.62, 0.54, 0.34, 1)
+metallic = 0.82
+roughness = 0.28
+
+[node name="Door" type="Node3D" groups=["interactables", "doors"]]
+script = ExtResource("1_script")
+
+[node name="Hinge" type="Node3D" parent="."]
+position = Vector3(-0.61, 0, 0)
+
+[node name="DoorBody" type="AnimatableBody3D" parent="Hinge"]
+position = Vector3(0.61, 1.20, 0)
+collision_layer = 1
+collision_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Hinge/DoorBody"]
+mesh = SubResource("BoxMesh_door")
+material_override = SubResource("Material_door")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/DoorBody"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="HandleFront" type="MeshInstance3D" parent="Hinge/DoorBody"]
+position = Vector3(0.46, -0.05, 0.095)
+mesh = SubResource("BoxMesh_handle")
+material_override = SubResource("Material_door_knob")
+
+[node name="HandleBack" type="MeshInstance3D" parent="Hinge/DoorBody"]
+position = Vector3(0.46, -0.05, -0.095)
+mesh = SubResource("BoxMesh_handle")
+material_override = SubResource("Material_door_knob")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("BoxShape3D_door_sensor")

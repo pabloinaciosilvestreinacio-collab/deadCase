@@ -1,0 +1,250 @@
+extends Node
+
+signal inventory_changed(items: Array)
+signal journal_changed(documents: Array)
+signal objective_changed(text: String)
+signal message_requested(text: String)
+signal document_opened(title: String, content: String)
+signal dialogue_opened(actor_id: String, title: String, body: String, choices: Array)
+signal dialogue_choice_made(actor_id: String, choice_id: String)
+signal dialogue_closed
+signal mission_finished(result: String)
+signal generator_changed(is_running: bool)
+signal trust_changed(actor_id: String, value: int)
+
+const INVENTORY_CAPACITY: int = 8
+
+var inventory: Array[Dictionary] = []
+var documents: Array[Dictionary] = []
+var objective_text: String = "Entre na recepção e fale com o funcionário."
+var has_weapon: bool = false
+var generator_restored: bool = false
+var employee_spoken: bool = false
+var cabin_file_found: bool = false
+var survivor_decided: bool = false
+var survivor_rescued: bool = false
+var survivor_abandoned: bool = false
+var mission_complete: bool = false
+var modal_open: bool = false
+var current_dialogue_actor: String = ""
+var npc_trust: Dictionary = {
+	"reception_employee": 50,
+	"injured_survivor": 50
+}
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	objective_changed.emit(objective_text)
+
+
+func set_objective(value: String) -> void:
+	objective_text = value
+	objective_changed.emit(objective_text)
+
+
+func notify(value: String) -> void:
+	message_requested.emit(value)
+
+
+func add_item(item_id: String, item_name: String, item_kind: String, quantity: int = 1) -> bool:
+	if quantity <= 0:
+		return false
+	if item_kind == "ammo":
+		for index in range(inventory.size()):
+			if String(inventory[index].get("id", "")) == item_id:
+				var entry: Dictionary = inventory[index]
+				entry["quantity"] = int(entry.get("quantity", 0)) + quantity
+				inventory[index] = entry
+				inventory_changed.emit(inventory)
+				notify("Coletado: %s x%d" % [item_name, quantity])
+				return true
+	if inventory.size() >= INVENTORY_CAPACITY:
+		notify("Inventário cheio. Libere um espaço antes de coletar.")
+		return false
+	inventory.append({"id": item_id, "name": item_name, "kind": item_kind, "quantity": quantity})
+	if item_id == "pistol":
+		has_weapon = true
+		set_objective("Pistola encontrada. Reúna suprimentos médicos e o fusível no depósito; depois vá à enfermaria.")
+	elif item_id == "fuse":
+		notify("Fusível obtido. Instale-o no painel da sala do gerador depois de verificar a enfermaria.")
+	inventory_changed.emit(inventory)
+	notify("Coletado: %s" % item_name)
+	return true
+
+
+func has_item(item_id: String) -> bool:
+	return get_item_quantity(item_id) > 0
+
+
+func get_item_quantity(item_id: String) -> int:
+	for entry in inventory:
+		if String(entry.get("id", "")) == item_id:
+			return int(entry.get("quantity", 0))
+	return 0
+
+
+func consume_item(item_id: String, quantity: int = 1) -> bool:
+	if quantity <= 0:
+		return false
+	for index in range(inventory.size()):
+		if String(inventory[index].get("id", "")) == item_id:
+			var entry: Dictionary = inventory[index]
+			var current: int = int(entry.get("quantity", 0))
+			if current < quantity:
+				return false
+			current -= quantity
+			if current <= 0:
+				inventory.remove_at(index)
+			else:
+				entry["quantity"] = current
+				inventory[index] = entry
+			if item_id == "pistol":
+				has_weapon = false
+			inventory_changed.emit(inventory)
+			return true
+	return false
+
+
+func take_ammo(requested: int) -> int:
+	var available: int = get_item_quantity("ammo_9mm")
+	var amount: int = mini(requested, available)
+	if amount > 0:
+		consume_item("ammo_9mm", amount)
+	return amount
+
+
+func use_medical_item() -> int:
+	if has_item("medkit"):
+		consume_item("medkit", 1)
+		return 50
+	if has_item("bandage"):
+		consume_item("bandage", 1)
+		return 20
+	return 0
+
+
+func add_document(document_id: String, title: String, content: String) -> bool:
+	for entry in documents:
+		if String(entry.get("id", "")) == document_id:
+			return false
+	documents.append({"id": document_id, "title": title, "content": content})
+	journal_changed.emit(documents)
+	notify("Evidência registrada no diário: %s" % title)
+	if document_id == "D-02":
+		cabin_file_found = true
+		set_objective("Vasculhe o depósito (lado leste) para encontrar uma pistola, suprimentos e o fusível. Depois vá à enfermaria.")
+	return true
+
+
+func open_document(title: String, content: String) -> void:
+	modal_open = true
+	document_opened.emit(title, content)
+
+
+func open_journal_document(document_id: String) -> void:
+	for entry in documents:
+		if String(entry.get("id", "")) == document_id:
+			open_document(String(entry.get("title", "Documento")), String(entry.get("content", "")))
+			return
+
+
+func start_dialogue(actor_id: String, title: String, body: String, choices: Array) -> void:
+	current_dialogue_actor = actor_id
+	modal_open = true
+	dialogue_opened.emit(actor_id, title, body, choices)
+
+
+func choose_dialogue(choice_id: String) -> void:
+	if current_dialogue_actor != "":
+		dialogue_choice_made.emit(current_dialogue_actor, choice_id)
+	current_dialogue_actor = ""
+	dialogue_closed.emit()
+	modal_open = false
+
+
+func close_dialogue() -> void:
+	current_dialogue_actor = ""
+	dialogue_closed.emit()
+	modal_open = false
+
+
+func add_trust(actor_id: String, delta: int) -> void:
+	var current: int = int(npc_trust.get(actor_id, 50))
+	current = clampi(current + delta, 0, 100)
+	npc_trust[actor_id] = current
+	trust_changed.emit(actor_id, current)
+
+
+func get_trust(actor_id: String) -> int:
+	return int(npc_trust.get(actor_id, 50))
+
+
+func resolve_survivor(helped: bool) -> void:
+	survivor_decided = true
+	survivor_rescued = helped
+	survivor_abandoned = not helped
+	if helped:
+		add_trust("injured_survivor", 40)
+		set_objective("Encontre um fusível na sala de armazenamento e restaure o gerador.")
+		notify("Sobrevivente estabilizado (+Confiança). Ele será levado na extração.")
+	else:
+		add_trust("injured_survivor", -50)
+		set_objective("Encontre um fusível na sala de armazenamento e restaure o gerador.")
+		notify("Você deixou o sobrevivente para trás (-Confiança).")
+
+
+func activate_generator() -> bool:
+	if generator_restored:
+		notify("O gerador já está funcionando.")
+		return true
+	if not has_item("fuse"):
+		notify("Falta um fusível industrial. Procure na sala de armazenamento.")
+		return false
+	consume_item("fuse", 1)
+	generator_restored = true
+	generator_changed.emit(true)
+	set_objective("Vá até a clareira de extração e sinalize a equipe de resgate.")
+	notify("Gerador restaurado. Rádio de emergência energizado.")
+	return true
+
+
+func finish_mission() -> void:
+	if not generator_restored:
+		notify("A extração ainda não pode ser solicitada. Restaure o gerador.")
+		return
+	mission_complete = true
+	modal_open = true
+	var result := "Extração concluída."
+	if survivor_rescued:
+		result += " O sobrevivente foi resgatado."
+	elif survivor_abandoned:
+		result += " O sobrevivente foi deixado para trás."
+	if documents.size() >= 5:
+		result += " Todas as evidências principais foram reunidas."
+	else:
+		result += " Algumas evidências ficaram para trás."
+	mission_finished.emit(result)
+
+
+func reset_for_new_run() -> void:
+	inventory.clear()
+	documents.clear()
+	objective_text = "Entre na recepção e fale com o funcionário."
+	has_weapon = false
+	generator_restored = false
+	employee_spoken = false
+	cabin_file_found = false
+	survivor_decided = false
+	survivor_rescued = false
+	survivor_abandoned = false
+	mission_complete = false
+	modal_open = false
+	current_dialogue_actor = ""
+	npc_trust = {
+		"reception_employee": 50,
+		"injured_survivor": 50
+	}
+	inventory_changed.emit(inventory)
+	journal_changed.emit(documents)
+	objective_changed.emit(objective_text)
