@@ -35,3 +35,12 @@
 - **Resultado:** sete pastas de agente e seis planos de frente ativos; nenhum código do jogo alterado e nenhum bug corrigido ainda.
 - **Commits:** `docs(agentes): criar frente de correção de bugs e registro de erros`
 - **Próximo passo:** abrir o chat da nova frente em `.worktrees/correcao-bugs`.
+
+## 2026-12-27 — Índices e entrada do repositório consolidados
+
+- **Harness/modelo:** OpenCode / DeepSeek V4.1 Flash
+- **Plano:** [`2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
+- **O que foi feito:** corrigido o papel desatualizado do `godot-prototipo` no índice de agentes; adicionada a tabela de frentes ativas (branch, worktree e plano) em `docs/agentes/README.md`; adicionado o índice de planos ativos em `docs/planos/em-execucao/README.md`; atualizada a nota de organização do `README.md` da raiz para apontar agentes, planos e `docs/BUGS.md`; conferidos links e estado do Git.
+- **Resultado:** todos os agentes, planos, branches e o backlog de bugs têm um ponto de entrada único e coerente no repositório.
+- **Commits:** `docs(projeto): consolidar índices de agentes, planos e entrada do repositório`
+- **Próximo passo:** abrir os chats das frentes nas worktrees e integrar as entregas conforme chegarem.
