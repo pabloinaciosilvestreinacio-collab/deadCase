@@ -603,42 +603,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.012, 25.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MainRoad"]
 mesh = SubResource("BM_6_MainRoad")
 material_override = SubResource("Mat_Road")
+cast_shadow = 0
 
 [node name="Path_Reception_Cabin" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.000, 0.014, 8.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Reception_Cabin"]
 mesh = SubResource("BM_7_Path_Reception_Cabin")
 material_override = SubResource("Mat_Road")
+cast_shadow = 0
 
 [node name="Path_Reception_Storage" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.000, 0.014, 8.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Reception_Storage"]
 mesh = SubResource("BM_8_Path_Reception_Storage")
 material_override = SubResource("Mat_Road")
+cast_shadow = 0
 
 [node name="Path_Storage_Infirmary" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000, 0.014, -10.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Storage_Infirmary"]
 mesh = SubResource("BM_9_Path_Storage_Infirmary")
 material_override = SubResource("Mat_Road")
+cast_shadow = 0
 
 [node name="Path_Infirmary_Generator" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.000, 0.014, -27.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Infirmary_Generator"]
 mesh = SubResource("BM_10_Path_Infirmary_Generator")
 material_override = SubResource("Mat_Road")
+cast_shadow = 0
 
 [node name="Path_Generator_Extraction" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.000, 0.014, -31.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Path_Generator_Extraction"]
 mesh = SubResource("BM_11_Path_Generator_Extraction")
 material_override = SubResource("Mat_Road")
+cast_shadow = 0
 
 [node name="Reception_Floor" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.008, 14.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_Floor"]
 mesh = SubResource("BM_12_Reception_Floor")
 material_override = SubResource("Mat_Floor")
+cast_shadow = 0
 
 [node name="Reception_BackWall" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -695,6 +702,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.000, 0.008, 0.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_Floor"]
 mesh = SubResource("BM_18_Cabana07_Floor")
 material_override = SubResource("Mat_Floor")
+cast_shadow = 0
 
 [node name="Cabana07_BackWall" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -751,6 +759,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.000, 0.008, 0.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_Floor"]
 mesh = SubResource("BM_24_Storage_Floor")
 material_override = SubResource("Mat_Floor")
+cast_shadow = 0
 
 [node name="Storage_BackWall" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -807,6 +816,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.000, 0.008, -20.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Floor"]
 mesh = SubResource("BM_30_Infirmary_Floor")
 material_override = SubResource("Mat_Floor")
+cast_shadow = 0
 
 [node name="Infirmary_BackWall" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -891,30 +901,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.190, 16.300)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_CounterTop"]
 mesh = SubResource("BM_37_Reception_CounterTop")
 material_override = SubResource("Mat_Wood")
+cast_shadow = 0
 
 [node name="CRT_Monitor" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.600, 1.480, 16.150)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CRT_Monitor"]
 mesh = SubResource("BM_38_CRT_Monitor")
 material_override = SubResource("Mat_Metal")
+cast_shadow = 0
 
 [node name="CRT_Screen" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.600, 1.500, 16.460)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CRT_Screen"]
 mesh = SubResource("BM_39_CRT_Screen")
 material_override = SubResource("Mat_Glass")
+cast_shadow = 0
 
 [node name="Landline_Phone" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.800, 1.340, 16.300)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Landline_Phone"]
 mesh = SubResource("BM_40_Landline_Phone")
 material_override = SubResource("Mat_Metal")
+cast_shadow = 0
 
 [node name="Reception_Radio" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.650, 1.340, 16.250)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_Radio"]
 mesh = SubResource("BM_41_Reception_Radio")
 material_override = SubResource("Mat_Red")
+cast_shadow = 0
 
 [node name="Filing_Cabinet" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -987,6 +1002,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.600, 0.620, -1.400)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedA_Mattress"]
 mesh = SubResource("BM_46_Cabin_BedA_Mattress")
 material_override = SubResource("Mat_Medical")
+cast_shadow = 0
 
 [node name="Cabin_BedB_Base" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -1003,6 +1019,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.500, 0.620, -1.400)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedB_Mattress"]
 mesh = SubResource("BM_48_Cabin_BedB_Mattress")
 material_override = SubResource("Mat_Medical")
+cast_shadow = 0
 
 [node name="Cabin_Wardrobe" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -1031,6 +1048,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.400, 0.350, 2.500)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_Backpack"]
 mesh = SubResource("BM_51_Cabin_Backpack")
 material_override = SubResource("Mat_Red")
+cast_shadow = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_Backpack"]
 shape = SubResource("BS_51_Cabin_Backpack")
 
@@ -1127,6 +1145,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.200, 1.130, -1.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Storage_WorkbenchTop"]
 mesh = SubResource("BM_59_Storage_WorkbenchTop")
 material_override = SubResource("Mat_Metal")
+cast_shadow = 0
 
 [node name="PistolPickup" parent="." instance=ExtResource("1_interactable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.200, 1.360, -0.880)
@@ -1189,6 +1208,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 0.720, -19.600)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed1_Mattress"]
 mesh = SubResource("BM_61_Infirmary_Bed1_Mattress")
 material_override = SubResource("Mat_Medical")
+cast_shadow = 0
 
 [node name="Infirmary_Bed2_Frame" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -1205,6 +1225,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.500, 0.720, -22.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed2_Mattress"]
 mesh = SubResource("BM_63_Infirmary_Bed2_Mattress")
 material_override = SubResource("Mat_Medical")
+cast_shadow = 0
 
 [node name="Infirmary_MedicalCabinet" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -1303,6 +1324,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.200, 2.150, -30.200)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Generator_Exhaust"]
 mesh = SubResource("BM_71_Generator_Exhaust")
 material_override = SubResource("Mat_Metal")
+cast_shadow = 0
 
 [node name="Generator_ControlPanel" type="StaticBody3D" parent="."]
 collision_layer = 1
@@ -1339,6 +1361,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.200, 1.500, -30.300)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="EmergencyRadio"]
 mesh = SubResource("BM_75_EmergencyRadio")
 material_override = SubResource("Mat_Red")
+cast_shadow = 0
 
 [node name="GeneratorInteractable" parent="." instance=ExtResource("1_interactable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.200, 1.600, -29.000)
@@ -1371,6 +1394,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.035, -31.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_Clearance"]
 mesh = SubResource("BM_76_Extraction_Clearance")
 material_override = SubResource("Mat_Road")
+cast_shadow = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Extraction_Clearance"]
 shape = SubResource("BS_76_Extraction_Clearance")
 
@@ -1401,12 +1425,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.000, 2.200, -28.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_LightLeft"]
 mesh = SubResource("BM_80_Extraction_LightLeft")
 material_override = SubResource("Mat_Red")
+cast_shadow = 0
 
 [node name="Extraction_LightRight" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.000, 2.200, -28.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_LightRight"]
 mesh = SubResource("BM_81_Extraction_LightRight")
 material_override = SubResource("Mat_Red")
+cast_shadow = 0
 
 [node name="ExtractionPoint" parent="." instance=ExtResource("1_interactable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.900, -27.500)

@@ -148,22 +148,26 @@ material_override = SubResource("Mat_Vest")
 position = Vector3(-0.14, 1.13, -0.165)
 mesh = SubResource("Mesh_Pouch")
 material_override = SubResource("Mat_Pack")
+cast_shadow = 0
 
 [node name="VestPouchR" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0.14, 1.13, -0.165)
 mesh = SubResource("Mesh_Pouch")
 material_override = SubResource("Mat_Pack")
+cast_shadow = 0
 
 [node name="Badge" type="MeshInstance3D" parent="Visual"]
 position = Vector3(-0.13, 1.36, -0.155)
 mesh = SubResource("Mesh_Badge")
 material_override = SubResource("Mat_Badge")
+cast_shadow = 0
 
 [node name="Holster" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0.24, 0.86, 0.02)
 scale = Vector3(0.8, 1.4, 1.8)
 mesh = SubResource("Mesh_Pouch")
 material_override = SubResource("Mat_Boots")
+cast_shadow = 0
 
 [node name="Backpack" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0, 1.26, 0.22)
@@ -176,6 +180,7 @@ rotation = Vector3(0, 0, 1.5708)
 scale = Vector3(0.6, 0.95, 0.6)
 mesh = SubResource("Mesh_Neck")
 material_override = SubResource("Mat_Vest")
+cast_shadow = 0
 
 [node name="ShoulderFlashlight" type="MeshInstance3D" parent="Visual"]
 position = Vector3(-0.19, 1.45, -0.16)
@@ -183,6 +188,7 @@ rotation = Vector3(1.5708, 0, 0)
 scale = Vector3(0.55, 1.0, 0.55)
 mesh = SubResource("Mesh_Neck")
 material_override = SubResource("Mat_Pistol")
+cast_shadow = 0
 
 [node name="Neck" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0, 1.56, 0)
@@ -207,6 +213,7 @@ position = Vector3(0, 0.085, -0.12)
 scale = Vector3(1.2, 0.2, 1.1)
 mesh = SubResource("Mesh_Pouch")
 material_override = SubResource("Mat_Vest")
+cast_shadow = 0
 
 [node name="LeftArm" type="Node3D" parent="Visual"]
 position = Vector3(-0.29, 1.44, 0)
@@ -267,6 +274,7 @@ position = Vector3(0, 0.04, -0.24)
 visible = false
 mesh = SubResource("Mesh_Muzzle")
 material_override = SubResource("Mat_Flash")
+cast_shadow = 0
 
 [node name="MuzzleLight" type="OmniLight3D" parent="Visual/RightArm/Weapon"]
 position = Vector3(0, 0.05, -0.28)
@@ -338,6 +346,6 @@ light_energy = 3.2
 spot_range = 24.0
 spot_angle = 28.0
 spot_angle_attenuation = 1.6
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

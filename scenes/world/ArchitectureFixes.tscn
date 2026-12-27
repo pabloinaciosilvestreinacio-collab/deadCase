@@ -164,6 +164,7 @@ mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("WarningMaterial")
 
 ; Interior practical lights; they illuminate the covered rooms.
+cast_shadow = 0
 [node name="Light_Reception" type="OmniLight3D" parent="."]
 position = Vector3(0, 2.70, 14)
 light_color = Color(1.0, 0.78, 0.56, 1)
@@ -201,6 +202,7 @@ position = Vector3(0, 2.86, 20.22)
 scale = Vector3(2.2, 0.44, 0.08)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="Sign_Reception" type="Label3D" parent="."]
 position = Vector3(0, 2.86, 20.28)
 text = "RECEPÇÃO"
@@ -214,6 +216,7 @@ position = Vector3(-20, 2.86, 5.22)
 scale = Vector3(2.2, 0.44, 0.08)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="Sign_Cabana" type="Label3D" parent="."]
 position = Vector3(-20, 2.86, 5.28)
 text = "CABANA 07"
@@ -227,6 +230,7 @@ position = Vector3(18, 2.86, 5.22)
 scale = Vector3(2.2, 0.44, 0.08)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="Sign_Storage" type="Label3D" parent="."]
 position = Vector3(18, 2.86, 5.28)
 text = "DEPÓSITO"
@@ -240,6 +244,7 @@ position = Vector3(20, 2.86, -13.78)
 scale = Vector3(2.4, 0.44, 0.08)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="Sign_Infirmary" type="Label3D" parent="."]
 position = Vector3(20, 2.86, -13.72)
 text = "ENFERMARIA"
@@ -253,6 +258,7 @@ position = Vector3(0, 2.86, -23.78)
 scale = Vector3(2.9, 0.44, 0.08)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="Sign_Generator" type="Label3D" parent="."]
 position = Vector3(0, 2.86, -23.72)
 text = "SALA DO GERADOR"
@@ -328,23 +334,28 @@ position = Vector3(0, 3.31, 20.12)
 scale = Vector3(16.7, 0.22, 0.22)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="CabinRoofBeam_Front" type="MeshInstance3D" parent="."]
 position = Vector3(-20, 3.31, 5.12)
 scale = Vector3(12.7, 0.22, 0.22)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="StorageRoofBeam_Front" type="MeshInstance3D" parent="."]
 position = Vector3(18, 3.31, 5.12)
 scale = Vector3(12.7, 0.22, 0.22)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="InfirmaryRoofBeam_Front" type="MeshInstance3D" parent="."]
 position = Vector3(20, 3.31, -13.88)
 scale = Vector3(16.7, 0.22, 0.22)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
 [node name="GeneratorRoofBeam_Front" type="MeshInstance3D" parent="."]
 position = Vector3(0, 3.31, -23.88)
 scale = Vector3(14.7, 0.22, 0.22)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("TrimMaterial")
+cast_shadow = 0
