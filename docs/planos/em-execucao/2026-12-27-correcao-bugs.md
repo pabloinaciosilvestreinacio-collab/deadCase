@@ -32,6 +32,8 @@ Centralizar o diagnóstico e a correção de bugs e erros do protótipo — cons
 
 ## Passos
 
+**Progresso (2026-12-27, subagente de `correcao-bugs`, só leitura de código/logs; Godot não executado):** BUG-002 corrigido por leitura (`e9f7972`) com teste manual pendente; BUG-001 em investigação — logs gráficos do PC só mostram o aviso ambiental de ANGLE (driver Intel HD 630), nenhum erro do projeto confirmado; BUG-003 (P2, raio de `_update_interactable()`) registrado. Os itens abaixo seguem abertos até o teste manual no Godot 4.8 gráfico e o log exato do BUG-001.
+
 ### P0 — Console limpo (BUG-001)
 
 - [ ] Abrir o projeto no Godot 4.8 (GL Compatibility), rodar `scenes/Main.tscn` e capturar o log completo dos erros (editor, importação e execução gráfica), com passos de reprodução.

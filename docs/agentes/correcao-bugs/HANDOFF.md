@@ -1,32 +1,34 @@
 # Handoff — correcao-bugs
 
 - **Papel:** diagnosticar e corrigir bugs e erros do protótipo (console do Godot, gameplay, combate, UI, personagem e cenas), mantendo o backlog em `docs/BUGS.md` com causa raiz, correção mínima e teste de regressão.
-- **Status:** ativo (aguardando abertura do chat)
+- **Status:** ativo (aguardando validação manual no Godot gráfico)
 - **Atualizado em:** 2026-12-27
-- **Último harness/modelo:** — (a definir)
+- **Último harness/modelo:** subagente de `correcao-bugs` (OpenCode / DeepSeek V4.1 Flash)
 - **Worktree:** `.worktrees/correcao-bugs` · **Branch:** `frente/correcao-bugs`
 
 ## Estado atual
 
-- Nenhum bug foi corrigido ainda; o baseline (`f144b2b`) está intacto.
-- Backlog inicial em [`docs/BUGS.md`](../../BUGS.md), com dois P0 abertos:
-  - **BUG-001 — Erros no console no uso gráfico do Godot 4.8.** Sem log/passos registrados. A checagem headless da coordenação (importação no editor + 90 frames) passou sem erros, mas não cobre o modo gráfico nem gameplay.
-  - **BUG-002 — Infectado não recebe dano de arma.** Sem passos registrados. Pistas iniciais (não confirmadas): `scripts/player.gd::_fire()` (~linha 648) exige `GameState.has_weapon` e `aiming`, lança raio de até 70 m de `camera.global_position` na direção `-camera.global_transform.basis.z`, com máscara 1, `collide_with_areas = false` e o RID do jogador excluído; se acerta, procura `take_damage()` no collider/ancestrais; o dano cai em `scripts/infected.gd::take_damage()` (~linha 337). A câmera usa `SpringArm3D` com máscara 1 e `camera.h_offset`/`v_offset` para o ombro — o `h_offset` desloca a projeção, não o transform da câmera.
-- Os dois P0 foram transferidos do plano do `godot-prototipo` para esta frente; `godot-prototipo` segue com render, mundo e integração.
+- Backlog em [`docs/BUGS.md`](../../BUGS.md):
+  - **BUG-002 — Infectado não recebe dano de arma: `corrigido` por leitura (teste manual pendente).** Causa raiz: `scripts/player.gd::_fire()` lançava o raio de `camera.global_position` em `-camera.global_transform.basis.z`, mas a câmera fica sobre o ombro via `camera.h_offset` (~0,64–0,80 m) e `camera.v_offset` (~0,14–0,16 m); no Godot 4 os offsets deslocam o transform ajustado/frustum da câmera sem mover o transform do nó, então o raio passava ~0,80 m à esquerda e ~0,14 m abaixo do retículo, ao lado da cápsula do infectado. Patch: `_fire()` usa `camera.project_ray_origin()`/`project_ray_normal(get_viewport().get_visible_rect().size * 0.5)`; mantidos alcance 70 m, máscara 1, `collide_with_areas = false`, `exclude = [get_rid()]` e o fluxo `take_damage()` + hitmarker. Commit `e9f7972`.
+  - **BUG-001 — Erros no console no uso gráfico do Godot 4.8: `em investigação`.** Os logs gráficos existentes no PC (`%APPDATA%\Godot\app_userdata\Dead Case - Operacao Cabana 07\logs\`, 16:39–16:54, e a pasta com acento, 13:26–13:29) não têm nenhum `ERROR:`; só o aviso de engine/driver `low quality OpenGL 3.3 support, switching to ANGLE` (Intel HD Graphics 630, driver 27.20.100.8280). Logs com `ERROR: Node not found: "Body"` (`door.gd:15/16`) são do protótipo antigo `Dead_Case_Prototype_0_1` e não valem para o `door.gd`/`Door.tscn` atuais. Revisão estática não achou causa confirmável no projeto; hipóteses e evidência em `docs/BUGS.md` e `docs/em-desenvolvimento/correcao-bugs/BUG-001-logs-2026-12-27.md`.
+  - **BUG-003 — Raio de seleção de interação desalinhado da mira (novo, P2, `aberto`):** `player.gd::_update_interactable()` ainda usa `camera.global_position`/`-camera.global_transform.basis.z` (mesmo desalinhamento por `h_offset`/`v_offset`); contornado pelo fallback de proximidade por grupo. Não corrigido.
+- Nenhum teste foi executado e o Godot não foi rodado nesta sessão (pedido explícito do humano); tudo foi feito por leitura de código e dos logs já existentes no disco.
+
+## Avisos a outras frentes
+
+- **`godot-prototipo`, `interfaces-jogador` e `coordenacao`:** `scripts/player.gd` foi alterado em `_fire()` (commit `e9f7972`, BUG-002 — raio do tiro pelo centro real da tela via `project_ray_origin`/`project_ray_normal`, por causa de `h_offset`/`v_offset`). Patch mínimo, sem refatoração. `_update_interactable()` no mesmo arquivo ainda usa o raio antigo (BUG-003 registrado, não alterado). Nenhuma alteração em `infected.gd`, `actor.gd`, `game_state.gd`, `door.gd`, `interactable.gd`, `game_ui.gd`, `minimap.gd` nem em `scenes/`.
 
 ## Próximos passos
 
-1. Abrir a worktree `.worktrees/correcao-bugs`, ler o plano e rodar o projeto no Godot 4.8 gráfico para capturar o log completo (BUG-001).
-2. Reproduzir BUG-002 com passos claros (pegar a pistola, mirar, atirar, observar hitmarker/vida/morte) e registrar a evidência.
-3. Isolar causa raiz, corrigir com patch mínimo, testar o fluxo e atualizar `docs/BUGS.md` com status/causa/teste/commit.
-4. Atualizar `docs/TESTE_MANUAL.md` se o roteiro mudar e montar um roteiro mínimo de regressão.
-5. Atualizar plano, histórico, memórias e handoff; commitar na branch `frente/correcao-bugs` e fazer push.
+1. Humano validar manualmente no Godot 4.8 gráfico o BUG-002: pegar a pistola no depósito, mirar (RMB) e atirar em infectado comum, stalker e brute; conferir hitmarker, redução de vida (44 por tiro), morte/animação `death`, tiros no cenário e que atirar sem arma/sem mira não dispara. Confirmar que o tiro acerta o retículo (à direita do personagem).
+2. Humano enviar o texto exato dos "erros no console" do BUG-001 e os passos (execução ou editor); confrontar com o aviso de ANGLE do driver e, se houver erro do projeto, corrigir e confirmar console limpo no fluxo principal.
+3. Avaliar/corrigir o BUG-003 (`_update_interactable`) junto com `godot-prototipo`, se o fluxo de interação pedir; validar seleção de portas/itens/documentos/atores/gerador.
+4. Montar roteiro mínimo de regressão (manual ou `tests/`) e atualizar `docs/TESTE_MANUAL.md` se necessário; só então considerar o plano da frente concluído (BUG-001 e BUG-002 testados).
 
 ## Bloqueios e dependências
 
-- Falta o log completo dos erros de console do modo gráfico e passos de reprodução do BUG-001; reproduzir localmente primeiro.
-- Falta confirmar os passos exatos do BUG-002 (arma equipada, mira, alvo, obstáculos).
-- As demais frentes ainda não entregaram código; quando entregarem, esta frente apoia a caça a regressões reportadas.
+- Falta o log/mensagem exata do BUG-001 visto pelo humano (o `user://logs` não guarda o console do editor) e o teste manual no Godot 4.8 gráfico; sem isso o BUG-001 não sai de `em investigação` e o BUG-002 não é fechado como validado.
+- O único aviso de console registrado no PC é ambiental (driver Intel HD 630 antigo → ANGLE), não é erro do projeto e não deve ser silenciado no código.
 
 ## Contexto para retomar
 
