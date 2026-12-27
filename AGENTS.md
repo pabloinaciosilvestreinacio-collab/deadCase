@@ -27,6 +27,7 @@ docs/
   .gdignore                # docs não são recursos do jogo
   TESTE_MANUAL.md          # roteiro de validação (origem: pacote inicial)
   ASSET_CREDITS.md         # créditos e licenças (origem: pacote inicial)
+  BUGS.md                  # backlog único de bugs e erros (dono: correcao-bugs)
   agentes/
     README.md              # índice dos agentes de longo prazo e regras de memória
     _modelo/               # modelo de pasta de agente (não é um agente real)

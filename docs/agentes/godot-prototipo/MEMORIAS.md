@@ -2,7 +2,8 @@
 
 ## Decisões
 
-- **2026-12-27 — Prioridades da frente:** P0 = console limpo + dano de arma em infectados; P1 = baseline e otimização de render, mundo menos quadrado, integração de rigging e assets procedurais. Detalhes no plano da frente.
+- **2026-12-27 — Prioridades da frente:** baseline e otimização de render, mundo menos quadrado, integração de rigging e assets procedurais (P1 no plano da frente). Os P0 de console limpo e dano de arma em infectados passaram para `correcao-bugs` (BUG-001 e BUG-002 em `docs/BUGS.md`).
+- **2026-12-27 — Bugs e regressões:** bugs do jogo existente são registrados em `docs/BUGS.md` e tratados por `correcao-bugs`; regressões introduzidas por esta frente são corrigidas aqui mesmo.
 
 ## Aprendizados e restrições
 

@@ -26,3 +26,12 @@
 - **Resultado:** seis pastas de agente e cinco planos de frente ativos; nenhum código do jogo alterado.
 - **Commits:** `docs(agentes): criar frente de interfaces do jogador (inventário, diário e documentos)`
 - **Próximo passo:** abrir o chat da nova frente em `.worktrees/interfaces-jogador`.
+
+## 2026-12-27 — Frente `correcao-bugs` e backlog `docs/BUGS.md` criados
+
+- **Harness/modelo:** OpenCode / DeepSeek V4.1 Flash
+- **Plano:** [`2026-12-27-correcao-bugs.md`](../../planos/em-execucao/2026-12-27-correcao-bugs.md)
+- **O que foi feito:** a pedido do humano, criada a frente `correcao-bugs` (diagnóstico e correção de bugs/erros), com pasta de agente, branch `frente/correcao-bugs` e worktree `.worktrees/correcao-bugs`; criado o backlog único [`docs/BUGS.md`](../../BUGS.md) com BUG-001 (erros no console no modo gráfico) e BUG-002 (infectado não recebe dano de arma), transferidos do `godot-prototipo`; criada a pasta de evidências `docs/em-desenvolvimento/correcao-bugs/`; atualizados `AGENTS.md`, índice de agentes, plano-mestre, plano/handoff/memórias/histórico do `godot-prototipo` e memória da coordenação.
+- **Resultado:** sete pastas de agente e seis planos de frente ativos; nenhum código do jogo alterado e nenhum bug corrigido ainda.
+- **Commits:** `docs(agentes): criar frente de correção de bugs e registro de erros`
+- **Próximo passo:** abrir o chat da nova frente em `.worktrees/correcao-bugs`.
