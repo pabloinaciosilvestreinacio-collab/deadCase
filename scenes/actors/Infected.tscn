@@ -95,6 +95,7 @@ position = Vector3(0.05, 1.28, -0.175)
 rotation = Vector3(-0.14, 0, 0.2)
 mesh = SubResource("Mesh_Stain")
 material_override = SubResource("Mat_Blood")
+cast_shadow = 0
 
 [node name="Neck" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0, 1.54, -0.08)
@@ -114,6 +115,7 @@ material_override = SubResource("Mat_Skin")
 position = Vector3(0, -0.10, -0.06)
 mesh = SubResource("Mesh_Jaw")
 material_override = SubResource("Mat_Blood")
+cast_shadow = 0
 
 [node name="Hair" type="MeshInstance3D" parent="Visual/Head"]
 position = Vector3(0, 0.075, 0.03)
@@ -125,11 +127,13 @@ material_override = SubResource("Mat_Hair")
 position = Vector3(-0.055, 0.015, -0.138)
 mesh = SubResource("Mesh_Eye")
 material_override = SubResource("Mat_Eye")
+cast_shadow = 0
 
 [node name="EyeRight" type="MeshInstance3D" parent="Visual/Head"]
 position = Vector3(0.055, 0.015, -0.138)
 mesh = SubResource("Mesh_Eye")
 material_override = SubResource("Mat_Eye")
+cast_shadow = 0
 
 [node name="LeftArm" type="Node3D" parent="Visual"]
 position = Vector3(-0.29, 1.43, -0.06)

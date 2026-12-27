@@ -88,6 +88,7 @@ material_override = SubResource("Mat_Apron")
 position = Vector3(-0.12, 1.35, -0.145)
 mesh = SubResource("Mesh_Tag")
 material_override = SubResource("Mat_Tag")
+cast_shadow = 0
 
 [node name="Neck" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0, 1.56, 0)
@@ -120,6 +121,7 @@ position = Vector3(0, -0.45, -0.02)
 scale = Vector3(0.45, 0.45, 0.45)
 mesh = SubResource("Mesh_Head")
 material_override = SubResource("Mat_Skin")
+cast_shadow = 0
 
 [node name="RightArm" type="Node3D" parent="Visual"]
 position = Vector3(0.29, 1.43, 0)
@@ -134,6 +136,7 @@ position = Vector3(0, -0.45, -0.02)
 scale = Vector3(0.45, 0.45, 0.45)
 mesh = SubResource("Mesh_Head")
 material_override = SubResource("Mat_Skin")
+cast_shadow = 0
 
 [node name="LeftLeg" type="Node3D" parent="Visual"]
 position = Vector3(-0.125, 0.80, 0)

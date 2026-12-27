@@ -69,6 +69,9 @@ collision_mask = 1
 position = Vector3(0, 1.8, 0)
 mesh = SubResource("CylinderMesh_trunk")
 material_override = SubResource("Mat_Bark")
+visibility_range_end = 80.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Trunk"]
 position = Vector3(0, 1.6, 0)
@@ -79,33 +82,54 @@ position = Vector3(0.22, 0.25, 0.1)
 rotation = Vector3(0.2, 0, -0.55)
 mesh = SubResource("Mesh_Root")
 material_override = SubResource("Mat_Bark")
+visibility_range_end = 80.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
 
 [node name="RootB" type="MeshInstance3D" parent="."]
 position = Vector3(-0.22, 0.25, -0.1)
 rotation = Vector3(-0.2, 0, 0.55)
 mesh = SubResource("Mesh_Root")
 material_override = SubResource("Mat_Bark")
+visibility_range_end = 80.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
 
 [node name="Canopy1" type="MeshInstance3D" parent="."]
 position = Vector3(0, 2.85, 0)
 rotation = Vector3(0.04, 0.2, -0.02)
 mesh = SubResource("Mesh_Tier1")
 material_override = SubResource("Mat_PineDark")
+visibility_range_end = 80.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 
 [node name="Canopy2" type="MeshInstance3D" parent="."]
 position = Vector3(0.04, 4.15, -0.03)
 rotation = Vector3(-0.03, 1.1, 0.04)
 mesh = SubResource("Mesh_Tier2")
 material_override = SubResource("Mat_PineMid")
+visibility_range_end = 80.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 
 [node name="Canopy3" type="MeshInstance3D" parent="."]
 position = Vector3(-0.03, 5.35, 0.03)
 rotation = Vector3(0.03, 2.0, -0.03)
 mesh = SubResource("Mesh_Tier3")
 material_override = SubResource("Mat_PineDark")
+visibility_range_end = 80.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 
 [node name="Canopy4" type="MeshInstance3D" parent="."]
 position = Vector3(0, 6.45, 0)
 rotation = Vector3(0, 0.7, 0)
 mesh = SubResource("Mesh_Tier4")
 material_override = SubResource("Mat_PineMid")
+visibility_range_end = 80.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+cast_shadow = 0
