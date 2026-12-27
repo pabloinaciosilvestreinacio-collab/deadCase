@@ -664,8 +664,12 @@ func _fire() -> void:
 	pitch_pivot.rotation.x = clampf(pitch_pivot.rotation.x + deg_to_rad(1.15), deg_to_rad(-44.0), deg_to_rad(56.0))
 	_emit_status()
 
-	var origin: Vector3 = camera.global_position
-	var finish: Vector3 = origin + (-camera.global_transform.basis.z * 70.0)
+	# A câmera usa h_offset/v_offset para ficar sobre o ombro: o frustum é deslocado
+	# sem mover o transform, então o raio precisa sair do centro real da tela.
+	var screen_center: Vector2 = get_viewport().get_visible_rect().size * 0.5
+	var origin: Vector3 = camera.project_ray_origin(screen_center)
+	var direction: Vector3 = camera.project_ray_normal(screen_center)
+	var finish: Vector3 = origin + direction * 70.0
 	var query := PhysicsRayQueryParameters3D.create(origin, finish, 1)
 	query.collide_with_areas = false
 	query.collide_with_bodies = true
