@@ -25,6 +25,19 @@ Deixar o render mais leve, o mundo visualmente menos quadrado e integrar o perso
 - [ ] Revisar sombras direcionais, luzes, materiais, número de `MeshInstance3D` (árvores, estruturas, personagens), distâncias de visibilidade e opções de qualidade do GL Compatibility.
 - [ ] Otimizar (ex.: `MultiMesh` para árvores, materiais compartilhados, agrupamento de malhas, corte de luzes/sombras sem perda visual) e registrar o ganho mensurável antes/depois.
 
+**Progresso parcial (2026-12-27, subagente de `godot-prototipo`) — simplificação inicial feita por leitura/edição de cenas, sem executar o Godot, sem testes e sem medir FPS (pedido explícito do humano). Nenhum item acima foi marcado como concluído porque não há medição:**
+
+- `project.godot`: atlas de sombra direcional e posicional reduzidos de 4096 para 2048.
+- `scenes/Main.tscn`: `DirectionalLight3D` mantém sombra, com 2 splits (`directional_shadow_mode = 1`), distância máxima de 60 m e `shadow_blur = 1.5`.
+- `scenes/props/Tree.tscn`: `visibility_range_end = 80.0` com fade de 10 m (`visibility_range_fade_mode = 1`) nos 7 `MeshInstance3D`; `cast_shadow = 0` em `RootA`, `RootB` e `Canopy4`; colisão preservada. `MultiMesh` não foi tentado (arriscado sem abrir o editor) e fica como próximo passo.
+- `scenes/player/Player.tscn`: `Flashlight` sem sombra (`shadow_enabled = false`) e `cast_shadow = 0` em 8 malhas pequenas do personagem.
+- `scenes/world/ModelEnhancements.tscn`: `cast_shadow = 0` nas 121 malhas de detalhe; as 2 `OmniLight3D` já estavam sem sombra.
+- `scenes/world/ArchitectureFixes.tscn`: `cast_shadow = 0` em 11 malhas de detalhe; as 5 `OmniLight3D` já estavam sem sombra.
+- `scenes/world/Cabana07.tscn`: `cast_shadow = 0` em 26 malhas de piso/estrada/trilha e props pequenos.
+- `scenes/props/Interactable.tscn`, `scenes/actors/Infected.tscn`, `scenes/actors/Actor.tscn`: `cast_shadow = 0` em malhas minúsculas.
+- Validação: só revisão textual dos `.tscn` (IDs de recursos, `load_steps` e chaves sem duplicidade; nós referenciados por scripts e colisões intactos).
+- **Pendente:** baseline antes×depois no PC de referência (comparar com `c265ecd`), validação visual no Godot gráfico (lanterna sem sombra, fade das árvores a 70–80 m, sombra direcional até 60 m), `MultiMesh` para as árvores, `cast_shadow = 0` nos glTF instanciados (5 caixotes e 3 lamparinas) e demais otimizações listadas acima.
+
 ### P1 — Mundo visualmente menos quadrado
 
 - [ ] Substituir primitivos do cenário por modelos 3D onde houver maior impacto visual, começando pelos assets disponíveis (Poly Haven) e depois pelos lotes do Asset Forge.

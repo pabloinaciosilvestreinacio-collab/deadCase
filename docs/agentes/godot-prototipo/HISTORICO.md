@@ -17,3 +17,20 @@
 - **Resultado:** `godot-prototipo` segue com performance/render, melhorias visuais, integração de rigging e assets; correção de bugs/erros existentes fica com `correcao-bugs`.
 - **Commits:** `docs(agentes): criar frente de correção de bugs e registro de erros`
 - **Próximo passo:** primeira sessão registrar o baseline de performance e iniciar a otimização do render.
+
+## 2026-12-27 — P1 render: simplificação inicial de sombras e detalhes (sem execução do Godot)
+
+- **Harness/modelo:** subagente de `godot-prototipo` (OpenCode / DeepSeek V4.1 Flash)
+- **Plano:** [`2026-12-27-prototipo-godot.md`](../../planos/em-execucao/2026-12-27-prototipo-godot.md)
+- **O que foi feito:** simplificação de render por leitura e edição direta de cenas/config, **sem executar o Godot, sem testes e sem medir FPS** (a pedido do humano).
+  - `scenes/world/ArchitectureFixes.tscn` e `scenes/world/ModelEnhancements.tscn`: as 7 `OmniLight3D` já estavam com `shadow_enabled = false` (nada a mudar); `cast_shadow = 0` em 11 malhas de detalhe de `ArchitectureFixes` (placas, faixa de acesso, vigas de beiral) e em todas as 121 malhas de detalhe de `ModelEnhancements`.
+  - `scenes/Main.tscn`: `DirectionalLight3D` mantém sombra, mas com `directional_shadow_mode = 1` (2 splits em vez do padrão de 4), `directional_shadow_max_distance = 60.0` (padrão 100) e `shadow_blur = 1.5`.
+  - `project.godot`: `lights_and_shadows/directional_shadow/size=2048` e `lights_and_shadows/positional_shadow/atlas_size=2048` (padrão 4096).
+  - `scenes/props/Tree.tscn`: `visibility_range_end = 80.0` com margem de fade de 10 m (`visibility_range_fade_mode = 1`) nos 7 `MeshInstance3D`; `cast_shadow = 0` em `RootA`, `RootB` e `Canopy4` (tronco e copas principais continuam projetando sombra); colisão do tronco preservada.
+  - `scenes/player/Player.tscn`: `Flashlight` (SpotLight3D) com `shadow_enabled = false` (continua iluminando, deixa de renderizar mapa de sombra por quadro); `cast_shadow = 0` em 8 malhas pequenas do personagem.
+  - `scenes/world/Cabana07.tscn`: `cast_shadow = 0` em 26 malhas de piso/estrada/trilha e props pequenos.
+  - `scenes/props/Interactable.tscn`, `scenes/actors/Infected.tscn` e `scenes/actors/Actor.tscn`: `cast_shadow = 0` em malhas minúsculas (visual de itens/documentos, mancha/queixo/olhos do infectado, crachá/mãos do ator).
+- **Validação:** apenas revisão textual (CRLF/UTF-8 preservados, IDs de recursos e `load_steps` inalterados, sem chaves duplicadas em nó; colisões e nós referenciados por script intactos). O Godot não foi executado.
+- **Resultado:** simplificações aplicadas; ganho **não medido**. Baseline e comparação antes×depois seguem como próximo passo.
+- **Commits:** `perf(render): aliviar sombras e detalhes do mundo e do jogador`; `docs(agentes): registrar simplificação inicial de render`
+- **Próximo passo:** rodar o Godot 4.8 gráfico no PC de referência, comparar com `c265ecd` (versão anterior a esta simplificação) e validar visualmente os pontos de risco (lanterna sem sombra, fade das árvores entre 70 e 80 m, sombra direcional limitada a 60 m).

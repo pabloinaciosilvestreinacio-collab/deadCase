@@ -1,29 +1,39 @@
 # Handoff — godot-prototipo
 
 - **Papel:** dono do protótipo Godot: render mais leve, mundo visualmente menos quadrado e integração de assets/rigging no jogo. Bugs e erros do jogo existente são da frente [`correcao-bugs`](../correcao-bugs/HANDOFF.md).
-- **Status:** ativo (aguardando abertura do chat)
+- **Status:** ativo
 - **Atualizado em:** 2026-12-27
-- **Último harness/modelo:** — (a definir)
+- **Último harness/modelo:** subagente de `godot-prototipo` (OpenCode / DeepSeek V4.1 Flash)
 - **Worktree:** `.worktrees/godot-prototipo` · **Branch:** `frente/godot-prototipo`
 
 ## Estado atual
 
-- Baseline do protótipo (`f144b2b`) intacto; nenhuma alteração aplicada.
-- Em 2026-12-27 os P0 de console limpo (BUG-001) e dano de arma em infectados (BUG-002) passaram para a frente `correcao-bugs`; o backlog fica em [`docs/BUGS.md`](../../BUGS.md).
-- Checagem da coordenação em cópia temporária: importação no editor headless + 90 frames sem erros no console; não cobre o modo gráfico nem gameplay.
-- Leitura inicial: `scripts/player.gd` (movimento, câmera TPS, arma, melee, animações procedurais), `scripts/infected.gd` (IA, variantes, vida, animações procedurais), `scripts/game_ui.gd` (UI construída por código), cena principal `scenes/Main.tscn` → `scenes/world/Cabana07.tscn`.
+- Baseline do protótipo (`f144b2b`) versionado; em 2026-12-27 os P0 de console limpo (BUG-001) e dano de arma em infectados (BUG-002) passaram para a frente `correcao-bugs`; o backlog fica em [`docs/BUGS.md`](../../BUGS.md).
+- **P1 — render, simplificação inicial aplicada sem executar o Godot nem medir FPS** (a pedido do humano):
+  - `project.godot`: atlas de sombra direcional e posicional em 2048 (padrão 4096).
+  - `scenes/Main.tscn`: `DirectionalLight3D` com 2 splits, distância máxima de sombra 60 m e `shadow_blur = 1.5`; sombra direcional continua ligada.
+  - `scenes/props/Tree.tscn`: `visibility_range_end = 80.0` (fade de 10 m) nos 7 `MeshInstance3D`; `cast_shadow = 0` em raízes e topo (`RootA`, `RootB`, `Canopy4`).
+  - `scenes/player/Player.tscn`: lanterna (`Flashlight`, SpotLight3D) sem sombra (`shadow_enabled = false`); `cast_shadow = 0` em 8 malhas pequenas.
+  - `scenes/world/ModelEnhancements.tscn`: `cast_shadow = 0` nas 121 malhas de detalhe; as 2 `OmniLight3D` já estavam sem sombra.
+  - `scenes/world/ArchitectureFixes.tscn`: `cast_shadow = 0` em 11 malhas de detalhe; as 5 `OmniLight3D` já estavam sem sombra.
+  - `scenes/world/Cabana07.tscn`: `cast_shadow = 0` em 26 malhas de piso/estrada/trilha e props pequenos.
+  - `scenes/props/Interactable.tscn`, `scenes/actors/Infected.tscn`, `scenes/actors/Actor.tscn`: `cast_shadow = 0` em malhas minúsculas.
+- Nada foi aberto no Godot nesta sessão: sintaxe dos `.tscn` conferida só por revisão textual e **não há baseline nem ganho medido**.
+- Leitura inicial anterior (mantida): `scripts/player.gd` (movimento, câmera TPS, arma, melee, animações procedurais), `scripts/infected.gd` (IA, variantes, vida, animações procedurais), `scripts/game_ui.gd` (UI construída por código), cena principal `scenes/Main.tscn` → `scenes/world/Cabana07.tscn`.
 - `README.md` original ainda diz que o projeto não foi aberto no Godot; não confie nessa nota para o estado atual.
 
 ## Próximos passos
 
-1. Abrir a worktree `.worktrees/godot-prototipo`, ler o plano e rodar o projeto no Godot 4.8 gráfico para registrar o baseline de performance (cena inicial e combate).
-2. Atacar os maiores custos de render e registrar o ganho antes/depois.
-3. Melhorar o visual do mundo (substituir primitivos por modelos 3D, iluminação, composição) e integrar o personagem riggado entregue por `personagem-rigging` e os lotes de `assets-procedurais`.
-4. Atualizar plano, histórico, memórias e handoff; commitar na branch e fazer push.
+1. Abrir a worktree `.worktrees/godot-prototipo` no Godot 4.8 gráfico e registrar **baseline e depois** (FPS/tempo de quadro, draw calls, luzes/sombras) na cena inicial e em combate; para o "antes", usar `c265ecd` (commit anterior à simplificação de render) ou `git stash` das mudanças.
+2. Validar visualmente os pontos de risco da simplificação: lanterna sem sombra projetada, fade das árvores entre 70 e 80 m (evitar pop visível nos limites do mapa), sombra direcional sumindo após 60 m, placas/vigas sem sombra e possíveis erros de shader/console.
+3. Continuar o P1 — render: `MultiMeshInstance3D` para as 28 árvores (hoje 28 × 7 = 196 `MeshInstance3D`; colisões ficam nos `StaticBody3D` atuais), `cast_shadow = 0` nos glTF instanciados (5 caixotes e 3 lamparinas em `ModelEnhancements`, via cena importada ou filhos editáveis), agrupamento de malhas estáticas por material e revisão de luzes/qualidade do GL Compatibility.
+4. Melhorar o visual do mundo (substituir primitivos por modelos 3D, iluminação, composição) e integrar o personagem riggado entregue por `personagem-rigging` e os lotes de `assets-procedurais`.
+5. Atualizar plano, histórico, memórias e handoff; commitar na branch e fazer push.
 
 ## Bloqueios e dependências
 
 - Modelo/rig do personagem e assets procedurais ainda não entregues; o baseline de performance e as melhorias de mundo não dependem deles.
+- Medição de FPS/draw calls depende de rodar o Godot 4.8 gráfico no PC de referência (não feito nesta sessão por pedido explícito do humano).
 - Bugs/erros do jogo existente: registrar em `docs/BUGS.md` e avisar `correcao-bugs`; regressões introduzidas por esta frente são corrigidas aqui.
 
 ## Contexto para retomar
