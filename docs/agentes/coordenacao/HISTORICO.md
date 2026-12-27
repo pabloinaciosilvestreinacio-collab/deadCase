@@ -17,3 +17,12 @@
 - **Resultado:** frentes de protótipo Godot, personagem/rigging, UI e assets procedurais documentadas e prontas para chats separados; nenhum código do jogo alterado.
 - **Commits:** `f144b2b` — feat(prototipo): importar baseline do protótipo Godot 4.8; `docs(projeto): registrar fase 1, frentes ativas e handoffs`
 - **Próximo passo:** abrir os chats nas worktrees e integrar as entregas conforme forem chegando.
+
+## 2026-12-27 — Frente `interfaces-jogador` criada
+
+- **Harness/modelo:** OpenCode / DeepSeek V4.1 Flash
+- **Plano:** [`2026-12-27-interfaces-jogador.md`](../../planos/em-execucao/2026-12-27-interfaces-jogador.md)
+- **O que foi feito:** a pedido do humano, criada a frente `interfaces-jogador` (inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens), com plano, pasta de agente, branch `frente/interfaces-jogador` e worktree `.worktrees/interfaces-jogador`; escopo de `ui` ajustado para HUD, menus, diálogos, prompts, minimapa, identidade visual, helpers e modais; plano-mestre e índice de agentes atualizados com a divisão do `scripts/game_ui.gd`.
+- **Resultado:** seis pastas de agente e cinco planos de frente ativos; nenhum código do jogo alterado.
+- **Commits:** `docs(agentes): criar frente de interfaces do jogador (inventário, diário e documentos)`
+- **Próximo passo:** abrir o chat da nova frente em `.worktrees/interfaces-jogador`.

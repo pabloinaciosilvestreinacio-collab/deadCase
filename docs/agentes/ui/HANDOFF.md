@@ -1,6 +1,6 @@
 # Handoff — ui
 
-- **Papel:** finalizar a interface do protótipo (HUD, menus, inventário, diário, documentos, diálogos, prompts, minimapa e feedback de combate/dano), com identidade visual coesa, legibilidade e baixo custo.
+- **Papel:** finalizar a interface geral do protótipo (HUD, menus de início/pausa/morte/fim, diálogos, prompts, minimapa, feedback de combate/dano e identidade visual), com legibilidade e baixo custo. **Inventário, diário de evidências, leitor de documentos e itens** são da frente [`interfaces-jogador`](../interfaces-jogador/HANDOFF.md) desde 2026-12-27.
 - **Status:** ativo (aguardando abertura do chat)
 - **Atualizado em:** 2026-12-27
 - **Último harness/modelo:** — (a definir)
@@ -17,7 +17,7 @@
 
 1. Abrir a worktree `.worktrees/ui`, rodar o jogo e capturar o estado atual das telas em 1280×720 e 1600×900.
 2. Mapear telas/estados e definir uma direção visual curta (paleta, tipografia, ícones, espaçamento, hierarquia).
-3. Revisar HUD em jogo e todos os modais, incluindo estados vazios, navegação, foco e mouse/teclado.
+3. Revisar HUD em jogo e os modais da frente (início, pausa, diálogo, morte, fim de missão), incluindo estados vazios, navegação, foco e mouse/teclado. Inventário, diário e leitor de documentos ficam com `interfaces-jogador`.
 4. Corrigir responsividade, contraste e feedback de combate/dano; reduzir desperdício por frame.
 5. Validar o fluxo completo, atualizar `docs/TESTE_MANUAL.md` com os pontos de UI e registrar evidências.
 6. Atualizar plano, histórico, memórias e handoff; commitar na branch e fazer push.
@@ -33,5 +33,6 @@
 - **Plano-mestre:** [`docs/planos/em-execucao/2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
 - **API pública que deve ser preservada:** `show_interaction_prompt`, `hide_interaction_prompt`, `set_aiming`, `show_hitmarker`, `flash_damage`, `set_stamina`, `set_stance`, `set_flashlight_state`, `show_sector_banner`, `set_player_status`, `show_death` (chamadas por `player.gd`/outros via `has_method`).
 - **Dependências externas lidas pela UI:** sinais e campos de `GameState` (`inventory_changed`, `journal_changed`, `objective_changed`, `message_requested`, `document_opened`, `dialogue_opened`, `dialogue_closed`, `mission_finished`, `trust_changed`, `modal_open`, `inventory`, `documents`, `objective_text`, `INVENTORY_CAPACITY`, etc.) e o grupo `player` (posição, `CameraPivot`).
-- **Escopo:** editar `scripts/game_ui.gd`, `scripts/minimap.gd`, `scenes/ui/` e recursos próprios de UI. Não alterar regras de jogo, `game_state.gd` ou scripts de personagem/mundo sem alinhar com `godot-prototipo`/`coordenacao`.
+- **Escopo:** editar `scripts/minimap.gd`, `scenes/ui/`, recursos próprios de UI e, em `scripts/game_ui.gd`, HUD, menus (início, pausa, morte, fim), diálogos, prompts, feedback de combate/dano, helpers visuais, gerenciador de modais, `_process`, `_input` e a ligação de sinais em `_ready()`. Inventário, diário, leitor de documentos e itens pertencem a `interfaces-jogador` — não editar sem alinhar. Não alterar regras de jogo, `game_state.gd` ou scripts de personagem/mundo sem alinhar com `godot-prototipo`/`coordenacao`.
+- **Fronteira com `interfaces-jogador`:** as duas frentes editam `scripts/game_ui.gd`; se mudar um helper (`_flat_box`, `_styled_button`, `_make_center_panel`, `_label`, `_divider`, `_show_modal`, `_close_modal`), um atalho (`TAB`, `J`, `ESC`) ou a ligação de sinais em `_ready()`, registre no `HANDOFF.md` para a outra frente e para a `coordenacao`.
 - **Coordenadas do minimapa:** `WORLD_MIN_X=-48`, `WORLD_MAX_X=48`, `WORLD_MIN_Z=-44`, `WORLD_MAX_Z=38`; setores em `player.gd::_update_sector_banner()` e `minimap.gd::_location_for()` precisam continuar coerentes com o mapa.

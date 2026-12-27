@@ -4,7 +4,7 @@
 
 - **2026-12-27 — Fonte de verdade do protótipo:** este repositório (`deadCase`) é a fonte de verdade; o pacote em `C:\Users\User\Downloads\Dead_Case_Cabana_07_Godot_4_8_CORRIGIDO` é origem/snapshot e não deve ser editado como se fosse o projeto.
 - **2026-12-27 — Integração por branches:** `main` é a linha de integração; frentes de código usam `frente/<slug>` em worktrees `.worktrees/<slug>/`; a integração em `main` é feita pela `coordenacao` após teste mínimo.
-- **2026-12-27 — Escopos das frentes:** `godot-prototipo` responde por jogo, mundo, combate e render; `personagem-rigging` por modelo, rig e animações; `ui` por `scripts/game_ui.gd`, `scripts/minimap.gd` e `scenes/ui/`; `assets-procedurais` produz fora e entrega em lotes; `coordenacao` integra e mantém a memória.
+- **2026-12-27 — Escopos das frentes:** `godot-prototipo` responde por jogo, mundo, combate e render; `personagem-rigging` por modelo, rig e animações; `ui` por HUD, menus, diálogos, prompts, minimapa, identidade visual, helpers e gerenciador de modais em `scripts/game_ui.gd`/`scripts/minimap.gd`/`scenes/ui/`; `interfaces-jogador` por inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens no mesmo `scripts/game_ui.gd` (blocos distintos, integração conjunta pela coordenação); `assets-procedurais` produz fora e entrega em lotes; `coordenacao` integra e mantém a memória.
 - **2026-12-27 — README original:** mantido como registro histórico do pacote; o status real do projeto fica nos planos, handoffs e históricos.
 
 ## Aprendizados e restrições

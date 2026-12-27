@@ -7,7 +7,8 @@
 | `coordenacao` | [`coordenacao/`](coordenacao/HANDOFF.md) | Plano-mestre, escopos, handoffs, branches e integração em `main` | ativo | OpenCode / DeepSeek V4.1 Flash |
 | `godot-prototipo` | [`godot-prototipo/`](godot-prototipo/HANDOFF.md) | Console limpo, combate, performance/render, mundo e integração de assets no jogo | ativo (aguardando chat) | — |
 | `personagem-rigging` | [`personagem-rigging/`](personagem-rigging/HANDOFF.md) | Importação, rig e animações do personagem principal | ativo (aguardando chat) | — |
-| `ui` | [`ui/`](ui/HANDOFF.md) | Finalização de HUD, menus, inventário, diário e minimapa | ativo (aguardando chat) | — |
+| `ui` | [`ui/`](ui/HANDOFF.md) | Finalização de HUD, menus, diálogos, prompts, minimapa e identidade visual | ativo (aguardando chat) | — |
+| `interfaces-jogador` | [`interfaces-jogador/`](interfaces-jogador/HANDOFF.md) | Inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens | ativo (aguardando chat) | — |
 | `assets-procedurais` | [`assets-procedurais/`](assets-procedurais/HANDOFF.md) | Produção/catálogo de assets procedurais no Asset Forge e entrega em lotes | ativo (responsável humano) | — |
 
 Status possíveis: `ativo`, `pausado`, `bloqueado`, `encerrado`.

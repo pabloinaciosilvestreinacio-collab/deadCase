@@ -8,15 +8,15 @@
 ## Estado atual
 
 - Baseline do protótipo importado **sem alterações de código** para a raiz do repositório no commit `f144b2b` (origem: `C:\Users\User\Downloads\Dead_Case_Cabana_07_Godot_4_8_CORRIGIDO\Dead_Case_Cabana_07_Final`).
-- Fase 1 registrada: plano-mestre, quatro planos de frente e cinco pastas de agente (esta, `godot-prototipo`, `personagem-rigging`, `ui`, `assets-procedurais`).
+- Fase 1 registrada: plano-mestre, cinco planos de frente e seis pastas de agente (esta, `godot-prototipo`, `personagem-rigging`, `ui`, `interfaces-jogador`, `assets-procedurais`).
 - `main` é a linha de integração; as frentes de código usam branches `frente/<slug>` em worktrees `.worktrees/<slug>/`.
 - Checagem headless do baseline em cópia temporária: importação no editor + 90 frames de execução sem erros no console. Os erros relatados no uso gráfico **não** foram reproduzidos nem resolvidos.
 - Nenhuma correção de código, UI, rigging ou asset foi aplicada pela coordenação.
 
 ## Próximos passos
 
-1. Abrir os chats nas worktrees correspondentes: `.worktrees/godot-prototipo`, `.worktrees/personagem-rigging` e `.worktrees/ui`. O trabalho de Asset Forge acontece nos repositórios externos e é acompanhado pelo plano de `assets-procedurais`.
-2. Receber os handoffs das frentes, revisar as branches `frente/*` e integrar em `main` após o teste mínimo de cada entrega.
+1. Abrir os chats nas worktrees correspondentes: `.worktrees/godot-prototipo`, `.worktrees/personagem-rigging`, `.worktrees/ui` e `.worktrees/interfaces-jogador`. O trabalho de Asset Forge acontece nos repositórios externos e é acompanhado pelo plano de `assets-procedurais`.
+2. Receber os handoffs das frentes, revisar as branches `frente/*` e integrar em `main` após o teste mínimo de cada entrega. `ui` e `interfaces-jogador` editam o mesmo `scripts/game_ui.gd` em blocos diferentes: conferir se helpers, atalhos e a ligação de sinais em `_ready()` estão coerentes ao integrar as duas branches.
 3. Cobrar do humano: log completo dos erros de console no Godot 4.8 gráfico e links dos repositórios do Asset Forge.
 4. Atualizar este handoff e o plano-mestre a cada integração relevante.
 

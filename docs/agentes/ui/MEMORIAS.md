@@ -2,7 +2,8 @@
 
 ## Decisões
 
-- **2026-12-27 — Escopo da frente:** `scripts/game_ui.gd`, `scripts/minimap.gd`, `scenes/ui/` e recursos próprios de UI. Regras de jogo e `game_state.gd` não são alterados sem alinhamento.
+- **2026-12-27 — Escopo da frente:** `scripts/minimap.gd`, `scenes/ui/`, recursos próprios de UI e, em `scripts/game_ui.gd`, HUD, menus (início, pausa, morte, fim), diálogos, prompts, feedback de combate/dano, helpers visuais, gerenciador de modais, `_process`, `_input` e ligação de sinais em `_ready()`. Regras de jogo e `game_state.gd` não são alterados sem alinhamento.
+- **2026-12-27 — Divisão com `interfaces-jogador`:** inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens passaram para a frente `interfaces-jogador`, que edita esses blocos no mesmo `scripts/game_ui.gd`. Mudanças em helpers, atalhos (`TAB`, `J`, `ESC`) ou na ligação de sinais em `_ready()` precisam ser combinadas entre as duas frentes.
 - **2026-12-27 — API pública da UI preservada:** os métodos chamados por `player.gd` e outros scripts não podem sumir nem mudar de assinatura sem atualizar os chamadores em conjunto.
 
 ## Aprendizados e restrições
