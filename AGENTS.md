@@ -4,9 +4,10 @@ Este arquivo é a porta de entrada e a fonte única de verdade para qualquer age
 
 ## Projeto
 
-- Jogo de sobrevivência feito em Godot.
-- O projeto ainda está em definição. Não presuma versão do Godot, plataforma, pilares de design, narrativa ou arquitetura; descubra no repositório ou registre a decisão quando ela for tomada.
-- Documentação em português (pt-BR).
+- **Dead Case — Operação Cabana 07**: jogo de sobrevivência em **Godot 4.8**, renderer **GL Compatibility**, cena principal `scenes/Main.tscn`.
+- Fase atual: **protótipo 1**, com frentes paralelas de protótipo Godot, personagem/rigging, UI e assets procedurais (Asset Forge). Estado, prioridades e donos ficam nos planos ativos, não aqui.
+- O projeto Godot vive na raiz deste repositório (`project.godot`, `scenes/`, `scripts/`, `assets/`). `docs/` é documentação e não é recurso do jogo.
+- Documentação e commits em português (pt-BR).
 
 ## Hierarquia
 
@@ -21,7 +22,11 @@ Regra de ouro: o papel é do agente, não do modelo ou do harness. Trocar de har
 ```text
 AGENTS.md                  # fonte única de verdade (este arquivo)
 CLAUDE.md / GEMINI.md      # atalhos para harnesses que procuram esses nomes
+project.godot, scenes/, scripts/, assets/   # protótipo Godot 4.8
 docs/
+  .gdignore                # docs não são recursos do jogo
+  TESTE_MANUAL.md          # roteiro de validação (origem: pacote inicial)
+  ASSET_CREDITS.md         # créditos e licenças (origem: pacote inicial)
   agentes/
     README.md              # índice dos agentes de longo prazo e regras de memória
     _modelo/               # modelo de pasta de agente (não é um agente real)
@@ -86,12 +91,19 @@ docs(agentes): registrar handoff inicial do agente de gameplay
 - registra a separação entre input e inventário em MEMORIAS.md
 ```
 
+## Trabalho paralelo e branches
+
+- `main` é a linha de integração. Cada frente ativa tem um `slug` e trabalha na branch `frente/<slug>`; a `coordenacao` integra as branches em `main`.
+- Quando houver mais de um chat na mesma máquina, cada frente de código usa sua própria worktree em `.worktrees/<slug>/` (ignorada pelo Git e pelo Godot), aberta como diretório do chat. Não edite a worktree de outra frente.
+- Escopos por frente estão nos planos ativos. Não altere arquivos de outra frente sem combinar; se precisar, registre o pedido no `HANDOFF.md` e avise a `coordenacao`.
+- Ao terminar uma entrega, a frente atualiza plano, `HISTORICO.md`, `HANDOFF.md` e `MEMORIAS.md` (se houver algo durável), commita na própria branch e faz `git push -u origin frente/<slug>`. A integração em `main` é feita pela `coordenacao` (ou por quem ela autorizar), com os testes mínimos do plano.
+
 ## Fluxo mínimo em cada sessão
 
 **Ao começar**
 
 1. Leia este arquivo, o índice em `docs/agentes/README.md` e, se for um agente de longo prazo, seu `HANDOFF.md`, `MEMORIAS.md` e as últimas entradas do `HISTORICO.md`.
-2. Verifique o estado do Git e os planos ativos em `docs/planos/em-execucao/`.
+2. Verifique o estado do Git (`git status`, branch/worktree atual) e os planos ativos em `docs/planos/em-execucao/`.
 3. Se o trabalho nasceu agora, crie o plano a partir do modelo em `docs/em-desenvolvimento/` e promova-o para `em-execucao/` quando estiver aprovado.
 
 **Ao terminar**

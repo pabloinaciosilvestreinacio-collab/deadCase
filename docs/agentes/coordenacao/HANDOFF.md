@@ -1,0 +1,35 @@
+# Handoff — coordenacao
+
+- **Papel:** manter o plano-mestre, escopos, handoffs, branches e a integração em `main`; não implementa código do jogo.
+- **Status:** ativo
+- **Atualizado em:** 2026-12-27
+- **Último harness/modelo:** OpenCode / DeepSeek V4.1 Flash
+
+## Estado atual
+
+- Baseline do protótipo importado **sem alterações de código** para a raiz do repositório no commit `f144b2b` (origem: `C:\Users\User\Downloads\Dead_Case_Cabana_07_Godot_4_8_CORRIGIDO\Dead_Case_Cabana_07_Final`).
+- Fase 1 registrada: plano-mestre, quatro planos de frente e cinco pastas de agente (esta, `godot-prototipo`, `personagem-rigging`, `ui`, `assets-procedurais`).
+- `main` é a linha de integração; as frentes de código usam branches `frente/<slug>` em worktrees `.worktrees/<slug>/`.
+- Checagem headless do baseline em cópia temporária: importação no editor + 90 frames de execução sem erros no console. Os erros relatados no uso gráfico **não** foram reproduzidos nem resolvidos.
+- Nenhuma correção de código, UI, rigging ou asset foi aplicada pela coordenação.
+
+## Próximos passos
+
+1. Abrir os chats nas worktrees correspondentes: `.worktrees/godot-prototipo`, `.worktrees/personagem-rigging` e `.worktrees/ui`. O trabalho de Asset Forge acontece nos repositórios externos e é acompanhado pelo plano de `assets-procedurais`.
+2. Receber os handoffs das frentes, revisar as branches `frente/*` e integrar em `main` após o teste mínimo de cada entrega.
+3. Cobrar do humano: log completo dos erros de console no Godot 4.8 gráfico e links dos repositórios do Asset Forge.
+4. Atualizar este handoff e o plano-mestre a cada integração relevante.
+
+## Bloqueios e dependências
+
+- Log completo dos erros de console (Godot 4.8 gráfico/gameplay) ainda não fornecido.
+- URLs dos repositórios do Asset Forge ainda não registradas.
+- Fonte/versão exata do personagem a importar precisa ser confirmada com o humano.
+- O bug de dano de arma em infectados ainda não foi reproduzido com passos registrados.
+
+## Contexto para retomar
+
+- **Plano-mestre:** [`docs/planos/em-execucao/2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
+- **Índice de agentes:** [`docs/agentes/README.md`](../README.md)
+- **Baseline:** commit `f144b2b`; estrutura inicial de memória: commit `668cc3d`.
+- **Mapa:** `scenes/Main.tscn` → `scenes/world/Cabana07.tscn`; lógica em `scripts/`.

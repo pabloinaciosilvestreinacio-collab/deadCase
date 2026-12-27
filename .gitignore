@@ -26,3 +26,6 @@ Thumbs.db
 *.tmp
 *.swp
 .idea/
+
+# Worktrees locais das frentes paralelas
+.worktrees/

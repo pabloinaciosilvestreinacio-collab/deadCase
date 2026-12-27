@@ -1,0 +1,23 @@
+# Memórias — coordenacao
+
+## Decisões
+
+- **2026-12-27 — Fonte de verdade do protótipo:** este repositório (`deadCase`) é a fonte de verdade; o pacote em `C:\Users\User\Downloads\Dead_Case_Cabana_07_Godot_4_8_CORRIGIDO` é origem/snapshot e não deve ser editado como se fosse o projeto.
+- **2026-12-27 — Integração por branches:** `main` é a linha de integração; frentes de código usam `frente/<slug>` em worktrees `.worktrees/<slug>/`; a integração em `main` é feita pela `coordenacao` após teste mínimo.
+- **2026-12-27 — Escopos das frentes:** `godot-prototipo` responde por jogo, mundo, combate e render; `personagem-rigging` por modelo, rig e animações; `ui` por `scripts/game_ui.gd`, `scripts/minimap.gd` e `scenes/ui/`; `assets-procedurais` produz fora e entrega em lotes; `coordenacao` integra e mantém a memória.
+- **2026-12-27 — README original:** mantido como registro histórico do pacote; o status real do projeto fica nos planos, handoffs e históricos.
+
+## Aprendizados e restrições
+
+- Stack do baseline: Godot 4.8 stable, GL Compatibility, cena principal `scenes/Main.tscn`; mapa principal em `scenes/world/Cabana07.tscn`.
+- Checagem headless em 27/12/2026 (importação no editor + 90 frames) passou sem erros, mas não cobre erros gráficos nem gameplay manual. Não declarar "console limpo" no jogo real com base só nisso.
+- A UI é construída inteira em `scripts/game_ui.gd` (`_build_ui()`); `scenes/ui/GameUI.tscn` é mínimo.
+- Jogador, NPCs e infectados são primitivos com animações procedurais em código; o rigging precisa respeitar ou atualizar os caminhos de nós usados pelos scripts.
+- Assets versionados: Poly Haven CC0 em 1K e texturas PNG locais. Os packs Quaternius/KayKit citados em `docs/ASSET_CREDITS.md` não estão no repositório.
+- O `.gitignore` já cobre `.godot/`, builds, segredos e `.worktrees/`; `docs/.gdignore` impede o Godot de importar a documentação.
+
+## Preferências e combinados
+
+- Documentação e commits em português, com pouca burocracia e uma intenção por commit.
+- A coordenação organiza, registra e integra; não implementa correções de jogo.
+- Toda frente registra o que fez no próprio `HISTORICO.md` e deixa o `HANDOFF.md` pronto para outro harness assumir.

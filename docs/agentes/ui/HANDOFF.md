@@ -1,0 +1,37 @@
+# Handoff — ui
+
+- **Papel:** finalizar a interface do protótipo (HUD, menus, inventário, diário, documentos, diálogos, prompts, minimapa e feedback de combate/dano), com identidade visual coesa, legibilidade e baixo custo.
+- **Status:** ativo (aguardando abertura do chat)
+- **Atualizado em:** 2026-12-27
+- **Último harness/modelo:** — (a definir)
+- **Worktree:** `.worktrees/ui` · **Branch:** `frente/ui`
+
+## Estado atual
+
+- Nada foi alterado pela frente ainda. A UI é construída praticamente toda por código em `scripts/game_ui.gd` (`_build_ui()`); `scenes/ui/GameUI.tscn` é mínimo (raiz `CanvasLayer` com script).
+- `scripts/minimap.gd` é um `Control` desenhado com `_draw()`: usa coordenadas fixas do mundo (`WORLD_MIN/MAX`, construções e setores), `GameState` e o grupo `player`.
+- Telas/estados existentes: início, HUD (objetivo, vida, stamina, arma/munição, item médico, postura, lanterna, prompt de interação, mensagens, banner de setor, minimapa), pausa, inventário de 8 espaços, diário, leitor de documento, diálogo, morte e fim de missão.
+- Estilo atual: painéis escuros translúcidos com acento âmbar, inspiração survival horror; funcional, ainda sem revisão final de identidade, responsividade ou acessibilidade.
+
+## Próximos passos
+
+1. Abrir a worktree `.worktrees/ui`, rodar o jogo e capturar o estado atual das telas em 1280×720 e 1600×900.
+2. Mapear telas/estados e definir uma direção visual curta (paleta, tipografia, ícones, espaçamento, hierarquia).
+3. Revisar HUD em jogo e todos os modais, incluindo estados vazios, navegação, foco e mouse/teclado.
+4. Corrigir responsividade, contraste e feedback de combate/dano; reduzir desperdício por frame.
+5. Validar o fluxo completo, atualizar `docs/TESTE_MANUAL.md` com os pontos de UI e registrar evidências.
+6. Atualizar plano, histórico, memórias e handoff; commitar na branch e fazer push.
+
+## Bloqueios e dependências
+
+- Nenhum bloqueio técnico para começar. A direção de arte da UI pode ser alinhada com o humano.
+- Ícones/artes procedurais do Asset Forge, se forem usados na UI, dependem da frente `assets-procedurais`; não bloquear a revisão estrutural por isso.
+
+## Contexto para retomar
+
+- **Plano:** [`docs/planos/em-execucao/2026-12-27-ui.md`](../../planos/em-execucao/2026-12-27-ui.md)
+- **Plano-mestre:** [`docs/planos/em-execucao/2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
+- **API pública que deve ser preservada:** `show_interaction_prompt`, `hide_interaction_prompt`, `set_aiming`, `show_hitmarker`, `flash_damage`, `set_stamina`, `set_stance`, `set_flashlight_state`, `show_sector_banner`, `set_player_status`, `show_death` (chamadas por `player.gd`/outros via `has_method`).
+- **Dependências externas lidas pela UI:** sinais e campos de `GameState` (`inventory_changed`, `journal_changed`, `objective_changed`, `message_requested`, `document_opened`, `dialogue_opened`, `dialogue_closed`, `mission_finished`, `trust_changed`, `modal_open`, `inventory`, `documents`, `objective_text`, `INVENTORY_CAPACITY`, etc.) e o grupo `player` (posição, `CameraPivot`).
+- **Escopo:** editar `scripts/game_ui.gd`, `scripts/minimap.gd`, `scenes/ui/` e recursos próprios de UI. Não alterar regras de jogo, `game_state.gd` ou scripts de personagem/mundo sem alinhar com `godot-prototipo`/`coordenacao`.
+- **Coordenadas do minimapa:** `WORLD_MIN_X=-48`, `WORLD_MAX_X=48`, `WORLD_MIN_Z=-44`, `WORLD_MAX_Z=38`; setores em `player.gd::_update_sector_banner()` e `minimap.gd::_location_for()` precisam continuar coerentes com o mapa.

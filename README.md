@@ -1,5 +1,7 @@
 # DEAD CASE — Operação Cabana 07 (reconstrução integrada)
 
+> **Nota de organização (27/12/2026):** este README veio do pacote original e é mantido como registro histórico. O snapshot está versionado neste repositório; status atual, planos ativos e handoffs ficam em [`AGENTS.md`](AGENTS.md) e [`docs/planos/`](docs/planos/README.md).
+
 Projeto Godot 4.x, renderer Compatibility. A cena principal é `scenes/Main.tscn`.
 
 ## Conteúdo implementado
