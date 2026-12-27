@@ -1,0 +1,28 @@
+# Godot
+.godot/
+.import/
+.android/
+.mono/
+export.cfg
+export_presets.cfg
+export_credentials.cfg
+*.translation
+mono_crash.*.json
+
+# Builds e exports locais
+build/
+builds/
+dist/
+*.pck
+
+# Ambiente e segredos
+.env
+.env.*
+*.escf
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.idea/
