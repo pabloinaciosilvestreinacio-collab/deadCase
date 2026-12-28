@@ -4,8 +4,9 @@
 - **Dono:** `personagem-rigging`
 - **Branch:** `frente/personagem-rigging` · **Worktree:** `.worktrees/personagem-rigging`
 - **Criado em:** 2026-12-27
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Artefatos relacionados:** [`HANDOFF.md` do agente](../../agentes/personagem-rigging/HANDOFF.md), [`docs/ASSET_CREDITS.md`](../../ASSET_CREDITS.md)
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir **geometria** (proporções, arquétipos, vestuário) e época 2003.
 
 ## Objetivo
 

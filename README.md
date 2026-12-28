@@ -1,6 +1,6 @@
 # DEAD CASE — Operação Cabana 07 (reconstrução integrada)
 
-> **Nota de organização (27/12/2026):** este README veio do pacote original e é mantido como registro histórico. O snapshot está versionado neste repositório; regras e visão geral ficam em [`AGENTS.md`](AGENTS.md), frentes ativas e handoffs em [`docs/agentes/README.md`](docs/agentes/README.md), planos em [`docs/planos/em-execucao/README.md`](docs/planos/em-execucao/README.md) e bugs/erros em [`docs/BUGS.md`](docs/BUGS.md).
+> **Nota de organização (27/12/2026):** este README veio do pacote original e é mantido como registro histórico. O snapshot está versionado neste repositório; regras e visão geral ficam em [`AGENTS.md`](AGENTS.md), frentes ativas e handoffs em [`docs/agentes/README.md`](docs/agentes/README.md), planos em [`docs/planos/em-execucao/README.md`](docs/planos/em-execucao/README.md), bugs/erros em [`docs/BUGS.md`](docs/BUGS.md) e a bíblia de referências visual (leitura obrigatória para todo agente) em [`docs/BIBLIA_REFERENCIAS.md`](docs/BIBLIA_REFERENCIAS.md), com a prancha em [`docs/referencias/`](docs/referencias/biblia-de-referencias-preview.jpg).
 
 Projeto Godot 4.x, renderer Compatibility. A cena principal é `scenes/Main.tscn`.
 

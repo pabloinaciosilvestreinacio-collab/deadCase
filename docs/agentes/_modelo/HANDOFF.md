@@ -6,6 +6,7 @@
 - **Status:** <ativo | pausado | bloqueado | encerrado>
 - **Atualizado em:** AAAA-MM-DD
 - **Último harness/modelo:** <ex.: Claude Code / Opus; ou "qualquer">
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg).
 
 ## Estado atual
 
@@ -23,5 +24,6 @@
 ## Contexto para retomar
 
 - **Plano ativo:** <link para docs/planos/em-execucao/... ou "nenhum">
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md); blocos a conferir conforme a tarefa (iconografia/UI, mood cores, geometria, ambiência, época 2003).
 - **Arquivos e artefatos principais:** <links>
 - **Decisões recentes:** <links para MEMORIAS.md / HISTORICO.md>

@@ -2,9 +2,10 @@
 
 - **Papel:** diagnosticar e corrigir bugs e erros do protótipo (console do Godot, gameplay, combate, UI, personagem e cenas), mantendo o backlog em `docs/BUGS.md` com causa raiz, correção mínima e teste de regressão.
 - **Status:** ativo (aguardando validação manual no Godot gráfico)
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Último harness/modelo:** subagente de `correcao-bugs` (OpenCode / DeepSeek V4.1 Flash)
 - **Worktree:** `.worktrees/correcao-bugs` · **Branch:** `frente/correcao-bugs`
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir se a correção não contraria visual, UI, paleta ou época 2003.
 
 ## Estado atual
 

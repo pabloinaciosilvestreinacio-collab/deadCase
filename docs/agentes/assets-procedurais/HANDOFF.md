@@ -2,9 +2,10 @@
 
 - **Papel:** acompanhar a produção de assets procedurais nos repositórios do Asset Forge, manter o catálogo/entrega em lotes e preparar a integração no Dead Case.
 - **Status:** ativo (frente em produção pelo humano; agente/harness ainda não atribuído)
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Último harness/modelo:** — (produção em paralelo pelo humano no Asset Forge)
 - **Branch/worktree deste repositório:** não se aplica; o trabalho acontece nos repositórios do Asset Forge e entra no jogo pela frente de integração.
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir sobretudo **geometria**, **ambiência** e **mood cores**.
 
 ## Estado atual
 

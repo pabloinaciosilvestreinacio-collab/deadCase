@@ -2,9 +2,10 @@
 
 - **Papel:** finalizar a interface geral do protótipo (HUD, menus de início/pausa/morte/fim, diálogos, prompts, minimapa, feedback de combate/dano e identidade visual), com legibilidade e baixo custo. **Inventário, diário de evidências, leitor de documentos e itens** são da frente [`interfaces-jogador`](../interfaces-jogador/HANDOFF.md) desde 2026-12-27.
 - **Status:** ativo (aguardando abertura do chat)
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Último harness/modelo:** — (a definir)
 - **Worktree:** `.worktrees/ui` · **Branch:** `frente/ui`
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir sobretudo **iconografia e UI**, **mood cores** e a época 2003.
 
 ## Estado atual
 

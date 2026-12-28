@@ -2,9 +2,10 @@
 
 - **Papel:** cuidar das interfaces voltadas ao jogador — inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens — em coordenação com a frente `ui` (que mantém HUD, menus, diálogos, minimapa e identidade visual).
 - **Status:** ativo (aguardando abertura do chat)
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Último harness/modelo:** — (a definir)
 - **Worktree:** `.worktrees/interfaces-jogador` · **Branch:** `frente/interfaces-jogador`
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir sobretudo **iconografia e UI** (grades, ícones de itens, painéis e leitor) e a época 2003.
 
 ## Estado atual
 

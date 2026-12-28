@@ -9,6 +9,14 @@ Este arquivo é a porta de entrada e a fonte única de verdade para qualquer age
 - O projeto Godot vive na raiz deste repositório (`project.godot`, `scenes/`, `scripts/`, `assets/`). `docs/` é documentação e não é recurso do jogo.
 - Documentação e commits em português (pt-BR).
 
+## Bíblia de referências (leitura obrigatória)
+
+- [`docs/BIBLIA_REFERENCIAS.md`](docs/BIBLIA_REFERENCIAS.md) descreve a direção visual do jogo; a prancha original fica em [`docs/referencias/biblia-de-referencias.png`](docs/referencias/biblia-de-referencias.png), com preview leve em [`docs/referencias/biblia-de-referencias-preview.jpg`](docs/referencias/biblia-de-referencias-preview.jpg).
+- **Todo agente — de longo prazo, orquestrador ou subagente — lê `docs/BIBLIA_REFERENCIAS.md` e abre a prancha (ou o preview) antes de criar, alterar ou avaliar qualquer coisa neste repositório**, mesmo em tarefas que pareçam só de código. O orquestrador inclui essa leitura no briefing de todo subagente.
+- Em conflito entre texto (docs, código, descrição) e imagem, **vale a imagem**, salvo pedido explícito do humano em contrário; registre o desvio no `HISTORICO.md`/`HANDOFF.md` da frente.
+- Ao registrar uma entrega, indique no histórico/handoff que a bíblia foi consultada e qual bloco foi conferido (iconografia/UI, mood cores, geometria, ambiência ou época 2003).
+- Não edite nem substitua os arquivos de `docs/referencias/` por conta própria: mudanças na bíblia passam pela `coordenacao` e pelo humano.
+
 ## Hierarquia
 
 1. **Orquestrador** — o agente principal da sessão no harness. Entende o objetivo, consulta os planos, delega, integra o resultado, mantém a memória em dia e responde pelos commits. Se tiver um papel permanente (não apenas a sessão atual), também tem pasta própria.
@@ -28,6 +36,8 @@ docs/
   TESTE_MANUAL.md          # roteiro de validação (origem: pacote inicial)
   ASSET_CREDITS.md         # créditos e licenças (origem: pacote inicial)
   BUGS.md                  # backlog único de bugs e erros (dono: correcao-bugs)
+  BIBLIA_REFERENCIAS.md    # direção visual oficial (leitura obrigatória)
+  referencias/             # prancha original + preview da bíblia (não editar)
   agentes/
     README.md              # índice dos agentes de longo prazo e regras de memória
     _modelo/               # modelo de pasta de agente (não é um agente real)
@@ -103,13 +113,14 @@ docs(agentes): registrar handoff inicial do agente de gameplay
 
 **Ao começar**
 
-1. Leia este arquivo, o índice em `docs/agentes/README.md` e, se for um agente de longo prazo, seu `HANDOFF.md`, `MEMORIAS.md` e as últimas entradas do `HISTORICO.md`.
-2. Verifique o estado do Git (`git status`, branch/worktree atual) e os planos ativos em `docs/planos/em-execucao/`.
-3. Se o trabalho nasceu agora, crie o plano a partir do modelo em `docs/em-desenvolvimento/` e promova-o para `em-execucao/` quando estiver aprovado.
+1. Leia este arquivo inteiro e, em seguida, [`docs/BIBLIA_REFERENCIAS.md`](docs/BIBLIA_REFERENCIAS.md); abra a prancha original ou o preview de `docs/referencias/` antes de agir. Se você for subagente, o orquestrador garante que esse material está no seu briefing.
+2. Leia o índice em `docs/agentes/README.md` e, se for um agente de longo prazo, seu `HANDOFF.md`, `MEMORIAS.md` e as últimas entradas do `HISTORICO.md`.
+3. Verifique o estado do Git (`git status`, branch/worktree atual) e os planos ativos em `docs/planos/em-execucao/`.
+4. Se o trabalho nasceu agora, crie o plano a partir do modelo em `docs/em-desenvolvimento/` e promova-o para `em-execucao/` quando estiver aprovado.
 
 **Ao terminar**
 
 1. Atualize o plano (passos e resultado) e os artefatos em `docs/em-desenvolvimento/` que mudaram.
-2. Atualize a memória: `HISTORICO.md` (nova entrada ao final), `MEMORIAS.md` (se houver decisão ou aprendizado durável) e `HANDOFF.md` (estado atual e próximos passos). Subagente efêmero devolve esse resumo ao solicitante.
+2. Atualize a memória: `HISTORICO.md` (nova entrada ao final, incluindo que a bíblia de referências foi consultada e como), `MEMORIAS.md` (se houver decisão ou aprendizado durável) e `HANDOFF.md` (estado atual e próximos passos). Subagente efêmero devolve esse resumo ao solicitante.
 3. Faça commit(s) em unidades coerentes, com o assunto relevante registrado no histórico.
 4. Se o plano terminou ou foi cancelado, mova-o para `docs/planos/executados/` com a seção **Resultado** preenchida.

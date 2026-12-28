@@ -3,8 +3,9 @@
 - **Status:** em execução
 - **Dono:** `coordenacao`
 - **Criado em:** 2026-12-27
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Artefatos relacionados:** planos das frentes abaixo e [`docs/agentes/README.md`](../../agentes/README.md)
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — todo agente consulta antes de qualquer tarefa e registra no histórico qual bloco conferiu.
 
 ## Objetivo
 

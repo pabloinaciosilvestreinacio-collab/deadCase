@@ -2,9 +2,10 @@
 
 - **Papel:** importar o personagem principal para o Godot 4.8, montar/revisar rig humanoide e animações mais complexas e integrá-los ao jogador do protótipo.
 - **Status:** ativo (aguardando abertura do chat)
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Último harness/modelo:** — (a definir)
 - **Worktree:** `.worktrees/personagem-rigging` · **Branch:** `frente/personagem-rigging`
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir sobretudo o bloco **geometria** (proporções, arquétipos e vestuário) e a época 2003.
 
 ## Estado atual
 

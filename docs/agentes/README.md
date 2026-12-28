@@ -2,6 +2,8 @@
 
 Índice único dos papéis com responsabilidade contínua neste repositório. Subagentes efêmeros não entram aqui.
 
+> **Antes de qualquer tarefa:** todo agente (de longo prazo, orquestrador ou subagente) lê [`docs/BIBLIA_REFERENCIAS.md`](../BIBLIA_REFERENCIAS.md) e abre a prancha em [`docs/referencias/`](../referencias/biblia-de-referencias-preview.jpg). Em conflito entre texto e imagem, vale a imagem, salvo pedido explícito do humano; desvios são registrados no histórico/handoff da frente. Regra completa no [`AGENTS.md`](../../AGENTS.md#bíblia-de-referências-leitura-obrigatória).
+
 | Agente | Pasta | Papel | Status | Último harness |
 | --- | --- | --- | --- | --- |
 | `coordenacao` | [`coordenacao/`](coordenacao/HANDOFF.md) | Plano-mestre, escopos, handoffs, branches e integração em `main` | ativo | OpenCode / DeepSeek V4.1 Flash |
@@ -50,7 +52,8 @@ Para criar:
 ## Regras simples
 
 - Um agente de longo prazo tem uma única pasta; o `slug` não muda quando o harness ou o modelo muda.
-- O `HANDOFF.md` é o primeiro arquivo que outro harness deve ler ao assumir o papel, seguido de `MEMORIAS.md` e das últimas entradas de `HISTORICO.md`.
+- O `HANDOFF.md` é o primeiro arquivo que outro harness deve ler ao assumir o papel — sempre depois de ler o `AGENTS.md`, a [`bíblia de referências`](../BIBLIA_REFERENCIAS.md) e olhar a prancha —, seguido de `MEMORIAS.md` e das últimas entradas de `HISTORICO.md`.
+- Todo `HISTORICO.md` de entrega registra que a bíblia de referências foi consultada e qual bloco foi conferido; todo `HANDOFF.md` mantém o link da bíblia no topo e no contexto para retomar.
 - Subagente efêmero não ganha pasta: o solicitante registra o resultado importante no próprio `HISTORICO.md` (e em `MEMORIAS.md`, se for durável).
 - Se um subagente for promovido a agente de longo prazo, crie a pasta dele, registre-o no índice e anote a promoção no histórico do solicitante.
 - Pausar ou encerrar um agente não apaga a pasta: atualize o status no índice e no handoff para preservar a memória.

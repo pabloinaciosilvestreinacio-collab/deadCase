@@ -13,3 +13,4 @@
 ## Preferências e combinados
 
 - <Ex.: "Commits desta frente usam o escopo `gameplay`.">
+- Toda tarefa começa lendo [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e olhando a prancha em `docs/referencias/`; registre a consulta e eventuais desvios no histórico/handoff.

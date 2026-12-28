@@ -4,8 +4,9 @@
 - **Dono:** `assets-procedurais` (responsável atual: humano; agente/harness ainda não atribuído)
 - **Branch/worktree deste repositório:** não se aplica — a produção acontece nos repositórios do Asset Forge e entra no jogo pela frente de integração
 - **Criado em:** 2026-12-27
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Artefatos relacionados:** [`HANDOFF.md` do agente](../../agentes/assets-procedurais/HANDOFF.md), [`docs/ASSET_CREDITS.md`](../../ASSET_CREDITS.md)
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — todo lote deve seguir **geometria**, **ambiência**, **mood cores** e época 2003.
 
 ## Objetivo
 

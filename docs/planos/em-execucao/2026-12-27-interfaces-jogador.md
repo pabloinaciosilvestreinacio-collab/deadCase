@@ -4,8 +4,9 @@
 - **Dono:** `interfaces-jogador`
 - **Branch:** `frente/interfaces-jogador` · **Worktree:** `.worktrees/interfaces-jogador`
 - **Criado em:** 2026-12-27
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Artefatos relacionados:** [`HANDOFF.md` do agente](../../agentes/interfaces-jogador/HANDOFF.md), [`docs/TESTE_MANUAL.md`](../../TESTE_MANUAL.md), plano [`2026-12-27-ui.md`](2026-12-27-ui.md)
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir **iconografia e UI** (grades, ícones, painéis, leitor) e época 2003.
 
 ## Objetivo
 

@@ -4,8 +4,9 @@
 - **Dono:** `correcao-bugs`
 - **Branch:** `frente/correcao-bugs` · **Worktree:** `.worktrees/correcao-bugs`
 - **Criado em:** 2026-12-27
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Artefatos relacionados:** [`HANDOFF.md` do agente](../../agentes/correcao-bugs/HANDOFF.md), [`docs/BUGS.md`](../../BUGS.md), [`docs/em-desenvolvimento/correcao-bugs/`](../../em-desenvolvimento/correcao-bugs/README.md), [`docs/TESTE_MANUAL.md`](../../TESTE_MANUAL.md)
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — ao corrigir algo visível, conferir se o resultado não contraria a direção visual nem a época 2003.
 
 ## Objetivo
 

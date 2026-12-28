@@ -4,8 +4,9 @@
 - **Dono:** `godot-prototipo`
 - **Branch:** `frente/godot-prototipo` · **Worktree:** `.worktrees/godot-prototipo`
 - **Criado em:** 2026-12-27
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Artefatos relacionados:** [`HANDOFF.md` do agente](../../agentes/godot-prototipo/HANDOFF.md), [`docs/TESTE_MANUAL.md`](../../TESTE_MANUAL.md)
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg) — conferir **ambiência**, **mood cores** e época 2003 antes de mexer em mundo/render.
 
 ## Objetivo
 

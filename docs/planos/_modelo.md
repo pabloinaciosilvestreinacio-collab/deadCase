@@ -5,6 +5,7 @@
 - **Criado em:** AAAA-MM-DD
 - **Atualizado em:** AAAA-MM-DD
 - **Artefatos relacionados:** <links ou "nenhum">
+- **Bíblia de referências (leitura obrigatória):** [`docs/BIBLIA_REFERENCIAS.md`](../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../referencias/biblia-de-referencias-preview.jpg); registrar no histórico qual bloco foi conferido e qualquer desvio.
 
 ## Objetivo
 

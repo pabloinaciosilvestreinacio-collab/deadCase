@@ -2,9 +2,10 @@
 
 - **Papel:** dono do protótipo Godot: render mais leve, mundo visualmente menos quadrado e integração de assets/rigging no jogo. Bugs e erros do jogo existente são da frente [`correcao-bugs`](../correcao-bugs/HANDOFF.md).
 - **Status:** ativo
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Último harness/modelo:** subagente de `godot-prototipo` (OpenCode / DeepSeek V4.1 Flash)
 - **Worktree:** `.worktrees/godot-prototipo` · **Branch:** `frente/godot-prototipo`
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg).
 
 ## Estado atual
 

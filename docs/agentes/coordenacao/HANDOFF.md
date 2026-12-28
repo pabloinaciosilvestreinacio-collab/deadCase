@@ -2,13 +2,15 @@
 
 - **Papel:** manter o plano-mestre, escopos, handoffs, branches e a integração em `main`; não implementa código do jogo.
 - **Status:** ativo
-- **Atualizado em:** 2026-12-27
+- **Atualizado em:** 2026-12-28
 - **Último harness/modelo:** OpenCode / DeepSeek V4.1 Flash
+- **Bíblia de referências (leitura obrigatória antes de qualquer tarefa):** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha em [`docs/referencias/`](../../referencias/biblia-de-referencias-preview.jpg).
 
 ## Estado atual
 
 - Baseline do protótipo importado **sem alterações de código** para a raiz do repositório no commit `f144b2b` (origem: `C:\Users\User\Downloads\Dead_Case_Cabana_07_Godot_4_8_CORRIGIDO\Dead_Case_Cabana_07_Final`).
 - Fase 1 registrada: plano-mestre, seis planos de frente e sete pastas de agente (esta, `godot-prototipo`, `personagem-rigging`, `ui`, `interfaces-jogador`, `correcao-bugs`, `assets-procedurais`).
+- **Bíblia de referências visual versionada** em [`docs/referencias/`](../../referencias/biblia-de-referencias.png) (original + preview) e descrita em [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md); a consulta antes de qualquer tarefa é leitura obrigatória para todos os agentes, inclusive subagentes, registrada no `AGENTS.md`, no índice de agentes, nos handoffs e nos planos das frentes. Em conflito entre texto e imagem, vale a imagem, salvo pedido explícito do humano; mudanças na bíblia passam pela `coordenacao` e pelo humano.
 - Backlog único de bugs e erros em `docs/BUGS.md`, sob a frente `correcao-bugs`; BUG-001 (console no modo gráfico) e BUG-002 (dano de arma em infectados) são os P0 abertos.
 - `main` é a linha de integração; as frentes de código usam branches `frente/<slug>` em worktrees `.worktrees/<slug>/`.
 - Checagem headless do baseline em cópia temporária: importação no editor + 90 frames de execução sem erros no console. Os erros relatados no uso gráfico **não** foram reproduzidos nem resolvidos.
@@ -16,7 +18,7 @@
 
 ## Próximos passos
 
-1. Abrir os chats nas worktrees correspondentes: `.worktrees/godot-prototipo`, `.worktrees/personagem-rigging`, `.worktrees/ui`, `.worktrees/interfaces-jogador` e `.worktrees/correcao-bugs`. O trabalho de Asset Forge acontece nos repositórios externos e é acompanhado pelo plano de `assets-procedurais`.
+1. Abrir os chats nas worktrees correspondentes: `.worktrees/godot-prototipo`, `.worktrees/personagem-rigging`, `.worktrees/ui`, `.worktrees/interfaces-jogador` e `.worktrees/correcao-bugs` — todas sincronizadas com a bíblia de referências. O trabalho de Asset Forge acontece nos repositórios externos, também guiado pela bíblia, e é acompanhado pelo plano de `assets-procedurais`.
 2. Receber os handoffs das frentes, revisar as branches `frente/*` e integrar em `main` após o teste mínimo de cada entrega. `ui` e `interfaces-jogador` editam o mesmo `scripts/game_ui.gd` em blocos diferentes: conferir se helpers, atalhos e a ligação de sinais em `_ready()` estão coerentes ao integrar as duas branches. `correcao-bugs` pode tocar qualquer script/cena: revisar se o patch é mínimo, se tem aval da frente dona e se `docs/BUGS.md` foi atualizado.
 3. Cobrar do humano: log completo dos erros de console no Godot 4.8 gráfico e links dos repositórios do Asset Forge.
 4. Atualizar este handoff e o plano-mestre a cada integração relevante.

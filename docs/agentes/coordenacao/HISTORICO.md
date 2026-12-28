@@ -44,3 +44,13 @@
 - **Resultado:** todos os agentes, planos, branches e o backlog de bugs têm um ponto de entrada único e coerente no repositório.
 - **Commits:** `docs(projeto): consolidar índices de agentes, planos e entrada do repositório`
 - **Próximo passo:** abrir os chats das frentes nas worktrees e integrar as entregas conforme chegarem.
+
+## 2026-12-28 — Bíblia de referências visual incorporada como leitura obrigatória
+
+- **Harness/modelo:** OpenCode / DeepSeek V4.1 Flash
+- **Plano:** [`2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
+- **Bíblia consultada nesta sessão:** [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) e prancha [`docs/referencias/biblia-de-referencias-preview.jpg`](../../referencias/biblia-de-referencias-preview.jpg) (blocos iconografia/UI, mood cores, geometria, ambiência e nota de época 2003).
+- **O que foi feito:** a pedido do humano, copiada a prancha `F:\bibliaRferencias.png` para [`docs/referencias/biblia-de-referencias.png`](../../referencias/biblia-de-referencias.png) (SHA-256 `8C38BE9E4FE456632C357371FC0EAF7C1009C170B79FC93FABA22A0CFF1C297A`) com preview JPEG leve [`biblia-de-referencias-preview.jpg`](../../referencias/biblia-de-referencias-preview.jpg); criado [`docs/BIBLIA_REFERENCIAS.md`](../../BIBLIA_REFERENCIAS.md) descrevendo os blocos, a época 2003, a governança e como cada frente aplica a bíblia; transformada a consulta em leitura obrigatória para todo agente (longo prazo, orquestrador e subagente) em `AGENTS.md`, `docs/agentes/README.md`, modelos de `HANDOFF.md`/`MEMORIAS.md`/plano, handoffs e planos das sete frentes e nota do `README.md` da raiz.
+- **Resultado:** bíblia versionada em `main` e regra de consulta obrigatória registrada em todos os pontos de entrada; nenhum código do jogo alterado.
+- **Commits:** `docs(agentes): adicionar bíblia de referências como leitura obrigatória`
+- **Próximo passo:** sincronizar as branches/worktrees `frente/*` com `main` para que as frentes já abram com a bíblia e as regras novas; cobrar a consulta registrada no histórico a cada entrega.
