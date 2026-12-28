@@ -128,6 +128,27 @@ tmp.from_pydata(positions, [], [[i for i, _ in f] for f in body_faces])
 tmp.update()
 normals = [v.normal.copy() for v in tmp.vertices]
 bpy.data.meshes.remove(tmp)
+# Ajuste local da cabeça depois da montagem do rig para preservar pivôs.
+PATROL = SOURCE / "patrulha"
+if VARIANT == "protagonista":
+    profile = os.environ.get("DEADCASE_FACE", "caucasian")
+    rise = {"caucasian": .50, "asian": 1.505}[profile]
+    for line in (PATROL / (profile + ".target")).read_text().splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        index, dx, dy, dz = line.split()
+        i = int(index)
+        t = max(0., min(1., (vertices[i].y-5.85)/.52))
+        positions[i] += Vector((float(dx), -float(dz), float(dy)+rise))*SCALE*t*t*(3-2*t)
+    skin = materials["Pele"]
+    nodes = skin.node_tree.nodes
+    diffuse = nodes.new("ShaderNodeTexImage")
+    diffuse.image = bpy.data.images.load(str(PATROL / "Sardas.jpg"))
+    diffuse.image.pack()
+    bsdf = nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = .58
+    skin.node_tree.links.new(diffuse.outputs["Color"], bsdf.inputs["Base Color"])
+
 layers = {key: [] for key in materials}
 arm_segments = []
 for side in (".L", ".R"):
@@ -147,12 +168,14 @@ def in_sleeve(point):
 for g, face in faces:
     center = sum((vertices[i] for i, _ in face), Vector()) / len(face)
     x, y, z = center
+    if VARIANT == "protagonista" and "eye" in g and "lash" not in g:
+        continue
     if g != "body":
         layer = "Olhos" if "eye" in g and "lash" not in g else ("Cabelo" if "lash" in g else "Dentes")
     else:
         if (-0.65 < y < 5.88 and abs(x) < 2.5) or y <= -0.65:
             continue
-        if y > 6.7 and y > 7.78 - max(0, 0.8-z) * 0.65:
+        if VARIANT != "protagonista" and y > 6.7 and y > 7.78 - max(0, 0.8-z) * 0.65:
             layer = "Cabelo"
         else:
             layer = "Pele"
@@ -212,6 +235,7 @@ def add_garment(folder, name, texture, mat):
     obj_file = next(directory.glob("*.obj"))
     mhclo = next(directory.glob("*.mhclo"))
     mappings = []
+    offsets = []
     in_verts = False
     for line in mhclo.read_text(encoding="utf-8-sig").splitlines():
         fields = line.split()
@@ -220,12 +244,15 @@ def add_garment(folder, name, texture, mat):
         if fields[0] == "verts":
             in_verts = True
             continue
-        if in_verts:
+        if in_verts and fields[0] != "material":
             if not fields[0].lstrip("-").isdigit():
                 break
             if len(fields) >= 9:
+                dx,dy,dz = map(float, fields[6:9])
+                offsets.append(Vector((dx,-dz,dy))*SCALE)
                 mappings.append(([int(v) for v in fields[:3]], [float(v) for v in fields[3:6]]))
             else:
+                offsets.append(Vector())
                 mappings.append(([int(fields[0])], [1.0]))
     coords, texcoords, polygons, poly_uv = [], [], [], []
     for line in obj_file.read_text(encoding="utf-8-sig").splitlines():
@@ -242,6 +269,22 @@ def add_garment(folder, name, texture, mat):
             poly_uv.append([int(v[1])-1 if len(v)>1 and v[1] else 0 for v in corners])
     if len(coords) != len(mappings):
         raise ValueError(f"{name}: {len(coords)} vertices / {len(mappings)} mappings")
+    facial = name in ("Rabo", "Sobrancelha", "Olho")
+    if facial:
+        for i,(indices,bary) in enumerate(mappings):
+            coords[i] = offsets[i] + sum((positions[k]*w for k,w in zip(indices,bary)), Vector())
+            if name == "Rabo":
+                # Encurtar o rabo de cavalo e afastá-lo das alças.
+                pt = coords[i]
+                pt.x *= 1.035
+                pt.z += .004 + max(0.,1.69-pt.z)*.52
+                pt.y += max(0.,1.7-pt.z)*.44
+    if name == "Camisa" and VARIANT == "protagonista":
+        for pt in coords:
+            t = min(1.,max(0.,(abs(pt.x)-.16)/.16))
+            pt.x *= 1-.076*t
+            pt.z -= .014*t
+            pt.y += .006*math.sin(pt.z*103+pt.x*31)*t
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(coords, [], polygons)
     mesh.update()
@@ -263,7 +306,17 @@ def add_garment(folder, name, texture, mat):
     surface.node_tree.links.new(tex.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"])
     obj.data.materials.append(surface)
     groups = {n: obj.vertex_groups.new(name=n) for n in sorted(keep)}
+    if name in ("Rabo", "Sobrancelha"):
+        surface.use_backface_culling = False
+        threshold = nodes.new("ShaderNodeMath")
+        threshold.operation = "GREATER_THAN"
+        threshold.inputs[1].default_value = .18
+        surface.node_tree.links.new(tex.outputs["Alpha"], threshold.inputs[0])
+        surface.node_tree.links.new(threshold.outputs[0], nodes.get("Principled BSDF").inputs["Alpha"])
     for i, (indices, bary) in enumerate(mappings):
+        if facial:
+            groups["head"].add([i], 1., "REPLACE")
+            continue
         combined = {}
         for index, factor in zip(indices, bary):
             for bone, weight in influences[index]:
@@ -276,6 +329,12 @@ def add_garment(folder, name, texture, mat):
     mod = obj.modifiers.new("Deformacao", "ARMATURE")
     mod.object = arm
 
+if VARIANT == "protagonista":
+    materials["Pelos"] = material("Pelos", (.04,.03,.02), .7)
+    add_garment("sobrancelha","Sobrancelha","eyebrow001.png","Pelos")
+    add_garment("olhos","Olho","Castanho.png","Olhos")
+    materials["Fios"] = material("Fios", (.07,.04,.02), .68)
+    add_garment("rabo", "Rabo", "Fios.png", "Fios")
 shirt = {"protagonista": "Polo_Patrulha.png", "sobrevivente": "Polo_Sobrevivente.png", "infectado": "Polo_Infectado.png"}[VARIANT]
 add_garment("polo", "Camisa", shirt, "Jaqueta")
 add_garment("calca", "Calca", "Pants_wool.png", "Calca")
@@ -302,11 +361,22 @@ iris = material("Iris castanho", (0.055, 0.036, 0.019), 0.32)
 pupil = material("Pupila", (0.008, 0.006, 0.004), 0.22)
 for sign in (-1, 1):
     eye = convert(Vector((sign * .3077, 7.284, 1.390)))
-    head_detail("Iris", eye, (.0067, .0025, .0067), iris)
-    head_detail("Pupila", eye + Vector((0, -.002, 0)), (.003, .0015, .003), pupil)
+    if VARIANT != "protagonista":
+        head_detail("Iris", eye, (.0067, .0025, .0067), iris)
+        head_detail("Pupila", eye + Vector((0, -.002, 0)), (.003, .0015, .003), pupil)
 for key, scale, strength in (("Pele", 170, .12), ("Cabelo", 190, .35)):
     mat = materials[key]
     nodes = mat.node_tree.nodes
+    if key == "Pele" and VARIANT == "protagonista":
+        tex = nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(str(PATROL / "Relevo.png"))
+        tex.image.colorspace_settings.name = "Non-Color"
+        tex.image.pack()
+        normal = nodes.new("ShaderNodeNormalMap")
+        normal.inputs["Strength"].default_value = .36
+        mat.node_tree.links.new(tex.outputs["Color"], normal.inputs["Color"])
+        mat.node_tree.links.new(normal.outputs["Normal"], nodes.get("Principled BSDF").inputs["Normal"])
+        continue
     noise = nodes.new("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = scale
     bump = nodes.new("ShaderNodeBump")
@@ -437,38 +507,13 @@ def patrol_kit():
                 x,y,z = v.co
                 fade = .82 + .09*math.sin(87*x+47*z) + .08*math.cos(139*y-79*z)
                 tint.data[v.index].color = (fade,fade,fade,1)
-    # Coque baixo e mechas laterais.
-    hair = materials["Cabelo"]
-    head_detail("Coque",(0,.063,1.745),(.058,.055,.055),hair)
-    # Pigmentação por vértice sobre a pele, preservando o UV MakeHuman.
-    skin = bpy.data.objects["Pele"].data
-    tint = skin.color_attributes.new(name="Tom", type="BYTE_COLOR", domain="POINT")
-    for v in skin.vertices:
+    for v in bpy.data.objects["Pele"].data.vertices:
         x,y,z = v.co
-        def spot(cx,cz,rx,rz):
-            return math.exp(-((abs(x)-cx)/rx)**2 - ((z-cz)/rz)**2) if y < -.09 else 0
-        lips = spot(0,1.655,.026,.006)
-        cheek = spot(.046,1.69,.031,.021)
-        shadow = spot(.033,1.72,.024,.014)
-        tint.data[v.index].color = (1-.31*lips-.43*shadow,
-                                    .93-.59*lips-.16*cheek-.41*shadow,
-                                    .87-.42*lips-.11*cheek-.37*shadow,1)
         # Curvatura progressiva nas falanges, sem mover o punho.
         if abs(x) > .47 and z < 1.14:
             bend = min(1,(1.14-z)/.085)**2
             v.co.x -= math.copysign(.032*bend,x)
             v.co.z += .012*bend
-
-    # Volume contínuo da linha do cabelo até a nuca.
-    materials["Castanho"] = hair
-    batches["Castanho"] = ([],[],[])
-    loft("Castanho", [(1696,0,15,54,32),(1725,0,0,76,59),
-                      (1760,0,-23,86,94),(1781,0,-48,88,116),
-                      (1813,-4,-47,81,106),(1841,-7,-44,64,81),
-                      (1857,-8,-45,35,47),(1861,-8,-44,12,16)],"head",.93,36)
-    skin_surface("Penteado",*batches["Castanho"],"Castanho")
-    for s in (-1,1):
-        head_detail("Sobrancelha",(s*.034,-.151,1.735),(.023,.004,.003),hair)
 
 if VARIANT == "protagonista":
     patrol_kit()
@@ -637,6 +682,14 @@ if VARIANT == "protagonista":
                 align = (dst_b.tail_local-dst_b.head_local).rotation_difference(
                     (src_b.tail_local-src_b.head_local).normalized())
                 global_delta = src_delta @ align
+                if target_name == "ual_idle":
+                    # Alinhar o olhar, relaxar os punhos e reduzir a abertura dos pés.
+                    if dst_name == "head":
+                        global_delta = Quaternion((1,0,0), -.06).slerp(global_delta,.18)
+                    elif dst_name.startswith("wrist"):
+                        global_delta = desired[dst_b.parent.name].slerp(global_delta,.30)
+                    elif dst_name.startswith("upperleg"):
+                        global_delta = Quaternion((0,1,0), .10 if dst_name.endswith(".L") else -.10) @ global_delta
                 parent = dst_b.parent
                 while parent and parent.name not in desired:
                     parent = parent.parent
