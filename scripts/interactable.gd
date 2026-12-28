@@ -13,8 +13,10 @@ extends Area3D
 
 @onready var visual: MeshInstance3D = $Visual
 var _label: Label3D
-var _bob_time: float = 0.0
-var _base_visual_y: float = 0.0
+@export var compartment := ""
+var _drawer: AnimatableBody3D
+var _opened := false
+var _opening := false
 var _collected: bool = false
 var _radio_audio: AudioStreamPlayer3D
 var _next_signal_ms: int = 0
@@ -25,7 +27,6 @@ func _ready() -> void:
     collision_mask = 0
     monitoring = true
     monitorable = true
-    _base_visual_y = visual.position.y
     if visual_mesh != null:
         visual.mesh = visual_mesh
     if visual_material != null:
@@ -40,11 +41,13 @@ func _ready() -> void:
         return
     if interaction_type == "item":
         _build_pickup_model()
+        if not compartment.is_empty():
+            _build_drawer()
     elif visual_mesh == null:
         visual.visible = false
     _label = Label3D.new()
     _label.name = "WorldPromptLabel"
-    _label.text = _short_label()
+    _label.text = _short_label() if not _drawer else "GAVETA"
     _label.position = Vector3(0, 1.05, 0)
     _label.font_size = 48
     _label.pixel_size = 0.008
@@ -58,10 +61,75 @@ func _process(delta: float) -> void:
     if _label != null:
         var player := get_tree().get_first_node_in_group("player")
         _label.visible = player != null and player.get("current_interactable") == self
-    if interaction_type == "item" and not _collected:
-        _bob_time += delta
-        visual.position.y = _base_visual_y + sin(_bob_time * 2.3) * 0.07
-        visual.rotate_y(delta * 0.45)
+
+func _build_drawer() -> void:
+    var reach := BoxShape3D.new()
+    reach.size = Vector3(.96, .38, .25)
+    $CollisionShape3D.shape = reach
+    _drawer = AnimatableBody3D.new()
+    _drawer.name = "Gaveta"
+    _drawer.collision_mask = 0
+    add_child(_drawer)
+    var collision := CollisionShape3D.new()
+    var solid := BoxShape3D.new()
+    solid.size = Vector3(.98,.28,.57)
+    collision.shape = solid
+    collision.position.z = -.25
+    _drawer.add_child(collision)
+    var oak := _make_material(Color(.56,.39,.25),0,.82)
+    oak.albedo_texture = preload("res://assets/textures/polyhaven/weathered_planks_diff_1k.jpg")
+    var brass := _make_material(Color(.52,.36,.19),.58,.48)
+    _add_box(_drawer,"Frente",Vector3.ZERO,Vector3(.98,.34,.056),oak)
+    _add_box(_drawer,"Fundo",Vector3(0,-.146,-.28),Vector3(.94,.035,.54),oak)
+    _add_box(_drawer,"Traseira",Vector3(0,-.04,-.54),Vector3(.94,.22,.04),oak)
+    for side in [-1,1]:
+        _add_box(_drawer,"Guia",Vector3(.454*side,-.04,-.28),Vector3(.04,.22,.52),oak)
+        _add_box(_drawer,"Suporte",Vector3(.119*side,-.044,.065),Vector3(.026,.032,.081),brass)
+    _add_box(_drawer,"Puxador",Vector3(0,-.044,.103),Vector3(.264,.036,.031),brass)
+    var plate := Label3D.new()
+    plate.text = compartment
+    plate.font_size = 44
+    plate.pixel_size = .00195
+    plate.position = Vector3(0,.067,.033)
+    plate.modulate = Color(.94,.86,.68)
+    _drawer.add_child(plate)
+    visual.reparent(_drawer, false)
+    visual.visible = false
+    visual.position = Vector3(0,-.127,-.257)
+    var model := visual.get_node("PickupModel") as Node3D
+    model.scale = Vector3.ONE * .65
+    match item_id:
+        "pistol":
+            model.rotation = Vector3(0,PI/2,PI/2)
+            model.scale = Vector3.ONE * .54
+            model.position.y = .045
+        "ammo_9mm": model.position.y = .078
+        "medkit": model.position.y = .094
+        "bandage": model.position.y = .091
+        "fuse":
+            model.rotation.y = PI/2
+            model.position.y = .052
+
+func _open_drawer(player: Node) -> void:
+    if _opening:
+        return
+    if player is Node3D:
+        var local := to_local((player as Node3D).global_position)
+        if absf(local.x) < .88 and local.z < 1.08:
+            GameState.notify("Dê um passo para trás para abrir a gaveta.")
+            return
+    _opening = true
+    var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+    tween.tween_property(_drawer,"position:z",.62,.42).set_trans(Tween.TRANS_SINE)
+    await tween.finished
+    _opened = true
+    _opening = false
+    visual.visible = true
+    _label.text = _short_label()
+    if is_instance_valid(player) and player.get("current_interactable") == self:
+        var ui := get_tree().get_first_node_in_group("game_ui")
+        if ui:
+            ui.call("show_interaction_prompt",get_interaction_prompt())
 
 func _short_label() -> String:
     match item_id:
@@ -99,31 +167,47 @@ func _build_pickup_model() -> void:
             _add_box(model, "AmmoBox", Vector3.ZERO, Vector3(0.42, 0.24, 0.34), green)
             _add_box(model, "AmmoLabel", Vector3(0, 0.126, 0), Vector3(0.25, 0.015, 0.17), paper)
         "fuse":
-            var fuse_mesh := CylinderMesh.new()
-            fuse_mesh.top_radius = 0.075
-            fuse_mesh.bottom_radius = 0.075
-            fuse_mesh.height = 0.42
-            _add_mesh(model, "IndustrialFuse", fuse_mesh, Vector3.ZERO, accent, Vector3(deg_to_rad(90), 0, 0))
-            _add_box(model, "FuseEndA", Vector3(0, 0, -0.21), Vector3(0.13, 0.13, 0.06), metal)
-            _add_box(model, "FuseEndB", Vector3(0, 0, 0.21), Vector3(0.13, 0.13, 0.06), metal)
+            _cylinder(model,"Cerâmica",.071,.39,Vector3.ZERO,paper,PI/2)
+            for side in [-1,1]:
+                _cylinder(model,"Terminal",.081,.068,Vector3(0,0,side*.194),metal,PI/2)
+                _cylinder(model,"Anel",.074,.019,Vector3(0,0,side*.127),accent,PI/2)
+            _add_box(model,"Etiqueta",Vector3(0,.069,0),Vector3(.067,.006,.145),green)
         "medkit":
-            _add_box(model, "MedicalCase", Vector3.ZERO, Vector3(0.52, 0.29, 0.40), paper)
-            _add_box(model, "RedCrossV", Vector3(0, 0.155, 0), Vector3(0.075, 0.018, 0.25), accent)
-            _add_box(model, "RedCrossH", Vector3.ZERO + Vector3(0, 0.16, 0), Vector3(0.22, 0.018, 0.075), accent)
+            # Estojo de lona com cantos arredondados e vivo contrastante.
+            for y in [-.07,.07]:
+                _add_box(model,"Corpo",Vector3(0,y,0),Vector3(.42,.142,.4),green)
+                _add_box(model,"Lateral",Vector3(0,y,0),Vector3(.52,.14,.3),green)
+                for x in [-.21,.21]:
+                    for z in [-.15,.15]:
+                        _cylinder(model,"Canto",.05,.14,Vector3(x,y,z),green)
+            _add_box(model,"Fecho",Vector3.ZERO,Vector3(.53,.018,.356),metal)
+            _add_box(model,"Faixa",Vector3(0,.146,0),Vector3(.195,.01,.19),paper)
+            _add_box(model,"CruzV",Vector3(0,.155,0),Vector3(.045,.01,.144),accent)
+            _add_box(model,"CruzH",Vector3(0,.156,0),Vector3(.144,.01,.045),accent)
+            for x in [-.085,.085]:
+                _add_box(model,"Alça",Vector3(x,0,.23),Vector3(.022,.03,.074),metal)
+            _add_box(model,"Pega",Vector3(0,0,.26),Vector3(.19,.032,.024),metal)
         "bandage":
-            var roll := CylinderMesh.new()
-            roll.top_radius = 0.18
-            roll.bottom_radius = 0.18
-            roll.height = 0.28
-            _add_mesh(model, "BandageRoll", roll, Vector3.ZERO, paper)
-            _add_box(model, "BandageTab", Vector3(0, 0.12, -0.14), Vector3(0.12, 0.035, 0.25), paper)
-    # Broad amber marker makes pickups readable in clutter.
-    var marker := CylinderMesh.new()
-    marker.top_radius = 0.42
-    marker.bottom_radius = 0.46
-    marker.height = 0.035
-    var marker_mat := _make_material(Color(0.78, 0.47, 0.12), 0.0, 0.48, true)
-    _add_mesh(visual, "PickupMarker", marker, Vector3(0, -0.42, 0), marker_mat)
+            _cylinder(model,"Gaze",.15,.28,Vector3.ZERO,paper)
+            _cylinder(model,"Miolo",.052,.283,Vector3.ZERO,metal)
+            _cylinder(model,"Etiqueta",.152,.066,Vector3.ZERO,green)
+            for radius in [.064,.09,.116,.142]:
+                var ring := TorusMesh.new()
+                ring.inner_radius = radius-.002
+                ring.outer_radius = radius+.002
+                ring.rings = 24
+                ring.ring_segments = 6
+                _add_mesh(model,"Camada",ring,Vector3(0,.14,0),paper)
+            _add_box(model,"Ponta",Vector3(.15,0,.096),Vector3(.008,.27,.18),paper,Vector3(0,.15,0))
+
+func _cylinder(parent: Node3D, part: String, radius: float, height: float, point: Vector3, mat: Material, tilt := 0.0) -> void:
+    var cylinder := CylinderMesh.new()
+    cylinder.radial_segments = 20
+    cylinder.rings = 1
+    cylinder.top_radius = radius
+    cylinder.bottom_radius = radius
+    cylinder.height = height
+    _add_mesh(parent,part,cylinder,point,mat,Vector3(tilt,0,0))
 
 func _make_material(color: Color, metallic: float, roughness: float, emissive: bool = false) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
@@ -183,6 +267,8 @@ func _signal_radio() -> void:
     GameState.notify("A estática do rádio ecoa pela recepção.")
 
 func get_interaction_prompt() -> String:
+    if _drawer and not _opened:
+        return "E — ABRIR GAVETA"
     match interaction_type:
         "distraction": return "E — SINTONIZAR RÁDIO"
         "item": return "E — COLETAR %s" % display_name
@@ -199,7 +285,14 @@ func interact(_player: Node = null) -> void:
         "distraction":
             _signal_radio()
         "item":
+            if _drawer and not _opened:
+                _open_drawer(_player)
+                return
             if GameState.add_item(item_id, display_name, item_kind, quantity):
+                if _drawer:
+                    visual.visible = false
+                    _drawer.reparent(get_parent())
+                    visual.queue_free()
                 _collected = true
                 queue_free()
         "document":

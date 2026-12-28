@@ -1188,7 +1188,8 @@ material_override = SubResource("Mat_Metal")
 cast_shadow = 0
 
 [node name="PistolPickup" parent="." instance=ExtResource("1_interactable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.200, 1.360, -0.880)
+position = Vector3(18.20, 0.88, -0.32)
+compartment = "SECURITY"
 interaction_type = "item"
 display_name = "Pistola 9 mm"
 item_id = "pistol"
@@ -1197,7 +1198,8 @@ visual_mesh = SubResource("Mesh_Item")
 visual_material = SubResource("Mat_Metal")
 
 [node name="AmmoPickup" parent="." instance=ExtResource("1_interactable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.200, 1.360, -1.100)
+position = Vector3(19.22, 0.88, -0.32)
+compartment = "SUPPLIES"
 interaction_type = "item"
 display_name = "Munição 9 mm"
 item_id = "ammo_9mm"
@@ -1207,7 +1209,8 @@ visual_mesh = SubResource("Mesh_Item")
 visual_material = SubResource("Mat_Yellow")
 
 [node name="FusePickup" parent="." instance=ExtResource("1_interactable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.200, 1.360, -0.900)
+position = Vector3(20.24, 0.88, -0.32)
+compartment = "ELECTRIC"
 interaction_type = "item"
 display_name = "Fusível industrial"
 item_id = "fuse"
@@ -1216,7 +1219,8 @@ visual_mesh = SubResource("Mesh_Item")
 visual_material = SubResource("Mat_Red")
 
 [node name="MedkitPickup" parent="." instance=ExtResource("1_interactable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 1.360, -0.850)
+position = Vector3(16.16, 0.88, -0.32)
+compartment = "FIRST AID"
 interaction_type = "item"
 display_name = "Kit médico"
 item_id = "medkit"
@@ -1225,7 +1229,8 @@ visual_mesh = SubResource("Mesh_Item")
 visual_material = SubResource("Mat_Medical")
 
 [node name="BandagePickup" parent="." instance=ExtResource("1_interactable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.100, 1.360, -1.300)
+position = Vector3(17.18, 0.88, -0.32)
+compartment = "GAUZE"
 interaction_type = "item"
 display_name = "Atadura"
 item_id = "bandage"

@@ -8,8 +8,8 @@
 6. Confirme visualmente teto e luz interna em recepção, cabana, depósito, enfermaria e sala do gerador.
 7. Converse com o funcionário, leia D-01 e D-04; J abre o diário.
 8. Investigue Cabana 07 e leia D-02. Siga o objetivo para o depósito.
-9. Dentro do depósito, localize a pistola visível sobre a bancada (modelo destacado, flutuante e com rótulo), pressione E, confira no TAB e teste RMB + LMB.
-10. Colete munição, kit médico, atadura e fusível. A HUD deve indicar item e munição.
+9. Dentro do depósito, aproxime-se da bancada e use E na gaveta SECURITY. Aguarde abrir, confira a pistola dentro da gaveta e pressione E para coletar. Verifique a gaveta vazia, o TAB e a mira e o disparo virtuais.
+10. Abra as demais gavetas e recolha munição, kit médico, atadura e fusível. Volte à bancada para conferir que a coleta persistiu. Teste também a mensagem de recuo perto demais e a coleta com inventário cheio. A HUD deve indicar item e munição.
 11. Na enfermaria, leia D-03 e D-05 e decida ajudar ou abandonar o sobrevivente.
 12. Entre na sala do gerador, leia D-06 e use o painel com E; confirme que o fusível é consumido e o gerador ativa.
 13. Siga pelo minimapa até a extração e pressione E.

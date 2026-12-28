@@ -90,3 +90,7 @@ Itens 3, 8 e 14. [Mesmo painel nas duas condições](ARQUITETURA_RESORT.md#retor
 ### Orientação e investigação · após 987aa9e
 
 Itens 10 e 11 parciais. [Sinalização, cais, estado de visita e minimapa](ARQUITETURA_RESORT.md#orientação-e-margem). Itens 12 e 13 em [pesquisa e planejamento de ritmo](em-desenvolvimento/ritmo-investigacao.md). Nenhum resultado de duração humana.
+
+### Depósito · após 404a9a7
+
+Itens 15–18 parciais. [Abertura, animação e coleta em cinco gavetas](DEPOSITO.md). Recusa com inventário cheio preservou o item. Estado em memória durante a partida. Roteiro manual atualizado. Permanecem pendentes os demais móveis, revisão de colisões em ângulos oblíquos, transições e representação das armas virtuais.
