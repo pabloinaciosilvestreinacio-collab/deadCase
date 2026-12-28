@@ -52,6 +52,12 @@ var inventory_actions_box: HBoxContainer
 var inventory_trust_label: Label
 var selected_slot_index: int = 0
 
+const Dossier = preload("res://scripts/dossie.gd")
+var journal_pages: Array[Control] = []
+var journal_tabs: Array[Button] = []
+var journal_map: Control
+var timeline_label: Label
+var case_list: VBoxContainer
 var journal_panel: PanelContainer
 var journal_list: VBoxContainer
 var journal_preview_title: Label
@@ -98,7 +104,23 @@ func _ready() -> void:
 	_on_objective_changed(GameState.objective_text)
 	_show_start_screen()
 
+var full_hud := false
+var objective_time := 8.0
+var vitals_time := 0.0
+var ammo_time := 0.0
+var vitals: Control
+
+
 func _process(delta: float) -> void:
+	if mission_started and current_modal == null:
+		objective_time = maxf(0, objective_time - delta)
+		vitals_time = maxf(0, vitals_time - delta)
+		ammo_time = maxf(0, ammo_time - delta)
+		objective_box.visible = full_hud or objective_time > 0
+		weapon_card.visible = full_hud or ammo_time > 0
+		vitals.visible = full_hud or vitals_time > 0 or _health_ratio < .35 or stamina_bar.value < 99
+		minimap_control.visible = full_hud
+		controls_hint.visible = full_hud
 	if message_expiry > 0 and Time.get_ticks_msec() > message_expiry:
 		message_panel.hide()
 		message_expiry = 0
@@ -213,6 +235,7 @@ func _build_ui() -> void:
 	vitals_panel.add_theme_stylebox_override("panel", _glass_style(Color(0.025, 0.032, 0.04, 0.78), Color(0.45, 0.52, 0.52, 0.55), 3, 0, 0, 0))
 	vitals_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vitals_panel.name = "VitalsPanel"
+	vitals = vitals_panel
 	root_control.add_child(vitals_panel)
 	var vitals_v := VBoxContainer.new()
 	vitals_v.add_theme_constant_override("separation", 5)
@@ -423,7 +446,7 @@ func _build_ui() -> void:
 	jp.add_child(jpv)
 	journal_preview_title = _label("Nenhuma evidência selecionada", 17, Color(0.95, 0.84, 0.50))
 	jpv.add_child(journal_preview_title)
-	journal_preview_body = _label("Explore a Recepção, Cabana 07, Enfermaria e Sala do Gerador para reunir documentos.", 13, Color(0.84, 0.84, 0.80))
+	journal_preview_body = _label("Selecione um documento ou abra Casos para comparar fontes.", 13, Color(0.84, 0.84, 0.80))
 	journal_preview_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	journal_preview_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	jpv.add_child(journal_preview_body)
@@ -438,7 +461,30 @@ func _build_ui() -> void:
 	j_root.add_child(_divider())
 	var j_close := _styled_button("FECHAR [J / ESC]", 150)
 	j_close.pressed.connect(func(): _close_modal())
-	j_root.add_child(j_close)
+	case_list = VBoxContainer.new()
+	timeline_label = _label("", 16, Color("e6dbc5"))
+	var map_center := CenterContainer.new()
+	journal_map = Control.new()
+	journal_map.set_script(load("res://scripts/minimap.gd"))
+	journal_map.process_mode = Node.PROCESS_MODE_DISABLED
+	var map_holder := Control.new()
+	map_holder.custom_minimum_size = Vector2(366, 313)
+	map_center.add_child(map_holder)
+	map_holder.add_child(journal_map)
+	journal_map.scale = Vector2.ONE * 1.28
+	for page in [case_list, timeline_label, map_center]:
+		j_root.add_child(page)
+		page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		page.hide()
+	journal_pages = [case_list, j_split, timeline_label, map_center]
+	var nav := HBoxContainer.new()
+	j_root.add_child(nav)
+	for caption in ["CASOS","EVIDÊNCIAS","CRONOLOGIA","MAPA"]:
+		var tab := _styled_button(caption, 138)
+		tab.pressed.connect(_journal_page.bind(journal_tabs.size()))
+		journal_tabs.append(tab)
+		nav.add_child(tab)
+	nav.add_child(j_close)
 
 	# --- LEITOR DE DOCUMENTOS (PAPEL ENVELHECIDO 2003) ---
 	document_panel = _make_center_panel(Vector2(690, 510), Color(0.88, 0.84, 0.74, 0.98), Color(0.38, 0.28, 0.18, 1.0))
@@ -479,7 +525,7 @@ func _build_ui() -> void:
 	dlg_box.add_child(dialogue_buttons)
 
 	# --- PAUSA ---
-	pause_panel = _make_center_panel(Vector2(420, 270))
+	pause_panel = _make_center_panel(Vector2(480, 412))
 	root_control.add_child(pause_panel)
 	var p_box := VBoxContainer.new()
 	p_box.add_theme_constant_override("separation", 12)
@@ -491,6 +537,22 @@ func _build_ui() -> void:
 	var resume_btn := _styled_button("CONTINUAR OPERAÇÃO", 300)
 	resume_btn.pressed.connect(func(): _close_modal())
 	p_box.add_child(resume_btn)
+	var journal_btn := _styled_button("DIÁRIO E MAPA  [J]", 300)
+	journal_btn.pressed.connect(_show_journal)
+	p_box.add_child(journal_btn)
+	var config := ConfigFile.new()
+	config.load("user://hud.cfg")
+	full_hud = config.get_value("interface", "permanente", false) == true
+	var toggle := CheckBox.new()
+	toggle.text = "Manter mapa, objetivo e indicadores na tela"
+	toggle.button_pressed = full_hud
+	toggle.toggled.connect(func(enabled: bool):
+		full_hud = enabled
+		config.set_value("interface", "permanente", enabled)
+		if config.save("user://hud.cfg") != OK:
+			GameState.notify("Não foi possível salvar a preferência de interface.")
+	)
+	p_box.add_child(toggle)
 	var restart_p_btn := _styled_button("REINICIAR FASE", 300)
 	restart_p_btn.pressed.connect(_restart_game)
 	p_box.add_child(restart_p_btn)
@@ -628,7 +690,7 @@ func _label(value: String, font_size: int, color: Color = Color(0.92, 0.92, 0.88
 func _set_hud_visible(show_hud: bool) -> void:
 	objective_box.visible = show_hud
 	weapon_card.visible = show_hud
-	minimap_control.visible = show_hud
+	minimap_control.visible = show_hud and current_modal == null
 	controls_hint.visible = show_hud
 	var vp := root_control.get_node_or_null("VitalsPanel") as Control
 	if vp != null:
@@ -637,6 +699,10 @@ func _set_hud_visible(show_hud: bool) -> void:
 func _show_modal(panel: Control) -> void:
 	_close_modal(false)
 	current_modal = panel
+	_set_hud_visible(false)
+	aim_reticle.hide()
+	sector_banner.hide()
+	prompt_panel.hide()
 	panel.show()
 	GameState.modal_open = true
 	get_tree().paused = true
@@ -647,6 +713,10 @@ func _close_modal(restore_mouse: bool = true) -> void:
 		if panel != null:
 			panel.hide()
 	current_modal = null
+	if mission_started:
+		_set_hud_visible(true)
+		if prompt_label.text != "":
+			prompt_panel.show()
 	GameState.modal_open = false
 	get_tree().paused = false
 	if restore_mouse and not GameState.mission_complete:
@@ -678,7 +748,52 @@ func _show_inventory() -> void:
 	_refresh_trust_labels()
 	_show_modal(inventory_panel)
 
+func _journal_page(index: int) -> void:
+	for i in journal_pages.size():
+		journal_pages[i].visible = i == index
+		journal_tabs[i].disabled = i == index
+	if index == 1:
+		return
+	if index == 3:
+		journal_map.call("_discover")
+		journal_map.queue_redraw()
+		return
+	if index == 2:
+		timeline_label.text = Dossier.timeline(GameState.documents)
+		return
+	for child in case_list.get_children():
+		case_list.remove_child(child)
+		child.queue_free()
+	for key in Dossier.CASES:
+		var data: Array = Dossier.CASES[key]
+		var ids := Dossier.sources(key, GameState.documents)
+		var ready: bool = ids.size() == data[1].size()
+		var solved := GameState.conclusions.has(key)
+		var row := HBoxContainer.new()
+		case_list.add_child(row)
+		var title := _styled_button("%s    %s" % [key, data[0]], 320)
+		title.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		row.add_child(title)
+		var status := "Conclusão sustentada" if solved else ("Indício" if ids.size() else "Em aberto")
+		row.add_child(_label(status + "     " + "  ".join(ids), 14, Color("e0bb7c")))
+		title.pressed.connect(func():
+			if solved or (ready and key in ["A","F","G"]):
+				GameState.open_document(data[0],data[2])
+			elif ready and key in ["C","D"]:
+				GameState.review_case(key)
+			elif ready and (key == "B" or (key == "E" and GameState.access_verified)):
+				GameState.review_records()
+			else:
+				GameState.open_document(data[0],"Ainda faltam ligações. Consulte as evidências e compare os registros.")
+		)
+
+
 func _show_journal() -> void:
+	_journal_page(1)
+	selected_doc_id = ""
+	journal_open_btn.hide()
+	journal_preview_title.text = "Objetivo atual"
+	journal_preview_body.text = GameState.objective_text + "\n\nSelecione um documento ou abra Casos para comparar fontes."
 	_on_journal_changed(GameState.documents)
 	_show_modal(journal_panel)
 
@@ -821,6 +936,7 @@ func _on_journal_changed(entries: Array) -> void:
 
 func _on_objective_changed(value: String) -> void:
 	if objective_label != null:
+		objective_time = 8.0
 		objective_label.text = value
 
 func _on_message_requested(value: String) -> void:
@@ -856,6 +972,10 @@ func _on_mission_finished(result: String) -> void:
 			result, GameState.documents.size(),
 			GameState.get_trust("reception_employee"), GameState.get_trust("injured_survivor")
 		]
+		if GameState.conclusions.has("D"):
+			result_label.text += "\nRestrição hospitalar registrada. Consentimento incerto."
+		else:
+			result_label.text += "\nMotivo da falta de ajuda em aberto."
 	_show_modal(end_panel)
 
 func show_interaction_prompt(value: String) -> void:
@@ -867,6 +987,8 @@ func hide_interaction_prompt() -> void:
 	prompt_panel.hide()
 
 func set_aiming(value: bool) -> void:
+	if value:
+		ammo_time = 2.0
 	if aim_reticle != null:
 		aim_reticle.visible = value and mission_started and not GameState.modal_open
 
@@ -875,6 +997,7 @@ func show_hitmarker() -> void:
 
 func flash_damage() -> void:
 	damage_flash = 1.0
+	vitals_time = 6.0
 
 func set_stamina(current: float, maximum: float) -> void:
 	if stamina_bar != null:

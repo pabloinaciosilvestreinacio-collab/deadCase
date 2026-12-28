@@ -159,6 +159,29 @@ func start_dialogue(actor_id: String, title: String, body: String, choices: Arra
 
 
 # Cruzamento opcional do diário. Cada conclusão dura até a próxima partida.
+const Dossier = preload("res://scripts/dossie.gd")
+var conclusions := {}
+
+
+func review_case(key: String) -> void:
+	if current_dialogue_actor != "" or conclusions.has(key) or key not in ["C", "D"]:
+		return
+	if Dossier.sources(key, documents).size() != Dossier.CASES[key][1].size():
+		return
+	if key == "C":
+		start_dialogue("case_C", "Fichas clínicas • D-02 e D-03",
+			"Qual observação aparece para o mesmo código nos dois registros?", [
+			{"id":"fever", "label":"V-07 apresentou febre"},
+			{"id":"motor", "label":"V-03 apresentou alteração motora"},
+			{"id":"cancel", "label":"Voltar"}])
+	else:
+		start_dialogue("case_D", "Depoimento • D-03, D-05 e D-06",
+			"Qual parte do relato tem apoio em um registro independente?", [
+			{"id":"consent", "label":"Todos consentiram com o protocolo"},
+			{"id":"hospital", "label":"Havia restrição de envio ao hospital"},
+			{"id":"cancel", "label":"Voltar"}])
+
+
 var access_verified := false
 var radio_verified := false
 
@@ -184,6 +207,17 @@ func review_records() -> void:
 
 
 func choose_dialogue(choice_id: String) -> void:
+	if current_dialogue_actor in ["case_C","case_D"]:
+		var key := current_dialogue_actor.right(1)
+		close_dialogue()
+		if choice_id == "cancel":
+			return
+		if choice_id == ("fever" if key == "C" else "hospital"):
+			conclusions[key] = Dossier.sources(key, documents)
+			notify(Dossier.CASES[key][2])
+		else:
+			notify("Confira o código em cada ficha." if key == "C" else "Ouvir que houve acordo não comprova consentimento.")
+		return
 	if current_dialogue_actor in ["review_access", "review_radio"]:
 		var first := current_dialogue_actor == "review_access"
 		close_dialogue()
@@ -191,9 +225,11 @@ func choose_dialogue(choice_id: String) -> void:
 			return
 		if first and choice_id == "cabin":
 			access_verified = true
+			conclusions["B"] = Dossier.sources("B", documents)
 			notify("Cabana 07 • Acesso sem registro às 22h15.")
 		elif not first and choice_id == "4":
 			radio_verified = true
+			conclusions["E"] = Dossier.sources("E", documents)
 			notify("Chamada às 00h28. Pedido de bloqueio às 00h32.")
 		else:
 			notify("Confira a acomodação no D-01." if first else "Distinga a chamada do pedido da administração.")
@@ -288,6 +324,7 @@ func finish_mission() -> void:
 
 
 func reset_for_new_run() -> void:
+	conclusions.clear()
 	access_verified = false
 	radio_verified = false
 	inventory.clear()

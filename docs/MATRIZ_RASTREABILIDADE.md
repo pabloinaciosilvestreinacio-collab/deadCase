@@ -104,3 +104,8 @@ Itens 3–4 após 990ed72 · [D-02 visível e selecionável](PERCURSO.md#revisã
 
 ### Elenco após 2099eb1
 Item 6 · [R04 original](evidencias/elenco/mint-original.png), [frente](evidencias/elenco/recepcao0.png) e [perfil](evidencias/elenco/recepcao1.png). Ensaio de atendimento em Main com Godot 4.8 GL Compatibility 960×540. tests/recepcao.gd compara a rotação real da cabeça aos 2 e 6 segundos. M3.1 parcial. Mão e sorriso fixos, aparelho coberto, rig superior de balcão sem locomoção, LOD pendente. Mantido o funcionário canônico da missão. [Direção e rastreio](PRODUCAO_07.md).
+
+### Diário e interface após caa37d0
+Itens 3 e 13 parciais. [Casos](evidencias/percurso/aba0.png), [Evidências](evidencias/percurso/aba1.png), [Cronologia](evidencias/percurso/aba2.png), [Mapa](evidencias/percurso/aba3.png). A, F e G têm leitura inicial. B e E conservam os cruzamentos anteriores. C compara febre em D-02/D-03 e D confronta depoimento e restrição hospitalar. Persistência só na partida. Armário físico, passagem alternativa, marcos, observatório, mala e save pendentes.
+
+tests/dossie.gd injeta textos reais em ordem inversa parcial, verifica ausência de 00h32 antes de D-04, erro e acerto em C/D, preservação e reinício. Executado headless e gráfico. tests/hud.gd testa estados incluindo dano e mapa sob demanda, sem gravar configuração. Preferência em user://hud.cfg ainda sem teste entre reinícios. [Entrada discreta](evidencias/percurso/hud.png) e [extração sem opcionais](evidencias/percurso/lacunas.png) em percurso gráfico 960×540. Ambos os percursos headless, registros, entrada, gavetas, trilhas, energia e integração passaram. Integração ainda acusa duas instâncias ObjectDB ao sair.

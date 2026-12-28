@@ -98,7 +98,7 @@ func interact(_player: Node = null) -> void:
 	if actor_type == "employee":
 		var trust: int = GameState.get_trust(actor_id)
 		GameState.start_dialogue(actor_id, "%s  •  CONFIANÇA %d%%" % [display_name.to_upper(), trust],
-			"O funcionário está pálido e tremendo atrás do balcão. Ele olha nervoso para a floresta antes de falar.",
+			"Ao ouvir a pergunta sobre o hospital, ele hesita. Desvia os olhos para o balcão." if GameState.conclusions.has("D") else "O funcionário está pálido e tremendo atrás do balcão. Ele olha nervoso para a floresta antes de falar.",
 			[
 				{"id": "calm", "label": "Acalmá-lo e garantir que vai ajudar (+Confiança)"},
 				{"id": "incident", "label": "O que aconteceu aqui?"},
