@@ -76,3 +76,7 @@ Centralizar o diagnóstico e a correção de bugs e erros do protótipo — cons
 - **Entregue:** <o que foi feito>
 - **Commits/links:** <commits ou referências>
 - **Aprendizados duráveis:** <link para MEMORIAS.md ou "nenhum">
+
+## Atualização de 2026-12-28
+
+BUG-003 corrigido por leitura com projeção pelo centro da tela. Importação e execução headless passaram. Validação manual de interação permanece pendente.

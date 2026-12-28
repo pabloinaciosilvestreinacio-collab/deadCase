@@ -574,9 +574,10 @@ func _find_interactable(node: Node) -> Node:
 
 func _update_interactable() -> void:
 	var candidate: Node = null
-	var origin: Vector3 = camera.global_position
+	var screen_center: Vector2 = get_viewport().get_visible_rect().size * 0.5
+	var origin: Vector3 = camera.project_ray_origin(screen_center)
 	var ray_length: float = interaction_distance + spring_arm.spring_length + 1.25
-	var finish: Vector3 = origin + (-camera.global_transform.basis.z * ray_length)
+	var finish: Vector3 = origin + camera.project_ray_normal(screen_center) * ray_length
 	var query := PhysicsRayQueryParameters3D.create(origin, finish, 5)
 	query.collide_with_areas = true
 	query.collide_with_bodies = true

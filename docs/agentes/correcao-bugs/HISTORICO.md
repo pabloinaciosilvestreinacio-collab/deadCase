@@ -20,3 +20,10 @@
 - **Resultado:** BUG-002 corrigido por leitura (teste manual pendente no Godot 4.8 gráfico); BUG-001 segue em investigação aguardando o texto exato do erro pelo humano; BUG-003 registrado. Nenhum teste executado.
 - **Commits:** `e9f7972` — `fix(combate): alinhar raio do disparo à mira sobre o ombro`; `docs(bugs): registrar correção do BUG-002, evidência do BUG-001 e BUG-003`
 - **Próximo passo:** humano validar o BUG-002 no Godot 4.8 gráfico (infectados comum/stalker/brute; hitmarker/vida/morte; tiros no cenário) e enviar o log/mensagem exata do BUG-001 (ou confirmar que é só o aviso de ANGLE do driver).
+
+## 2026-12-28 — BUG-003
+
+- **Bíblia consultada:** iconografia e ambiência.
+- Corrigida a projeção do raio de interação em `player.gd`. O fallback existente foi preservado.
+- Godot 4.8 importou o projeto e executou 90 frames headless sem erros de parser. Seleção de portas, documentos e atores em gameplay permanece pendente.
+- **Commit:** fix(interacao): alinhar seleção ao centro da tela.
