@@ -57,7 +57,7 @@ Backlog único de bugs e erros do protótipo Dead Case. A frente [`correcao-bugs
 
 ### BUG-003 — Raio de seleção de interação desalinhado da mira por `h_offset`/`v_offset`
 
-- **Status:** aberto
+- **Status:** corrigido por leitura, validação manual pendente
 - **Prioridade:** P2
 - **Reportado por / em:** `correcao-bugs` (achado durante a leitura do BUG-002), 2026-12-27
 - **Dono:** `correcao-bugs` (arquivo de `godot-prototipo`: `scripts/player.gd`)
@@ -65,6 +65,6 @@ Backlog único de bugs e erros do protótipo Dead Case. A frente [`correcao-bugs
 - **Esperado:** o alvo sob o retículo é selecionado pelo raio de `_update_interactable()`.
 - **Obtido (por leitura):** `scripts/player.gd::_update_interactable()` ainda lança o raio de `camera.global_position` em `-camera.global_transform.basis.z`, também deslocado da mira (~0,64–0,80 m à esquerda, ~0,14–0,16 m abaixo) por `h_offset`/`v_offset`. Na prática o fluxo não quebra porque há fallback de proximidade por distância e ângulo da câmera sobre os grupos `interactables`/`doors`, que encontra o alvo mesmo sem o raio.
 - **Causa raiz:** mesmo desalinhamento do BUG-002 no raio de `_update_interactable()` (`scripts/player.gd`).
-- **Correção:** não aplicada (fora do patch mínimo do BUG-002; aguardar validação manual do fluxo de interação).
+- **Correção:** o raio usa a origem e a direção projetadas no centro da tela. O fallback de proximidade foi preservado.
 - **Teste/regressão:** confirmar seleção de portas, itens, documentos, atores e painel do gerador com E antes/depois; se o raio for alinhado, validar também que paredes continuam bloqueando a seleção.
 - **Commit:** —
