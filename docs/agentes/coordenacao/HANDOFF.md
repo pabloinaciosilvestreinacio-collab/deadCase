@@ -41,3 +41,7 @@
 ## Atualização de 2026-12-28
 
 A auditoria está em [MATRIZ_RASTREABILIDADE](../../MATRIZ_RASTREABILIDADE.md). Revisar a pose do paciente na branch `frente/personagem-rigging` antes de integrar. A campanha completa e a comparação visual permanecem pendentes.
+
+## Integração de 2026-12-28
+
+As três frentes foram integradas com verificação gráfica automatizada. Consulte o [relatório](../../RELATORIO_INTEGRACAO.md) para os limites e as tarefas pendentes. O próximo passo é o teste manual integral e a integração de modelos e animações.

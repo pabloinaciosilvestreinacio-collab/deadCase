@@ -61,3 +61,10 @@
 - Criada a [matriz de rastreabilidade](../../MATRIZ_RASTREABILIDADE.md) com limites dos testes. Godot 4.8 abriu em GL Compatibility com ANGLE.
 - A frente de rigging publicou `b948462` para a pose do paciente. Revisão visual e integração permanecem pendentes.
 - Foram consultadas as skills router, godot-dev-director e godot-game-verification. Blender não foi localizado no PATH nem em Program Files.
+
+## 2026-12-28 — Integração Cabana 07
+
+- Bíblia consultada nos blocos de geometria, ambiência e iconografia/UI.
+- Auditadas e integradas as branches de rigging, bugs e coordenação. O [relatório](../../RELATORIO_INTEGRACAO.md) registra mudanças e limites.
+- Acrescentados ruído por passos, distração pelo rádio e sequência do gerador. A decisão do sobrevivente agora é protegida contra repetição.
+- Godot 4.8 gráfico concluiu 31 verificações automatizadas. O controle de janela ficou indisponível e o percurso manual permanece pendente.
