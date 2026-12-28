@@ -5,6 +5,7 @@ extends Area3D
 @export var display_name: String = "Funcionário"
 
 @onready var visual: Node3D = $Visual
+@onready var human: Node3D = $Visual/HumanVisual
 @onready var body_mesh: MeshInstance3D = $Visual/Body
 @onready var vest_mesh: MeshInstance3D = $Visual/Vest
 @onready var head_node: Node3D = $Visual/Head
@@ -53,6 +54,25 @@ func _ready() -> void:
 		right_leg.get_node("Knee").rotation.x = deg_to_rad(-85.0)
 		left_arm.rotation = Vector3(deg_to_rad(-32.0), 0, deg_to_rad(-18.0))
 		right_arm.rotation = Vector3(deg_to_rad(-44.0), 0, deg_to_rad(25.0))
+	for mesh in visual.find_children("*", "MeshInstance3D", true, false):
+		if not human.is_ancestor_of(mesh):
+			mesh.visible = false
+	for mesh in human.find_children("*", "MeshInstance3D", true, false):
+		var part := str(mesh.name).to_lower()
+		if part.begins_with("mochila") or part.begins_with("bolso") or part.begins_with("tampa") or part.begins_with("alca"):
+			mesh.visible = false
+		if actor_type == "injured_survivor" and part.begins_with("camisa"):
+			var patient_cloth := StandardMaterial3D.new()
+			patient_cloth.albedo_color = Color(0.53, 0.49, 0.40)
+			patient_cloth.roughness = 0.94
+			(mesh as MeshInstance3D).material_override = patient_cloth
+	var ap := human.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if ap:
+		var clip := "seated" if actor_type == "injured_survivor" else "idle"
+		ap.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		ap.play(clip)
+	if actor_type == "injured_survivor":
+		visual.position = Vector3(0, -0.13, -0.56)
 	GameState.dialogue_choice_made.connect(_on_dialogue_choice)
 
 func _process(delta: float) -> void:

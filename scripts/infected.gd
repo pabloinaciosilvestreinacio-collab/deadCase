@@ -12,6 +12,8 @@ enum AIState { IDLE, INVESTIGATE, PURSUE, ATTACK, SEARCH, STUNNED, DEAD }
 @export var attack_interval: float = 1.45
 
 @onready var visual: Node3D = $Visual
+@onready var human: Node3D = $Visual/HumanVisual
+var human_anim: AnimationPlayer
 @onready var left_arm: Node3D = $Visual/LeftArm
 @onready var right_arm: Node3D = $Visual/RightArm
 @onready var left_leg: Node3D = $Visual/LeftLeg
@@ -36,6 +38,26 @@ func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 3
 	_apply_variant_stats()
+	for mesh in visual.find_children("*", "MeshInstance3D", true, false):
+		if not human.is_ancestor_of(mesh):
+			mesh.visible = false
+	human_anim = human.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if human_anim:
+		for clip in ["infected_idle", "infected_walk", "infected_run"]:
+			human_anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		for mesh in human.find_children("*", "MeshInstance3D", true, false):
+			var instance := mesh as MeshInstance3D
+			if instance:
+				var part := str(instance.name).to_lower()
+				if part.begins_with("mochila") or part.begins_with("bolso") or part.begins_with("tampa") or part.begins_with("alca"):
+					instance.visible = false
+				instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+				for surface in range(instance.get_surface_override_material_count()):
+					var original := instance.get_active_material(surface) as StandardMaterial3D
+					if original:
+						var tinted := original.duplicate() as StandardMaterial3D
+						tinted.albedo_color *= Color(0.65, 0.72, 0.62) if variant != "brute" else Color(0.62, 0.55, 0.51)
+						instance.set_surface_override_material(surface, tinted)
 	_build_animations()
 	_play_anim("idle")
 
@@ -187,6 +209,11 @@ func _play_anim(name: String) -> void:
 	if anim_player != null and current_anim != name and anim_player.has_animation(name):
 		current_anim = name
 		anim_player.play(name, 0.16)
+		if human_anim:
+			var clip := {"idle": "infected_idle", "walk": "infected_run" if variant == "stalker" else "infected_walk", "attack": "infected_attack", "hit": "infected_hit", "death": "infected_idle"}.get(name, "infected_idle") as String
+			if human_anim.has_animation(clip):
+				human_anim.speed_scale = 1.0
+				human_anim.play(clip, 0.16)
 
 func hear_noise(noise_pos: Vector3, noise_radius: float) -> void:
 	if dead or state == AIState.PURSUE or state == AIState.ATTACK:
@@ -287,6 +314,8 @@ func _physics_process(delta: float) -> void:
 		if horiz_speed > 0.25:
 			_play_anim("walk")
 			anim_player.speed_scale = clampf(horiz_speed / 1.8, 0.75, 1.85)
+			if human_anim:
+				human_anim.speed_scale = anim_player.speed_scale
 		else:
 			_play_anim("idle")
 			anim_player.speed_scale = 1.0

@@ -1,4 +1,6 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/infectado/infectado.glb" id="human"]
 
 [ext_resource type="Script" path="res://scripts/infected.gd" id="1_script"]
 
@@ -78,6 +80,9 @@ position = Vector3(0, 0.95, 0)
 shape = SubResource("CapsuleShape3D_infected")
 
 [node name="Visual" type="Node3D" parent="."]
+
+[node name="HumanVisual" parent="Visual" instance=ExtResource("human")]
+rotation = Vector3(0, 3.1415927, 0)
 
 [node name="Pelvis" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0, 0.87, 0)

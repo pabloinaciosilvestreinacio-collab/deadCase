@@ -30,6 +30,7 @@ var flashlight_on: bool = true
 var shot_cooldown: float = 0.0
 var muzzle_timer: float = 0.0
 var reload_timer: float = 0.0
+var interaction_pose_timer: float = 0.0
 var hit_reaction_timer: float = 0.0
 var shake_strength: float = 0.0
 var melee_timer: float = 0.0
@@ -54,6 +55,8 @@ var _step_noise_timer: float = 0.0
 
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var visual: Node3D = $Visual
+@onready var human_visual: Node3D = $HumanVisual
+var human_anim: AnimationPlayer
 @onready var head_node: Node3D = $Visual/Head
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var pitch_pivot: Node3D = $CameraPivot/PitchPivot
@@ -82,6 +85,16 @@ func _ready() -> void:
 	camera.current = true
 	flashlight.visible = flashlight_on
 	_build_animations()
+	human_anim = human_visual.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if human_anim:
+		for clip in ["ual_idle", "ual_walk", "ual_run", "ual_sprint", "ual_crouch_walk", "ual_crouch_idle", "strafe", "aim"]:
+			if human_anim.has_animation(clip):
+				human_anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		human_anim.play("ual_idle" if human_anim.has_animation("ual_idle") else "idle")
+	# Mantém os nós de controle existentes e oculta a geometria provisória.
+	for mesh in visual.find_children("*", "MeshInstance3D", true, false):
+		if not weapon_visual.is_ancestor_of(mesh):
+			mesh.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	GameState.inventory_changed.connect(_on_inventory_changed)
 	_on_inventory_changed(GameState.inventory)
@@ -318,6 +331,7 @@ func _physics_process(delta: float) -> void:
 	if _hitstop_timer > 0.0:
 		_hitstop_timer = maxf(_hitstop_timer - delta, 0.0)
 		return
+	interaction_pose_timer = maxf(0.0, interaction_pose_timer - delta)
 	if shot_cooldown > 0.0:
 		shot_cooldown = maxf(shot_cooldown - delta, 0.0)
 	if reload_timer > 0.0:
@@ -428,6 +442,31 @@ func _physics_process(delta: float) -> void:
 
 func _animate_player(delta: float, horiz_speed: float, is_running: bool) -> void:
 	animation_clock += delta
+	if human_anim:
+		var clip := "ual_idle"
+		if dead:
+			clip = "ual_death"
+		elif dodge_timer > 0.0:
+			clip = "ual_roll"
+		elif melee_timer > 0.0:
+			clip = ["ual_jab", "ual_cross", "ual_push"][clampi(melee_combo - 1, 0, 2)]
+		elif hit_reaction_timer > 0.0:
+			clip = "ual_hit"
+		elif interaction_pose_timer > 0.0:
+			clip = "ual_interact"
+		elif aiming:
+			clip = "aim"
+		elif crouching:
+			clip = "ual_crouch_walk" if horiz_speed > 0.35 else "ual_crouch_idle"
+		elif horiz_speed > 0.35:
+			clip = "ual_run" if is_running else "ual_walk"
+		if human_anim.has_animation(clip) and human_anim.current_animation != clip:
+			human_anim.speed_scale = 1.0
+			if melee_timer > 0.0:
+				human_anim.speed_scale = human_anim.get_animation(clip).length / maxf(melee_timer, 0.12)
+			elif dodge_timer > 0.0:
+				human_anim.speed_scale = human_anim.get_animation(clip).length / maxf(dodge_timer, 0.12)
+			human_anim.play(clip, 0.14)
 	if melee_timer > 0.0 or dodge_timer > 0.0:
 		return
 	var desired_anim: String = "idle"
@@ -521,6 +560,7 @@ func _update_camera(delta: float) -> void:
 
 	# Oculta o boneco apenas se a câmera encostar literalmente na nuca
 	visual.visible = spring_arm.get_hit_length() > 0.45
+	human_visual.visible = visual.visible
 
 	var ui := get_tree().get_first_node_in_group("game_ui")
 	if ui != null:
@@ -643,6 +683,7 @@ func _interact() -> void:
 		return
 	var target: Node = current_interactable
 	if target.has_method("interact"):
+		interaction_pose_timer = 0.85
 		target.call("interact", self)
 	if target.is_in_group("doors") and is_instance_valid(target):
 		var ui := get_tree().get_first_node_in_group("game_ui")
@@ -861,6 +902,10 @@ func take_damage(amount: int) -> void:
 		active = false
 		if anim_player != null and anim_player.has_animation("death"):
 			anim_player.play(&"death")
+		if human_visual:
+			var fall := create_tween().set_parallel(true)
+			fall.tween_property(human_visual, "rotation:x", 1.50, 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			fall.tween_property(human_visual, "position:y", 0.15, 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		died.emit()
 		if ui != null:
