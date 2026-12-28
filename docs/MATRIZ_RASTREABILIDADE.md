@@ -53,3 +53,9 @@ Atualizar em cada checkpoint. Evidências automáticas cobrem somente as ações
 - 1, 3 e 8. Importação Godot 4.8 e integração headless e gráfica aprovadas nas 31 verificações por modo. Percurso contínuo e hardware real pendentes.
 - 4, 6 e 7. [Comparação e seis vistas](PATRULHA_MOVIMENTO.md). Mira com arma visível e punho alinhado, repouso, corrida e agachamento exercitados. Revisar mão de apoio, cílios, transições e pés.
 - 2, 5 e 9. Sem mudança de cânone ou mapa. [Referências do elenco](em-desenvolvimento/referencias-elenco.md) registradas. Sem replicação ou aprovação final.
+
+### Arquitetura · direção aprovada em 28/12/2026
+
+- 5. Recepção A-frame com cobertura escura próxima ao chão, madeira natural, vidraça, varanda elevada, escada, guarda-corpo e sacada. Em teste no gerador de fachadas.
+- 5. Cabana 07, enfermaria e gerador com troncos, vigas e telhados de duas águas, diferenciados por função. Preservar escala, espaços transitáveis e instalações canadenses de 2003. Conferir placas e infraestrutura elétrica. Primeira passagem em revisão.
+- 3 e 8. Manter portas, interiores e percurso. Testar entrada a partir do ponto de chegada e capturar dentro e fora em Main. As descrições das duas referências do usuário foram usadas sem incorporar imagens à Bíblia.

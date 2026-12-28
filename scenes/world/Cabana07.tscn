@@ -708,6 +708,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.550, 1.600, 20.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_FrontWall_Left"]
+visible = false
 mesh = SubResource("BM_16_Reception_FrontWall_Left")
 material_override = SubResource("Mat_Wall")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_FrontWall_Left"]
@@ -718,6 +719,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.550, 1.600, 20.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Reception_FrontWall_Right"]
+visible = false
 mesh = SubResource("BM_17_Reception_FrontWall_Right")
 material_override = SubResource("Mat_Wall")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_FrontWall_Right"]

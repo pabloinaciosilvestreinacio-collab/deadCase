@@ -4,7 +4,7 @@ import math, random
 root=Path(__file__).resolve().parents[2]
 out=root/"assets/environment/fachadas"
 out.mkdir(parents=True,exist_ok=True)
-parts={k:([],[],[]) for k in ("madeira","acabamento","vidro","telhado")}
+parts={k:([],[],[]) for k in ("madeira","acabamento","vidro","telhado","vitrais")}
 rng=random.Random(2003)
 def box(kind, center, size, angle=0):
     verts,uvs,faces=parts[kind]
@@ -14,7 +14,7 @@ def box(kind, center, size, angle=0):
     co,si=math.cos(angle),math.sin(angle)
     for x,y,z in ((-sx,-sy,-sz),(sx,-sy,-sz),(sx,sy,-sz),(-sx,sy,-sz),
                   (-sx,-sy,sz),(sx,-sy,sz),(sx,sy,sz),(-sx,sy,sz)):
-        verts.append((cx+x*co-z*si,cy+y,cz+x*si+z*co))
+        verts.append((cx+x*co-y*si,cy+x*si+y*co,cz+z))
     for indices,w,h in (((0,3,2,1),size[0],size[1]),((4,5,6,7),size[0],size[1]),
                         ((0,4,7,3),size[2],size[1]),((1,2,6,5),size[2],size[1]),
                         ((3,7,6,2),size[0],size[2]),((0,1,5,4),size[0],size[2])):
@@ -22,7 +22,111 @@ def box(kind, center, size, angle=0):
         u=rng.random()*3; v=rng.random()*3
         uvs.extend(((u,v),(u+w/2,v),(u+w/2,v+h/1.5),(u,v+h/1.5)))
         faces.append([(start+i+1,ui+j+1) for j,i in enumerate(indices)])
-# center x,z, width, depth
+def rafter(kind,x1,y1,x2,y2,z,thickness,depth):
+    length=math.hypot(x2-x1,y2-y1)
+    box(kind,((x1+x2)/2,(y1+y2)/2,z),(length,thickness,depth),
+        math.atan2(y2-y1,x2-x1))
+
+def rail(x1,x2,y,z):
+    n=math.ceil((x2-x1)/.94)
+    for i in range(n+1):
+        box("acabamento",(x1+i*(x2-x1)/n,y+.5,z),(.105,1,.105))
+    for h in (.19,.91):
+        box("madeira",((x1+x2)/2,y+h,z),(x2-x1+.18,.092,.14))
+
+def roof(x,z,half,peak,eave,depth):
+    # Duas águas e costuras metálicas sobre o plano inclinado.
+    for s in (-1,1):
+        end=x+s*half
+        rafter("telhado",x,peak,end,eave,z,.18,depth)
+        for i in range(int(depth/.68)+1):
+            rafter("telhado",x,peak+.105,end,eave+.105,z-depth/2+i*.68,.06,.045)
+        for edge in (-1,1):
+            rafter("madeira",x,peak,end,eave,z+edge*depth/2,.30,.16)
+    box("telhado",(x,peak+.1,z),(.33,.19,depth+.22))
+
+def lodge():
+    roof(0,14.5,11.3,13.55,.24,16)
+    # Vitrais do mezanino, com montantes contínuos sobre o vão da porta.
+    for sign in (-1,1):
+        for i in range(6):
+            xx=sign*(1.12+i*1.13+.565)
+            box("vitrais",(xx,1.99,20.06),(1.12,2.13,.052))
+            box("acabamento",(xx-sign*.565,1.99,20.12),(.11,2.3,.19))
+        for h in (.94,2.48,3.06):
+            box("madeira",(sign*4.58,h,20.14),(6.89,.12,.19))
+        for i in range(8):
+            xx=sign*(i+.5)
+            top=13.4-(i+1)*1.18
+            box("vitrais",(xx,(top+3.25)/2,20.06),(.99,top-3.25,.065))
+            box("acabamento",(sign*i,(top+4.43)/2,20.14),(.115,top-2.07,.16))
+            rafter("madeira",sign*i,top+.61,sign*(i+1),top+.61,20.04,1.24,.1)
+        for y in (3.45,5.9,8.1,10.32):
+            half=(13.45-y)/1.18
+            box("acabamento",(sign*half/2,y,20.17),(half,.145,.18))
+        for y in (3.42,6.25,9.05):
+            rafter("madeira",0,y,sign*((13.5-y)/2.1),y+(13.5-y)*.43,20.27,.19,.22)
+        # Varanda e escada com corredor central livre.
+        for i in range(12):
+            box("madeira",(sign*4.6,.245,20.12+i*.185),(6.4,.09,.18))
+        for i in range(3):
+            box("madeira",(sign*.68,.04+i*.065,22.82-i*.235),(1.36,.1,.235))
+        rail(1.46 if sign>0 else -7.72,7.72 if sign>0 else -1.46,.28,22.14)
+        for x in (1.48,4.9,7.69):
+            box("acabamento",(sign*x,1.74,22.13),(.25,3.48,.25))
+            rafter("madeira",sign*x,2.33,sign*(x-.81),3.16,22.13,.145,.18)
+        box("acabamento",(sign*4.6,.13,22.22),(6.42,.26,.14))
+        box("madeira",(sign*4.59,.42,20.06),(6.95,.84,.18))
+        for i in range(12):
+            box("madeira",(sign*.68,.196-i*.016,22.22-i*.18),(1.36,.1,.18))
+        # Continuação opaca nos fundos.
+        for i in range(43):
+            y=3.34+i*.24
+            span=(13.55-y)/1.18
+            box("madeira",(sign*span/2,y,7.86),(span,.242,.11))
+    box("acabamento",(0,3.18,21.16),(15.9,.25,2.4))
+    rail(-6.8,6.8,3.3,22.22)
+    for i in range(7):
+        rafter("madeira",-6.75+i*2.25,3.51,-4.5+i*2.25,4.14,22.21,.072,.08)
+    box("acabamento",(0,3.04,22.39),(7.3,.58,.16))
+    for z in (9,13,17):
+        box("madeira",(0,6.12,z),(12.2,.22,.26))
+        rafter("acabamento",-8,3.5,0,13.2,z,.25,.18)
+        rafter("acabamento",0,13.2,8,3.5,z,.25,.18)
+
+def rustic(x,z,w,d):
+    peak={-20:6.84,20:6.18,0:5.67}[x]
+    half=w/2+.77
+    front=z+d/2
+    roof(x,z+.35,half,peak,3.19,d+2.32)
+    for i in range(22):
+        y=3.27+i*.18
+        span=half*(peak-y)/(peak-3.19)
+        if span <= 0: break
+        for s in (-1,1):
+            box("madeira",(x,y,z+s*(d/2+.16)),(2*span,.185,.11))
+    for sign in (-1,1):
+        dx=sign*(half-.6)
+        rafter("acabamento",x+dx,3.33,x,peak-.07,front+1.33,.21,.24)
+        rafter("madeira",x,3.38,x+dx*.48,(peak+3.3)/2,front+1.33,.155,.17)
+        for px in (sign*1.58,sign*(w/2-.36)):
+            box("acabamento",(x+px,1.63,front+1.25),(.22,3.26,.22))
+            rafter("madeira",x+px,2.25,x+px-sign*.76,3.2,front+1.25,.16,.18)
+    box("acabamento",(x,3.28,front+1.3),(w+.6,.23,.22))
+    box("acabamento",(x,(peak+3.3)/2,front+1.3),(.18,peak-3.3,.22))
+    if x==0:
+        for dx in (3.28,3.47,3.66):
+            box("telhado",(dx,1.7,front+.29),(.08,3.35,.08))
+        for y in range(8):
+            box("telhado",(-3.25,1.15+.14*y,front+.42),(1.85,.09,.15))
+    if x==-20:
+        box("telhado",(-23.4,5.1,-2.6),(.51,3.6,.59))
+        box("acabamento",(-23.4,6.94,-2.6),(.69,.15,.76))
+    if x==20:
+        for dx in (-4.6,4.6):
+            box("acabamento",(x+dx,2.79,front+.4),(2.75,.16,.92))
+
+
 for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14,12)):
     # Horizontal clapboards on all four elevations, leaving existing doors open.
     for row in range(16):
@@ -31,7 +135,8 @@ for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14
             zz=z+side*(d/2+.177)
             spans=[(-w/2,w/2)] if side<0 else [(-w/2,-1.12),(1.12,w/2)]
             for lo,hi in spans:
-                box("madeira",(x+(lo+hi)/2,y,zz),(hi-lo,.188,.055))
+                if z!=14 or side<0 or row<5:
+                    box("madeira",(x+(lo+hi)/2,y,zz),(hi-lo,.188,.055))
             xx=x+side*(w/2+.177)
             box("madeira",(xx,y,z),(.055,.188,d))
     for sx in (-1,1):
@@ -40,7 +145,7 @@ for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14
     # Window frames, deep sills and divided panes on the solid wall sections.
     for side in (-1,1):
         zz=z+side*(d/2+.24)
-        for dx in (-w*.29,w*.29):
+        for dx in (() if z==14 and side>0 else (-w*.29,w*.29)):
             xx=x+dx
             box("vidro",(xx,1.93,zz),(1.30,1.02,.045))
             for off in (-.70,.70):
@@ -59,6 +164,12 @@ for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14
             for y in (1.37,2.49):
                 box("acabamento",(xx+side*.035,y,zz),(.12,.10,1.49))
             box("acabamento",(xx+side*.04,1.93,zz),(.07,1.08,.045))
+    if z==14:
+        lodge()
+        continue
+    if x!=18:
+        rustic(x,z,w,d)
+        continue
     # Gable infill, porch posts and a shallow covered entrance.
     slope=.145 if w==16 else .205
     for row in range(7):

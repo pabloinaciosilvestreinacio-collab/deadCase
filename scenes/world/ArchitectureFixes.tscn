@@ -268,30 +268,6 @@ outline_size = 6
 modulate = Color(0.98, 0.78, 0.48, 1)
 
 
-[node name="RoofPanel_Reception_Left" type="MeshInstance3D" parent="."]
-position = Vector3(-4.05, 3.84, 14)
-rotation = Vector3(0, 0, 0.145)
-scale = Vector3(8.25, 0.18, 12.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
-[node name="RoofPanel_Reception_Right" type="MeshInstance3D" parent="."]
-position = Vector3(4.05, 3.84, 14)
-rotation = Vector3(0, 0, -0.145)
-scale = Vector3(8.25, 0.18, 12.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
-[node name="RoofPanel_Cabana_Left" type="MeshInstance3D" parent="."]
-position = Vector3(-23.05, 3.82, 0)
-rotation = Vector3(0, 0, 0.205)
-scale = Vector3(6.25, 0.18, 10.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
-[node name="RoofPanel_Cabana_Right" type="MeshInstance3D" parent="."]
-position = Vector3(-16.95, 3.82, 0)
-rotation = Vector3(0, 0, -0.205)
-scale = Vector3(6.25, 0.18, 10.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
 [node name="RoofPanel_Storage_Left" type="MeshInstance3D" parent="."]
 position = Vector3(14.95, 3.82, 0)
 rotation = Vector3(0, 0, 0.205)
@@ -304,31 +280,6 @@ rotation = Vector3(0, 0, -0.205)
 scale = Vector3(6.25, 0.18, 10.75)
 mesh = SubResource("BoxMesh_shell")
 material_override = SubResource("RoofSheetMaterial")
-[node name="RoofPanel_Infirmary_Left" type="MeshInstance3D" parent="."]
-position = Vector3(15.95, 3.84, -20)
-rotation = Vector3(0, 0, 0.145)
-scale = Vector3(8.25, 0.18, 12.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
-[node name="RoofPanel_Infirmary_Right" type="MeshInstance3D" parent="."]
-position = Vector3(24.05, 3.84, -20)
-rotation = Vector3(0, 0, -0.145)
-scale = Vector3(8.25, 0.18, 12.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
-[node name="RoofPanel_Generator_Left" type="MeshInstance3D" parent="."]
-position = Vector3(-3.55, 3.84, -30)
-rotation = Vector3(0, 0, 0.165)
-scale = Vector3(7.25, 0.18, 12.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
-[node name="RoofPanel_Generator_Right" type="MeshInstance3D" parent="."]
-position = Vector3(3.55, 3.84, -30)
-rotation = Vector3(0, 0, -0.165)
-scale = Vector3(7.25, 0.18, 12.75)
-mesh = SubResource("BoxMesh_shell")
-material_override = SubResource("RoofSheetMaterial")
-
 [node name="ReceptionRoofBeam_Front" type="MeshInstance3D" parent="."]
 position = Vector3(0, 3.31, 20.12)
 scale = Vector3(16.7, 0.22, 0.22)

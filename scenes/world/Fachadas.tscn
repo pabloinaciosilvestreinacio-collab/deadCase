@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/madeira.obj" id="wood"]
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/acabamento.obj" id="trim"]
@@ -7,6 +7,17 @@
 [ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_diff_1k.jpg" id="woodtex"]
 [ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_nor_gl_1k.jpg" id="normal"]
 [ext_resource type="Texture2D" path="res://assets/textures/polyhaven/rusty_metal_02_diff_1k.jpg" id="metal"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/vitrais.obj" id="panes"]
+
+[sub_resource type="StandardMaterial3D" id="tinted"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.18, 0.32, 0.35, 0.34)
+roughness = 0.17
+
+[sub_resource type="BoxShape3D" id="solid"]
+size = Vector3(1,1,1)
 
 [sub_resource type="StandardMaterial3D" id="woodmat"]
 albedo_color = Color(0.67, 0.54, 0.40, 1)
@@ -28,7 +39,7 @@ metallic = 0.45
 roughness = 0.22
 
 [sub_resource type="StandardMaterial3D" id="roofmat"]
-albedo_color = Color(0.51, 0.54, 0.51, 1)
+albedo_color = Color(0.24, 0.28, 0.31, 1)
 albedo_texture = ExtResource("metal")
 metallic = 0.35
 roughness = 0.78
@@ -46,3 +57,196 @@ material_override = SubResource("glassmat")
 [node name="Coberturas" type="MeshInstance3D" parent="."]
 mesh = ExtResource("roof")
 material_override = SubResource("roofmat")
+
+[node name="VidrosRecepcao" type="MeshInstance3D" parent="."]
+mesh = ExtResource("panes")
+material_override = SubResource("tinted")
+cast_shadow = 0
+
+[node name="Pinewood" type="Label3D" parent="."]
+position = Vector3(0, 3.04, 22.49)
+text = "P I N E W O O D    E C O    R E S O R T"
+font_size = 56
+pixel_size = 0.0062
+outline_size = 4
+modulate = Color(0.96, 0.83, 0.57, 1)
+
+[node name="Mezanino" type="OmniLight3D" parent="."]
+position = Vector3(-1, 5.3, 18.7)
+light_color = Color(1,0.61,0.29,1)
+light_energy = 2.1
+omni_range = 8.0
+shadow_enabled = false
+
+[node name="Enfermaria" type="Label3D" parent="."]
+position = Vector3(20,4.23,-12.47)
+text = "+"
+font_size = 148
+pixel_size = 0.009
+modulate = Color(0.79,0.98,0.84,1)
+outline_size = 9
+
+[node name="Energia" type="Label3D" parent="."]
+position = Vector3(0,4.05,-22.45)
+text = "DANGER   /   600 V"
+font_size = 42
+pixel_size = 0.006
+modulate = Color(1,0.74,0.18,1)
+
+[node name="Varandas" type="StaticBody3D" parent="."]
+
+[node name="Escada" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(0, 0.064, 22.59)
+rotation = Vector3(0.27, 0, 0)
+scale = Vector3(2.83, 0.09, 0.73)
+shape = SubResource("solid")
+
+[node name="Passarela" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(0, 0.082, 21.19)
+rotation = Vector3(-0.085, 0, 0)
+scale = Vector3(2.83, 0.1, 2.18)
+shape = SubResource("solid")
+
+[node name="PisoL" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-4.6, 0.14, 21.15)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.44, 0.28, 2.24)
+shape = SubResource("solid")
+
+[node name="GuardaL" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-4.6, 0.77, 22.15)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.46, 1.06, 0.18)
+shape = SubResource("solid")
+
+[node name="CoberturaL" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-5.65, 6.895, 14.5)
+rotation = Vector3(0, 0, 0.8669)
+scale = Vector3(17.46, 0.19, 16)
+shape = SubResource("solid")
+
+[node name="Pilar5L0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-21.58, 1.6, 6.25)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar5L1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-25.64, 1.6, 6.25)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN14L0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(18.42, 1.6, -12.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN14L1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(12.36, 1.6, -12.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN24L0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-1.58, 1.6, -22.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN24L1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-6.64, 1.6, -22.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar20L0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-1.48, 1.6, 22.13)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar20L1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-4.9, 1.6, 22.13)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar20L2" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-7.69, 1.6, 22.13)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PisoR" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(4.6, 0.14, 21.15)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.44, 0.28, 2.24)
+shape = SubResource("solid")
+
+[node name="GuardaR" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(4.6, 0.77, 22.15)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(6.46, 1.06, 0.18)
+shape = SubResource("solid")
+
+[node name="CoberturaR" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(5.65, 6.895, 14.5)
+rotation = Vector3(0, 0, -0.8669)
+scale = Vector3(17.46, 0.19, 16)
+shape = SubResource("solid")
+
+[node name="Pilar5R0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-18.42, 1.6, 6.25)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar5R1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(-14.36, 1.6, 6.25)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN14R0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(21.58, 1.6, -12.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN14R1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(27.64, 1.6, -12.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN24R0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(1.58, 1.6, -22.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="PilarN24R1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(6.64, 1.6, -22.75)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar20R0" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(1.48, 1.6, 22.13)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar20R1" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(4.9, 1.6, 22.13)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
+
+[node name="Pilar20R2" type="CollisionShape3D" parent="Varandas"]
+position = Vector3(7.69, 1.6, 22.13)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.22, 3.2, 0.22)
+shape = SubResource("solid")
