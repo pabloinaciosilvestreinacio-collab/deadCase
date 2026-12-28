@@ -47,3 +47,9 @@ Atualizar em cada checkpoint. Evidências automáticas cobrem somente as ações
 | 7. Infectados com repouso inquieto, respiração, espasmos, marcha própria, perseguição, investigação, busca por som ou posição, antecipação, acerto e erro, dano, distração, queda e morte | Pendente | Integração verifica ruído. Falta revisar todos os clipes por arquétipo. |
 | 8. i3-7100 e 4 GB, LOD, materiais compartilhados, texturas, medições comparáveis | Pendente no hardware | Mesa em software serve para imagem. Sem estimativa de FPS no PC. Comparar headless e gráfico, simulação e manual. |
 | 9. Auditar, produzir, testar, registrar e continuar | Em curso | Só concluir após mapa completo, personagens distintos animados, ausência de substitutos relevantes, sistemas preservados, documentação e licenças. |
+
+### Checkpoint 9123d7a · 28/12/2026
+
+- 1, 3 e 8. Importação Godot 4.8 e integração headless e gráfica aprovadas nas 31 verificações por modo. Percurso contínuo e hardware real pendentes.
+- 4, 6 e 7. [Comparação e seis vistas](PATRULHA_MOVIMENTO.md). Mira com arma visível e punho alinhado, repouso, corrida e agachamento exercitados. Revisar mão de apoio, cílios, transições e pés.
+- 2, 5 e 9. Sem mudança de cânone ou mapa. [Referências do elenco](em-desenvolvimento/referencias-elenco.md) registradas. Sem replicação ou aprovação final.
