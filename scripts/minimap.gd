@@ -8,7 +8,47 @@ const WORLD_MAX_X: float = 48.0
 const WORLD_MIN_Z: float = -44.0
 const WORLD_MAX_Z: float = 38.0
 
+# Dimensões no plano XZ, em metros, incluindo apenas o interior.
+const SECTORS := {
+	"RECEPÇÃO": Rect2(-8, 8, 16, 12),
+	"CABANA 07": Rect2(-26,-5,12,10),
+	"DEPÓSITO": Rect2(12,-5,12,10),
+	"ENFERMARIA": Rect2(12,-26,16,12),
+	"GERADOR": Rect2(-7,-36,14,12),
+	"EXTRAÇÃO": Rect2(-26,-31.5,8,8),
+	"CAIS": Rect2(-38,12.85,9.5,2.3)
+}
 var _pulse: float = 0.0
+var _sample := 0.0
+var _known_clues := PackedVector2Array()
+var _blocks := PackedVector2Array()
+
+func _discover() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	if not player:
+		return
+	var point := Vector2(player.global_position.x,player.global_position.z)
+	for sector in SECTORS:
+		if SECTORS[sector].has_point(point):
+			GameState.visited_sectors[sector] = true
+	for door in get_tree().get_nodes_in_group("doors"):
+		if player.global_position.distance_to(door.global_position) < 3.5:
+			GameState.discovered_doors[door.name] = true
+
+
+	_blocks.clear()
+	_known_clues.clear()
+	# Somente portas conhecidas e documentos já lidos.
+	for door in get_tree().get_nodes_in_group("doors"):
+		if GameState.discovered_doors.has(door.name) and door.locked and not GameState.has_item(door.required_key):
+			_blocks.append(_world_to_map(door.global_position))
+	for item in get_tree().get_nodes_in_group("interactables"):
+		if item.get("interaction_type") != "document":
+			continue
+		for entry in GameState.documents:
+			if entry.id == item.document_id:
+				_known_clues.append(_world_to_map(item.global_position))
+				break
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(MAP_W, MAP_H)
@@ -16,6 +56,10 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _process(delta: float) -> void:
+	_sample -= delta
+	if _sample <= 0:
+		_sample = .18
+		_discover()
 	_pulse += delta * 3.8
 	queue_redraw()
 
@@ -29,12 +73,12 @@ func _world_to_map(world_pos: Vector3) -> Vector2:
 
 func _current_objective_pos() -> Vector3:
 	if GameState.generator_restored:
-		return Vector3(-22, 0, -31) # Extração
+		return Vector3(-22, 0, -27.5) # Extração
 	if not GameState.employee_spoken:
 		return Vector3(0, 0, 14) # Recepção
 	if not GameState.cabin_file_found:
 		return Vector3(-20, 0, 0) # Cabana 07
-	if not GameState.has_weapon or not GameState.has_item("fuse"):
+	if not GameState.has_weapon or (not GameState.has_item("fuse") and not GameState.generator_fuse_installed):
 		return Vector3(18, 0, 0) # Depósito
 	if not GameState.survivor_decided:
 		return Vector3(20, 0, -20) # Enfermaria
@@ -60,39 +104,47 @@ func _draw() -> void:
 		var y: float = MAP_RECT.position.y + (MAP_RECT.size.y / 5.0) * gy
 		draw_line(Vector2(MAP_RECT.position.x, y), Vector2(MAP_RECT.end.x, y), Color(0.22, 0.28, 0.27, 0.28), 1.0)
 
-	# Lago decorativo a oeste (referência visual)
-	var lake_center := _world_to_map(Vector3(-36, 0, 14))
-	draw_circle(lake_center, 18.0, Color(0.08, 0.18, 0.24, 0.78))
-	draw_arc(lake_center, 18.0, 0.0, TAU, 24, Color(0.18, 0.34, 0.42, 0.7), 1.2)
-	draw_string(font, lake_center + Vector2(-13, 4), "LAGO", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.55, 0.74, 0.84, 0.75))
-
-	# Trilhas conectando os setores
-	var paths := [
-		[Vector3(0, 0, 32), Vector3(0, 0, 14)],
-		[Vector3(0, 0, 14), Vector3(-20, 0, 0)],
-		[Vector3(0, 0, 14), Vector3(18, 0, 0)],
-		[Vector3(18, 0, 0), Vector3(20, 0, -20)],
-		[Vector3(20, 0, -20), Vector3(0, 0, -30)],
-		[Vector3(0, 0, -30), Vector3(-22, 0, -31)],
-		[Vector3(-20, 0, 0), Vector3(-22, 0, -31)]
+	# A margem ocidental prossegue além do recorte do minimapa.
+	var lake_center := _world_to_map(Vector3(-40, 0, 14))
+	draw_set_transform(lake_center,0,Vector2(1,1.24))
+	draw_circle(Vector2.ZERO,20,Color("234756"))
+	draw_arc(Vector2.ZERO,20,0,TAU,32,Color("64808a"),1.1)
+	draw_set_transform(Vector2.ZERO)
+	draw_string(font,lake_center+Vector2(-12,-4),"LAGO",HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("c3d3d5"))
+	draw_line(lake_center+Vector2(6,0),_world_to_map(Vector3(-28.5,0,14)),Color("c5a876"),4)
+	draw_string(font,lake_center+Vector2(6,12),"CAIS",HORIZONTAL_ALIGNMENT_LEFT,-1,8,Color("f1e3c3"))
+	# Caminhos pelos lados das construções, com entradas na fachada sul.
+	var trails := [
+		[Vector2(0,32),Vector2(0,20)],
+		[Vector2(-30,14),Vector2(-20,8),Vector2(-12.5,13),Vector2(-12.5,22),Vector2(0,24),Vector2(12.5,22),Vector2(12.5,12),Vector2(18,8)],
+		[Vector2(-20,5),Vector2(-20,8),Vector2(-12,6),Vector2(12,6),Vector2(18,8),Vector2(18,5)],
+		[Vector2(18,8),Vector2(10,6),Vector2(10,-9),Vector2(20,-11),Vector2(20,-14)],
+		[Vector2(10,-9),Vector2(9,-21),Vector2(0,-21),Vector2(0,-24)],
+		[Vector2(0,-21),Vector2(-12,-21),Vector2(-22,-27.5)]
 	]
-	for seg in paths:
-		draw_line(_world_to_map(seg[0]), _world_to_map(seg[1]), Color(0.32, 0.30, 0.26, 0.9), 4.0, true)
-		draw_line(_world_to_map(seg[0]), _world_to_map(seg[1]), Color(0.46, 0.42, 0.35, 0.65), 1.5, true)
+	for trail in trails:
+		var points := PackedVector2Array()
+		for pos in trail:
+			points.append(_world_to_map(Vector3(pos.x,0,pos.y)))
+		draw_polyline(points,Color("776951"),2.4,true)
 
 	# Silhuetas reais das construções + rótulos SEM sobreposição
-	_draw_building(Vector3(0, 0, 14), Vector2(36, 22), "RECEPÇÃO", Vector2(0, 22), Color(0.28, 0.27, 0.24))
-	_draw_building(Vector3(-20, 0, 0), Vector2(26, 18), "CABANA 07", Vector2(-2, -13), Color(0.32, 0.24, 0.19))
-	_draw_building(Vector3(18, 0, 0), Vector2(26, 18), "DEPÓSITO", Vector2(0, 19), Color(0.24, 0.26, 0.27))
-	_draw_building(Vector3(20, 0, -20), Vector2(32, 20), "ENFERMARIA", Vector2(-4, -14), Color(0.25, 0.31, 0.28))
-	_draw_building(Vector3(0, 0, -30), Vector2(26, 18), "GERADOR", Vector2(0, 20), Color(0.30, 0.26, 0.19))
-	_draw_building(Vector3(-22, 0, -31), Vector2(26, 18), "EXTRAÇÃO", Vector2(-4, -13), Color(0.18, 0.28, 0.22))
+	_draw_building("RECEPÇÃO", Vector2(0, 22), Color(0.28, 0.27, 0.24))
+	_draw_building("CABANA 07", Vector2(-2, -13), Color(0.32, 0.24, 0.19))
+	_draw_building("DEPÓSITO", Vector2(0, 19), Color(0.24, 0.26, 0.27))
+	_draw_building("ENFERMARIA", Vector2(-4, -14), Color(0.25, 0.31, 0.28))
+	_draw_building("GERADOR", Vector2(0, 20), Color(0.30, 0.26, 0.19))
+	_draw_building("EXTRAÇÃO", Vector2(-4, -13), Color(0.18, 0.28, 0.22))
 
 	# Cruz vermelha discreta na Enfermaria
 	var inf_p := _world_to_map(Vector3(20, 0, -20))
 	draw_rect(Rect2(inf_p + Vector2(-2, -5), Vector2(4, 10)), Color(0.82, 0.22, 0.18, 0.9), true)
 	draw_rect(Rect2(inf_p + Vector2(-5, -2), Vector2(10, 4)), Color(0.82, 0.22, 0.18, 0.9), true)
 
+	for point in _blocks:
+		draw_circle(point,3,Color("ee7154"))
+	for point in _known_clues:
+		draw_rect(Rect2(point-Vector2(1.5,2),Vector2(3,4)),Color("eee1b2"))
 	# Objetivo atual pulsante
 	var obj_p := _world_to_map(_current_objective_pos())
 	var pr: float = 8.0 + sin(_pulse) * 3.0
@@ -123,10 +175,14 @@ func _draw() -> void:
 		draw_rect(Rect2(12, MAP_H - 26, MAP_W - 24, 20), Color(0.04, 0.05, 0.06, 0.88), true)
 		draw_string(font, Vector2(18, MAP_H - 12), _location_for(pp), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.92, 0.86, 0.72))
 
-func _draw_building(world_pos: Vector3, bsize: Vector2, label: String, label_offset: Vector2, fill_color: Color) -> void:
+func _draw_building(label: String, label_offset: Vector2, fill_color: Color) -> void:
 	var font := ThemeDB.fallback_font
-	var center := _world_to_map(world_pos)
+	var area: Rect2 = SECTORS[label]
+	var center := _world_to_map(Vector3(area.get_center().x, 0, area.get_center().y))
+	var bsize := area.size * MAP_RECT.size / Vector2(WORLD_MAX_X-WORLD_MIN_X,WORLD_MAX_Z-WORLD_MIN_Z)
 	var rect := Rect2(center - bsize * 0.5, bsize)
+	if GameState.visited_sectors.has(label):
+		fill_color = Color("36625a")
 	draw_rect(rect, fill_color, true)
 	draw_rect(rect, Color(0.72, 0.70, 0.64, 0.85), false, 1.0)
 	var tw: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
@@ -135,16 +191,7 @@ func _draw_building(world_pos: Vector3, bsize: Vector2, label: String, label_off
 	draw_string(font, lp, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0.94, 0.92, 0.86))
 
 func _location_for(p: Vector3) -> String:
-	if Vector2(p.x, p.z).distance_to(Vector2(0, 14)) < 11.0:
-		return "SETOR: RECEPÇÃO"
-	if Vector2(p.x, p.z).distance_to(Vector2(-20, 0)) < 10.0:
-		return "SETOR: CABANA 07"
-	if Vector2(p.x, p.z).distance_to(Vector2(18, 0)) < 10.0:
-		return "SETOR: DEPÓSITO"
-	if Vector2(p.x, p.z).distance_to(Vector2(20, -20)) < 11.0:
-		return "SETOR: ENFERMARIA"
-	if Vector2(p.x, p.z).distance_to(Vector2(0, -30)) < 10.0:
-		return "SETOR: SALA DO GERADOR"
-	if Vector2(p.x, p.z).distance_to(Vector2(-22, -31)) < 9.0:
-		return "SETOR: EXTRAÇÃO"
+	for label in SECTORS:
+		if SECTORS[label].has_point(Vector2(p.x,p.z)):
+			return "SETOR: " + str(label)
 	return "SETOR: TRILHA / FLORESTA"

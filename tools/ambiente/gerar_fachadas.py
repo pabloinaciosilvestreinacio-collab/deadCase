@@ -288,6 +288,64 @@ for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14
     for dz in range(-int(d/2)+1,int(d/2),2):
         box("acabamento",(x,3.03,z+dz),(w-.30,.18,.15))
 interiors()
+def wayfinding():
+    # Os textos são lidos de frente, voltados para quem vem do sul.
+    markers=[
+        (-3.8,24.4,"RECEPTION   >","<   CABIN 07"),
+        (3.8,24.4,"<   RECEPTION","SUPPLIES   >"),
+        (-16.4,8.5,"<   CABIN 07","<   LAKE DOCK"),
+        (15,8.5,"STORAGE   >","FIRST AID   >"),
+        (15.4,-10.7,"FIRST AID   >","<   GENERATOR"),
+        (-3.3,-20.5,"GENERATOR   >","<   EVACUATION"),
+        (-27.5,12.3,"<   LAKE DOCK","CABIN 07   >"),
+    ]
+    scene=['[gd_scene load_steps=3 format=3]', '',
+           '[sub_resource type="CylinderShape3D" id="Post"]','height = 2.4','radius = 0.12',
+           '[sub_resource type="BoxShape3D" id="Deck"]','size = Vector3(8.4,0.12,2.25)',
+           '[node name="Trilhas" type="StaticBody3D"]']
+    for i,(x,z,a,b) in enumerate(markers):
+        s=1 if x<0 else -1
+        px=x-s*1.15
+        roundwood("madeira",(px,-.05,z),(px,2.54,z),.127,.105)
+        box("madeira",(x,2.27,z),(2.99,.16,.17))
+        rafter("acabamento",px,1.72,px+.54*s,2.26,z-.08,.13,.12)
+        scene.extend([f'[node name="Poste{i}" type="CollisionShape3D" parent="."]',
+                      f'position = Vector3({px},1.18,{z})','shape = SubResource("Post")'])
+        for dx in (-.70,.70):
+            roundwood("papel",(x+dx,1.07,z),(x+dx,2.38,z),.019,n=6)
+            for j in range(3):
+                xx=x+dx+j*.034
+                roundwood("papel",(xx,2.26,z),(xx+.024,2.26,z),.125,n=8)
+        for j,title in enumerate((a,b)):
+            height=1.83-.5*j
+            box("madeira",(x,height,z),(1.99,.38,.095))
+            for dy in (-.162,.162):
+                box("acabamento",(x,height+dy,z+.049),(1.92,.018,.015))
+            for dx in (-.91,.91):
+                roundwood("metal",(x+dx,height,z+.043),(x+dx,height,z+.064),.029,n=8)
+            scene.extend([f'[node name="Seta{i}_{j}" type="Label3D" parent="."]',
+                          f'position = Vector3({x},{height},{z+.065})',f'text = "{title}"',
+                          'font_size = 48','pixel_size = 0.0041','outline_size = 4',
+                          'modulate = Color(0.99,0.87,0.65,1)','visibility_range_end = 24.0'])
+    # Cais baixo de madeira com acesso inclinado do lado leste.
+    for i in range(42):
+        box("madeira",(-37.9+i*.2,.161,14),(.191,.09,2.26))
+    for side in (-1,1):
+        box("acabamento",(-33.8,.086,14+side*.93),(8.4,.14,.15))
+        for j in range(5):
+            x=-37.86+2*j
+            roundwood("madeira",(x,-.45,14+side*1.03),(x,.52,14+side*1.03),.098)
+            scene.extend([f'[node name="Amarra{j}_{side+1}" type="CollisionShape3D" parent="."]',
+                          f'position = Vector3({x},-0.68,{14+side*1.03})','shape = SubResource("Post")'])
+    rafter("madeira",-29.63,.16,-28.45,-.02,14,.09,2.22)
+    scene.extend(['[node name="Cais" type="CollisionShape3D" parent="."]',
+                  'position = Vector3(-33.8,0.145,14)','shape = SubResource("Deck")',
+                  '[node name="Acesso" type="CollisionShape3D" parent="."]',
+                  'position = Vector3(-29.04,0.055,14)','rotation = Vector3(0,0,-0.151)',
+                  'scale = Vector3(0.143,1,1)','shape = SubResource("Deck")'])
+    (root/"scenes/world/Trilhas.tscn").write_text("\n".join(scene)+"\n")
+
+wayfinding()
 for kind,(verts,uvs,faces) in parts.items():
     lines=[f"v {x:.5f} {y:.5f} {z:.5f}" for x,y,z in verts]
     lines += [f"vt {u:.5f} {v:.5f}" for u,v in uvs]

@@ -205,7 +205,7 @@ material_override = SubResource("TrimMaterial")
 cast_shadow = 0
 [node name="Sign_Reception" type="Label3D" parent="."]
 position = Vector3(0, 2.86, 20.28)
-text = "RECEPÇÃO"
+text = "RECEPTION"
 font_size = 38
 pixel_size = 0.0055
 outline_size = 6
@@ -219,7 +219,7 @@ material_override = SubResource("TrimMaterial")
 cast_shadow = 0
 [node name="Sign_Cabana" type="Label3D" parent="."]
 position = Vector3(-20, 2.86, 5.28)
-text = "CABANA 07"
+text = "CABIN 07"
 font_size = 38
 pixel_size = 0.0055
 outline_size = 6
@@ -233,7 +233,7 @@ material_override = SubResource("TrimMaterial")
 cast_shadow = 0
 [node name="Sign_Storage" type="Label3D" parent="."]
 position = Vector3(18, 2.86, 5.28)
-text = "DEPÓSITO"
+text = "STORAGE"
 font_size = 38
 pixel_size = 0.0055
 outline_size = 6
@@ -247,7 +247,7 @@ material_override = SubResource("TrimMaterial")
 cast_shadow = 0
 [node name="Sign_Infirmary" type="Label3D" parent="."]
 position = Vector3(20, 2.86, -13.72)
-text = "ENFERMARIA"
+text = "FIRST AID"
 font_size = 36
 pixel_size = 0.0055
 outline_size = 6
@@ -261,7 +261,7 @@ material_override = SubResource("TrimMaterial")
 cast_shadow = 0
 [node name="Sign_Generator" type="Label3D" parent="."]
 position = Vector3(0, 2.86, -23.72)
-text = "SALA DO GERADOR"
+text = "GENERATOR"
 font_size = 34
 pixel_size = 0.0052
 outline_size = 6

@@ -16,6 +16,8 @@ const INVENTORY_CAPACITY: int = 8
 
 var inventory: Array[Dictionary] = []
 var documents: Array[Dictionary] = []
+var visited_sectors: Dictionary = {}
+var discovered_doors: Dictionary = {}
 var objective_text: String = "Entre na recepção e fale com o funcionário."
 var has_weapon: bool = false
 var generator_restored: bool = false
@@ -249,6 +251,8 @@ func finish_mission() -> void:
 func reset_for_new_run() -> void:
 	inventory.clear()
 	documents.clear()
+	visited_sectors.clear()
+	discovered_doors.clear()
 	objective_text = "Entre na recepção e fale com o funcionário."
 	has_weapon = false
 	generator_restored = false

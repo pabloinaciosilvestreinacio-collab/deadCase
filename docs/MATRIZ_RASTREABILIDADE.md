@@ -77,3 +77,16 @@ Itens 3, 5, 8 e 14 em revisão. [Oito capturas e teste de entrada](ARQUITETURA_R
 ### Rede elétrica · após 461d96e
 
 Itens 3, 8 e 14. [Mesmo painel nas duas condições](ARQUITETURA_RESORT.md#retorno-da-energia), comando e tempos registrados. tests/energia.gd validou erro, acerto e reinício em headless e GL. Falta aferir hardware real.
+
+### Combate, objetos e interiores · 28/12/2026 às 20h05
+
+| Trabalho | Estado | Critério de aceite |
+| --- | --- | --- |
+| 15. TPS e furtividade | Parcial | Capturar postura cautelosa na vegetação alta, câmera próxima sobre o ombro, equipamento visível e HUD discreto. Conferir fluidez e peso entre exploração, agachamento, mira, disparo, recarga, equipar, guardar e combate fictício. Preservar regras e controles. |
+| 16. Objetos digitais | Pendente | Revisar acabamento e encaixe da arma virtual. Faca apenas como referência estética para prop original não funcional, sem reproduzir asset de jogo ou fornecer projeto físico. Kit médico, atadura enrolada e fusível proporcionais, identificáveis e plausíveis em 2003. Registrar licenças redistribuíveis, escala e custo. |
+| 17. Depósito | Pendente | Gavetas ou armários com abertura animada revelam itens guardados. Testar coleta, persistência da abertura e consumo, colisão, acessibilidade e reinício. Sem rotação, flutuação ou despejo no piso. Imagens antes e depois e teste de coleta obrigatórios. |
+| 18. Interiores | Parcial | Completar móveis de recepção, equipamentos e fichas clínicas, instalações e ferramentas de gerador, objetos e pistas de Cabana 07. Testar portas, interações, luz, percurso e câmera contra paredes. [Primeiras capturas](ARQUITETURA_RESORT.md). |
+
+### Orientação e investigação · após 987aa9e
+
+Itens 10 e 11 parciais. [Sinalização, cais, estado de visita e minimapa](ARQUITETURA_RESORT.md#orientação-e-margem). Itens 12 e 13 em [pesquisa e planejamento de ritmo](em-desenvolvimento/ritmo-investigacao.md). Nenhum resultado de duração humana.
