@@ -92,3 +92,6 @@ Sarja, lona e normal de tecido são texturas autorais de 512 px geradas por `too
 A-frame, coberturas, troncos, luminárias, painel de chaves, cortinas, suportes e eletrodutos são malhas originais em `tools/ambiente/gerar_fachadas.py`. Reutilizam as texturas Poly Haven já creditadas. Nenhuma referência visual de terceiros foi redistribuída.
 
 Gavetas, etiquetas, ferragens e modelos digitais de coleta são composições originais em `scripts/interactable.gd`. A frente de madeira reutiliza weathered_planks da Poly Haven.
+
+### R04 · Estudo de atendimento
+[Mint, Recepcionista](https://mint.gg/pt/modelos-3d-gratis/recepcionista) · [GLB específico](https://mint.gg/free-3d-models/download/receptionist-character.glb) · CC0, conforme página em 28/12/2026. Sem autor individual identificado. Malha e texturas de origem, 19.782 triângulos, sem skin nem clipes. Adaptação Blender em tools/personagem/recepcao.py com ficha sobre o aparelho, quatro ossos e animação vigilia. Uso em tests/recepcao.gd, separado do elenco ativo.

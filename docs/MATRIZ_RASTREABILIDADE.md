@@ -101,3 +101,6 @@ Itens 3, 4 e 12 · [Percurso contínuo](PERCURSO.md) com dois desfechos simulado
 Item 13 parcial. Diário cruza D-01/D-04 e depois D-06. Conclusões opcionais em memória. [Segunda questão](evidencias/percurso/radio.png). Teste de interface com documentos injetados em ordem inversa em tests/registros.gd, headless e gráfico, incluindo erro, cancelamento, acerto e reinício. Os dois percursos seguem independentes dessas conclusões. Restam armário, painel ampliado, outras pistas e medição sem guia.
 
 Itens 3–4 após 990ed72 · [D-02 visível e selecionável](PERCURSO.md#revisão-do-d-02). Testados bloqueio, E, câmera gráfica e duas rotas. Entrada, gavetas e integração headless passaram. Falta cobertura das demais interações.
+
+### Elenco após 2099eb1
+Item 6 · [R04 original](evidencias/elenco/mint-original.png), [frente](evidencias/elenco/recepcao0.png) e [perfil](evidencias/elenco/recepcao1.png). Ensaio de atendimento em Main com Godot 4.8 GL Compatibility 960×540. tests/recepcao.gd compara a rotação real da cabeça aos 2 e 6 segundos. M3.1 parcial. Mão e sorriso fixos, aparelho coberto, rig superior de balcão sem locomoção, LOD pendente. Mantido o funcionário canônico da missão. [Direção e rastreio](PRODUCAO_07.md).
