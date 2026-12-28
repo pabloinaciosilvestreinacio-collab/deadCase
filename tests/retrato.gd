@@ -15,7 +15,8 @@ func capture() -> void:
 	for view in ["tps", "frente", "costas"]:
 		if view != "tps":
 			scene.get_node("GameUI").visible = false
-			camera.global_position = player.global_position + Vector3(.28, 1.53, -1.76 if view == "frente" else 1.76)
+			player.rotation.y = PI if view == "frente" else 0.0
+			camera.global_position = player.global_position + Vector3(.28, 1.53, 1.76)
 			camera.look_at(player.global_position + Vector3.UP * 1.24)
 			camera.fov = 44
 			camera.current = true
