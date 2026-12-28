@@ -23,3 +23,27 @@ Base auditada em 2026-12-28, `main` no commit `b8e3885`. Os estados abaixo descr
 - A importação headless e a execução de 90 frames passaram. O menu inicial pausa o jogo, portanto esses frames não validam a missão.
 - A base contém três modelos glTF do Poly Haven, seus buffers e texturas em 1K. A origem está registrada em [ASSET_CREDITS](ASSET_CREDITS.md). Os packs Quaternius citados nos créditos não estão nesta base.
 - A correção da pose do paciente foi entregue em `frente/personagem-rigging`, commit `b948462`, com teste geométrico. Aguarda revisão visual e integração.
+
+## Controle de produção na nuvem · base 42a26df
+
+Atualizar em cada checkpoint. Evidências automáticas cobrem somente as ações exercitadas. Nenhuma aprovação artística está implícita.
+
+| Frente e critério | Estado | Evidência e lacuna |
+| --- | --- | --- |
+| 1. Godot 4.8, GDScript, GL Compatibility, Main | Verificado | project.godot, [revisão anterior](REVISAO_PATRULHA.md). Branch isolada, commits pequenos, sem compras ou migração. Consultados AGENTS, Bíblia e prancha, docs/agentes, plano, BUGS, TESTE_MANUAL e créditos. |
+| 2. Pinewood Eco Resort, Canadá 2003, horror 16+, TPS semiaberto, investigação, tensão, escassez e combate moderado sem grind | Parcial | [Bíblia](BIBLIA_REFERENCIAS.md), Main. Falta avaliar ritmo e recursos em percurso real. |
+| 2. Policial mulher e parceiro, Amy estudante com albinismo e interesse em ocultismo, Sam, July, Yuna | Referência narrativa | [Narrativa](narrativa/). Preservar cânone histórico sem deduzir relação entre Amy e policial ou acrescentar fatos. |
+| 2–3. AMSC, D-01 a D-06, pistas e consequências | Parcial | [Roteiro](TESTE_MANUAL.md). Falta conferir textos e consequências em ambas as decisões. |
+| 3. Chegada → funcionário → Cabana 07 → depósito e fusível → enfermaria e decisão → gerador e consequência visível → extração e debriefing | Parcial | tests/integracao_cabana.gd cobre partes por simulação. Falta travessia contínua e rotas alternativas. |
+| 3. Diálogo, confiança, inventário, leitor, diário, portas, minimapa, objetivos, IA, ruído, distração e furtividade | Parcial | Roteiro e integração. Verificar furtividade de ponta a ponta e evitar duplicar sistemas. |
+| 4. Câmera livre e de ombro, strafe e movimento relativo, colisão, fluidez, interação, hitboxes e arma virtual | Parcial | scripts/player.gd e integração. Avaliar estabilidade e alinhamento em movimento. |
+| 5. Entrada, hotel/recepção, Cabana 07, depósito, enfermaria, gerador e pátio | Em revisão | [Remodelagem](RELATORIO_REMODELAGEM.md). Inspecionar espessura de paredes, tetos, pisos, janelas e portas funcionais, móveis, colisões, objetos narrativos de 2003 e luz quente. |
+| 5. Corredor de serviço, cabanas secundárias, trilhas, floresta canadense, lago e clareira de extração | Em revisão | Captura do lago no relatório. Faltam rotas, densidade e variedade vegetal, iluminação fria, PBR e desgaste. Evitar blocos revestidos. |
+| 5. Direção artística | Referência | Bíblia prioritária. The Last of Us, RE2/4 Remake, Days Gone, Alan Wake 2, Silent Hill 2 e Metro Exodus apenas para análise de qualidade. |
+| 6. Protagonista, parceiro, funcionário, sobrevivente, personagens confirmados e common/stalker/brute | Pendente de aprovação | [Créditos](ASSET_CREDITS.md). Avaliar anatomia, cabelo, rosto, mãos, pés, roupa, acessórios, UV, materiais, rig independente de hitboxes, LOD e licenças. Diferenciar além de cor e escala. |
+| 7. AnimationPlayer, retarget, AnimationTree, blend spaces e IK quando adequados | Parcial | tests/verificar_personagem.gd verifica 26 nomes. Faltam avaliação de transições, deslizamento, interpenetração e alinhamento da arma. |
+| 7. Respiração, caminhada frontal, lateral e de costas, sprint, arranque, parada, giro, agachar, levantar, andar agachada e mirando, mira parada e strafe | Parcial | scripts/player.gd. Testar cada direção e transição. |
+| 7. Disparo, recarga, guardar arma, porta, item, rádio, gerador, coleta, cura, dano, desequilíbrio, queda e morte | Parcial | Gerador de clipes em tools/personagem. Faltam ações específicas e contato visual. |
+| 7. Infectados com repouso inquieto, respiração, espasmos, marcha própria, perseguição, investigação, busca por som ou posição, antecipação, acerto e erro, dano, distração, queda e morte | Pendente | Integração verifica ruído. Falta revisar todos os clipes por arquétipo. |
+| 8. i3-7100 e 4 GB, LOD, materiais compartilhados, texturas, medições comparáveis | Pendente no hardware | Mesa em software serve para imagem. Sem estimativa de FPS no PC. Comparar headless e gráfico, simulação e manual. |
+| 9. Auditar, produzir, testar, registrar e continuar | Em curso | Só concluir após mapa completo, personagens distintos animados, ausência de substitutos relevantes, sistemas preservados, documentação e licenças. |
