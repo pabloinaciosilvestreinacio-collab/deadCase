@@ -23,3 +23,10 @@
 - A [captura da cena](../../evidencias/paciente-pose.png) mostra a pose na enfermaria. O colete vermelho em bloco foi removido do paciente e substituído por uma faixa no braço.
 - A imagem ainda mostra a limitação da geometria primitiva. A substituição por um modelo humano permanece pendente.
 - Para repetir a captura com Godot gráfico, execute `godot --path . --script res://tests/capturar_paciente.gd -- <caminho.png>`.
+
+## 28/12/2026 — Malhas humanas e animações externas
+
+- Integradas três variantes humanas em GLB, com 19 ossos e 26 clipes exigidos pelo teste de rig.
+- Retarget da UAL1 com alinhamento das poses de repouso. Locomoção, agachamento, reação e interação conectados ao jogador.
+- A pose sentada do paciente foi posicionada na borda do leito. Captura gráfica disponível em `evidencias/remodelagem/paciente.png`.
+- A qualidade facial, o contato de mãos em ações e todas as transições ainda exigem revisão visual. O teste automatizado de rig verifica estrutura e clipes, sem aprovar a aparência.

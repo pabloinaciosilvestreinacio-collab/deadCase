@@ -169,8 +169,16 @@ func _build_ui() -> void:
 	var obj_v := VBoxContainer.new()
 	obj_v.add_theme_constant_override("separation", 2)
 	objective_box.add_child(obj_v)
-	var obj_tag := _label("◆  OBJETIVO ATUAL", 11, Color(0.92, 0.62, 0.28))
-	obj_v.add_child(obj_tag)
+	var obj_header := HBoxContainer.new()
+	obj_header.add_theme_constant_override("separation", 7)
+	obj_v.add_child(obj_header)
+	var obj_icon := TextureRect.new()
+	obj_icon.texture = preload("res://assets/ui/icons/objetivo.svg")
+	obj_icon.custom_minimum_size = Vector2(17, 17)
+	obj_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	obj_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	obj_header.add_child(obj_icon)
+	obj_header.add_child(_label("OBJETIVO ATUAL", 11, Color(0.92, 0.62, 0.28)))
 	objective_label = _label("Entre na recepção e fale com o funcionário.", 15, Color(0.95, 0.94, 0.90))
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_label.custom_minimum_size = Vector2(320, 0)
@@ -211,6 +219,12 @@ func _build_ui() -> void:
 	vitals_panel.add_child(vitals_v)
 	var hp_header := HBoxContainer.new()
 	vitals_v.add_child(hp_header)
+	var hp_icon := TextureRect.new()
+	hp_icon.texture = preload("res://assets/ui/icons/saude.svg")
+	hp_icon.custom_minimum_size = Vector2(17, 17)
+	hp_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hp_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hp_header.add_child(hp_icon)
 	var hp_title := _label("SAÚDE", 11, Color(0.76, 0.82, 0.80))
 	hp_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hp_header.add_child(hp_title)
@@ -712,7 +726,16 @@ func _on_inventory_changed(items: Array) -> void:
 			var item_id: String = String(entry.get("id", ""))
 			var qty: int = int(entry.get("quantity", 1))
 			var col := _item_color(item_id)
-			btn.text = "%s\n%s%s" % [_item_badge(item_id), String(entry.get("name", "Item")).left(10), ("\nx%d" % qty if qty > 1 else "")]
+			btn.text = "\n\n%s%s" % [String(entry.get("name", "Item")).left(12), ("\nx%d" % qty if qty > 1 else "")]
+			var icon_name: String = {"medkit":"medico", "bandage":"medico", "fuse":"fusivel", "service_key":"chave"}.get(item_id, "item")
+			var icon := TextureRect.new()
+			icon.texture = load("res://assets/ui/icons/%s.svg" % icon_name)
+			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			icon.size = Vector2(34, 34)
+			icon.position = Vector2(37, 12)
+			btn.add_child(icon)
 			btn.add_theme_stylebox_override("normal", _flat_box(col * Color(0.24, 0.24, 0.24, 0.96), border_col, 2 if is_sel else 1, 4))
 			btn.add_theme_color_override("font_color", Color(0.96, 0.95, 0.90))
 		else:

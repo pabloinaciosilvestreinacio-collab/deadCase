@@ -16,6 +16,10 @@
 [ext_resource type="Texture2D" path="res://assets/textures/old_paper.png" id="tex_paper"]
 [ext_resource type="Texture2D" path="res://assets/textures/polyhaven/mud_forest_diff_1k.jpg" id="tex_gravel"]
 [ext_resource type="Texture2D" path="res://assets/textures/polyhaven/mud_forest_nor_gl_1k.jpg" id="tex_gravel_nor"]
+[ext_resource type="PackedScene" path="res://assets/environment/leito.glb" id="bed"]
+[ext_resource type="PackedScene" path="res://scenes/world/Bosque.tscn" id="forest"]
+[ext_resource type="PackedScene" path="res://scenes/world/Fachadas.tscn" id="facades"]
+[ext_resource type="PackedScene" path="res://scenes/world/Lago.tscn" id="lake"]
 [ext_resource type="PackedScene" path="res://scenes/world/ArchitectureFixes.tscn" id="6_architecture"]
 [ext_resource type="PackedScene" path="res://scenes/world/ModelEnhancements.tscn" id="7_models"]
 
@@ -545,6 +549,24 @@ size = Vector3(2.200, 0.800, 0.180)
 
 [node name="Cabana07" type="Node3D"]
 
+[node name="Leito_0" parent="." instance=ExtResource("bed")]
+position = Vector3(-22.6, 0, -1.4)
+
+[node name="Leito_1" parent="." instance=ExtResource("bed")]
+position = Vector3(-17.5, 0, -1.4)
+
+[node name="Leito_2" parent="." instance=ExtResource("bed")]
+position = Vector3(17, 0, -19.6)
+
+[node name="Leito_3" parent="." instance=ExtResource("bed")]
+position = Vector3(23.5, 0, -22)
+
+[node name="Bosque" parent="." instance=ExtResource("forest")]
+
+[node name="Fachadas" parent="." instance=ExtResource("facades")]
+
+[node name="Lago" parent="." instance=ExtResource("lake")]
+
 [node name="ArchitectureFixes" parent="." instance=ExtResource("6_architecture")]
 [node name="ModelEnhancements" parent="." instance=ExtResource("7_models")]
 
@@ -563,6 +585,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.800, -49.200)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_North"]
+visible = false
 mesh = SubResource("BM_2_Boundary_North")
 material_override = SubResource("Mat_Fence")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_North"]
@@ -573,6 +596,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 1.800, 49.200)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_South"]
+visible = false
 mesh = SubResource("BM_3_Boundary_South")
 material_override = SubResource("Mat_Fence")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_South"]
@@ -583,6 +607,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.200, 1.800, 0.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_West"]
+visible = false
 mesh = SubResource("BM_4_Boundary_West")
 material_override = SubResource("Mat_Fence")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_West"]
@@ -593,6 +618,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.200, 1.800, 0.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Boundary_East"]
+visible = false
 mesh = SubResource("BM_5_Boundary_East")
 material_override = SubResource("Mat_Fence")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Boundary_East"]
@@ -997,6 +1023,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.600, 0.330, -1.400)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedA_Base"]
+visible = false
 mesh = SubResource("BM_45_Cabin_BedA_Base")
 material_override = SubResource("Mat_Wood")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_BedA_Base"]
@@ -1005,6 +1032,7 @@ shape = SubResource("BS_45_Cabin_BedA_Base")
 [node name="Cabin_BedA_Mattress" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.600, 0.620, -1.400)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedA_Mattress"]
+visible = false
 mesh = SubResource("BM_46_Cabin_BedA_Mattress")
 material_override = SubResource("Mat_Medical")
 cast_shadow = 0
@@ -1014,6 +1042,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.500, 0.330, -1.400)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedB_Base"]
+visible = false
 mesh = SubResource("BM_47_Cabin_BedB_Base")
 material_override = SubResource("Mat_Wood")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_BedB_Base"]
@@ -1022,6 +1051,7 @@ shape = SubResource("BS_47_Cabin_BedB_Base")
 [node name="Cabin_BedB_Mattress" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.500, 0.620, -1.400)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_BedB_Mattress"]
+visible = false
 mesh = SubResource("BM_48_Cabin_BedB_Mattress")
 material_override = SubResource("Mat_Medical")
 cast_shadow = 0
@@ -1203,6 +1233,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 0.380, -19.600)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed1_Frame"]
+visible = false
 mesh = SubResource("BM_60_Infirmary_Bed1_Frame")
 material_override = SubResource("Mat_Metal")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_Bed1_Frame"]
@@ -1211,6 +1242,7 @@ shape = SubResource("BS_60_Infirmary_Bed1_Frame")
 [node name="Infirmary_Bed1_Mattress" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000, 0.720, -19.600)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed1_Mattress"]
+visible = false
 mesh = SubResource("BM_61_Infirmary_Bed1_Mattress")
 material_override = SubResource("Mat_Medical")
 cast_shadow = 0
@@ -1220,6 +1252,7 @@ collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.500, 0.380, -22.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed2_Frame"]
+visible = false
 mesh = SubResource("BM_62_Infirmary_Bed2_Frame")
 material_override = SubResource("Mat_Metal")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Infirmary_Bed2_Frame"]
@@ -1228,6 +1261,7 @@ shape = SubResource("BS_62_Infirmary_Bed2_Frame")
 [node name="Infirmary_Bed2_Mattress" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.500, 0.720, -22.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Infirmary_Bed2_Mattress"]
+visible = false
 mesh = SubResource("BM_63_Infirmary_Bed2_Mattress")
 material_override = SubResource("Mat_Medical")
 cast_shadow = 0
@@ -1447,88 +1481,88 @@ visual_mesh = SubResource("Mesh_Extraction")
 visual_material = SubResource("Mat_Yellow")
 
 [node name="PineTree_01" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -52.000, 0, -42.000)
+transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, -52.0, 0.0, -42.0)
 
 [node name="PineTree_02" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, -42.000, 0, -44.000)
+transform = Transform3D(0.94, 0.0, 0.0, 0.0, 0.94, 0.0, 0.0, 0.0, 0.94, -42.0, 0.0, -44.0)
 
 [node name="PineTree_03" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, -30.000, 0, -43.000)
+transform = Transform3D(1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 0.0, 1.06, -30.0, 0.0, -43.0)
 
 [node name="PineTree_04" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, -12.000, 0, -43.000)
+transform = Transform3D(1.18, 0.0, 0.0, 0.0, 1.18, 0.0, 0.0, 0.0, 1.18, -12.0, 0.0, -43.0)
 
 [node name="PineTree_05" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, 8.000, 0, -43.000)
+transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, 8.0, 0.0, -43.0)
 
 [node name="PineTree_06" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 27.000, 0, -44.000)
+transform = Transform3D(0.94, 0.0, 0.0, 0.0, 0.94, 0.0, 0.0, 0.0, 0.94, 27.0, 0.0, -44.0)
 
 [node name="PineTree_07" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 43.000, 0, -42.000)
+transform = Transform3D(1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 0.0, 1.06, 43.0, 0.0, -42.0)
 
 [node name="PineTree_08" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 53.000, 0, -30.000)
+transform = Transform3D(1.18, 0.0, 0.0, 0.0, 1.18, 0.0, 0.0, 0.0, 1.18, 53.0, 0.0, -30.0)
 
 [node name="PineTree_09" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -54.000, 0, -25.000)
+transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, -54.0, 0.0, -25.0)
 
 [node name="PineTree_10" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, -48.000, 0, -8.000)
+transform = Transform3D(0.94, 0.0, 0.0, 0.0, 0.94, 0.0, 0.0, 0.0, 0.94, -48.0, 0.0, -8.0)
 
 [node name="PineTree_11" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, -52.000, 0, 12.000)
+transform = Transform3D(1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 0.0, 1.06, -52.0, 0.0, 12.0)
 
 [node name="PineTree_12" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, -45.000, 0, 31.000)
+transform = Transform3D(1.18, 0.0, 0.0, 0.0, 1.18, 0.0, 0.0, 0.0, 1.18, -45.0, 0.0, 31.0)
 
 [node name="PineTree_13" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -34.000, 0, 43.000)
+transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, -34.0, 0.0, 43.0)
 
 [node name="PineTree_14" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, -18.000, 0, 44.000)
+transform = Transform3D(0.94, 0.0, 0.0, 0.0, 0.94, 0.0, 0.0, 0.0, 0.94, -18.0, 0.0, 44.0)
 
 [node name="PineTree_15" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 0.000, 0, 44.000)
+transform = Transform3D(1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 44.0)
 
 [node name="PineTree_16" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 18.000, 0, 44.000)
+transform = Transform3D(1.18, 0.0, 0.0, 0.0, 1.18, 0.0, 0.0, 0.0, 1.18, 18.0, 0.0, 44.0)
 
 [node name="PineTree_17" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, 35.000, 0, 42.000)
+transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, 35.0, 0.0, 42.0)
 
 [node name="PineTree_18" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 51.000, 0, 35.000)
+transform = Transform3D(0.94, 0.0, 0.0, 0.0, 0.94, 0.0, 0.0, 0.0, 0.94, 51.0, 0.0, 35.0)
 
 [node name="PineTree_19" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 54.000, 0, 15.000)
+transform = Transform3D(1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 0.0, 1.06, 54.0, 0.0, 15.0)
 
 [node name="PineTree_20" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 51.000, 0, -2.000)
+transform = Transform3D(1.18, 0.0, 0.0, 0.0, 1.18, 0.0, 0.0, 0.0, 1.18, 51.0, 0.0, -2.0)
 
 [node name="PineTree_21" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, 47.000, 0, -18.000)
+transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, 47.0, 0.0, -18.0)
 
 [node name="PineTree_22" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 38.000, 0, -34.000)
+transform = Transform3D(0.94, 0.0, 0.0, 0.0, 0.94, 0.0, 0.0, 0.0, 0.94, 38.0, 0.0, -34.0)
 
 [node name="PineTree_23" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, -38.000, 0, -30.000)
+transform = Transform3D(1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 0.0, 1.06, -38.0, 0.0, -30.0)
 
 [node name="PineTree_24" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, -34.000, 0, -18.000)
+transform = Transform3D(1.18, 0.0, 0.0, 0.0, 1.18, 0.0, 0.0, 0.0, 1.18, -34.0, 0.0, -18.0)
 
 [node name="PineTree_25" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.820, 0, 0, 0, 0.820, 0, 0, 0, 0.820, -35.000, 0, 16.000)
+transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, -29, 0.0, 16.0)
 
 [node name="PineTree_26" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(0.940, 0, 0, 0, 0.940, 0, 0, 0, 0.940, 34.000, 0, 16.000)
+transform = Transform3D(0.94, 0.0, 0.0, 0.0, 0.94, 0.0, 0.0, 0.0, 0.94, 34.0, 0.0, 16.0)
 
 [node name="PineTree_27" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.060, 0, 0, 0, 1.060, 0, 0, 0, 1.060, 39.000, 0, 5.000)
+transform = Transform3D(1.06, 0.0, 0.0, 0.0, 1.06, 0.0, 0.0, 0.0, 1.06, 39.0, 0.0, 5.0)
 
 [node name="PineTree_28" parent="." instance=ExtResource("5_tree")]
-transform = Transform3D(1.180, 0, 0, 0, 1.180, 0, 0, 0, 1.180, 34.000, 0, -9.000)
+transform = Transform3D(1.18, 0.0, 0.0, 0.0, 1.18, 0.0, 0.0, 0.0, 1.18, 34.0, 0.0, -9.0)
 
 [node name="ResortSign_Post" type="StaticBody3D" parent="."]
 collision_layer = 1

@@ -66,3 +66,11 @@ Todos os arquivos abaixo são **CC0** (domínio público) do Poly Haven, baixado
   - `wooden_crate_01/wooden_crate_01_1k.gltf` (Depósito, Recepção e Extração)
   - `vintage_oil_lamp/vintage_oil_lamp_1k.gltf` (Cabana 07, Recepção e Sala do Gerador)
   - `rock_moss_set_01/rock_moss_set_01_1k.gltf` (Formações rochosas nas trilhas da floresta)
+
+## Remodelagem integrada em desenvolvimento
+
+- Personagens humanos com malhas e esqueletos exportados em GLB. A base e os pesos vêm do MakeHuman, com licença CC0. As roupas derivam dos pacotes Shirts 01, Pants 01 e Shoes 01 da comunidade MakeHuman.
+- Fontes e licenças em `tools/personagem/fonte/`. Pacotes originais em https://static.makehumancommunity.org/assets/assetpacks/shirts01.html , https://static.makehumancommunity.org/assets/assetpacks/pants01.html e https://static.makehumancommunity.org/assets/assetpacks/shoes01.html . Licença da base em https://static.makehumancommunity.org/about/license.html .
+- Biblioteca Universal Animation Library 1 de Quaternius, CC0, em https://quaternius.com/packs/universalanimationlibrary.html . O GLB sem movimento de raiz foi obtido pelo espelho https://github.com/WaviestSun/atelier-packs/releases/tag/characters-1 . SHA-256 `69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997`. A licença está em `tools/personagem/fonte/ual/License.txt`.
+- Galhos de abeto derivados de https://polyhaven.com/a/fir_tree_01 , CC0. O atlas original utilizado está em `assets/environment/agulhas.png` e o recorte em `ramo_abeto.png`.
+- Modelos de cama, fachadas, samambaias e margem do lago gerados para o projeto por scripts em `tools/ambiente/`.

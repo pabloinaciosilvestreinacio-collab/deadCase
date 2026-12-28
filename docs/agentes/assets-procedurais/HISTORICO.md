@@ -8,3 +8,10 @@
 - **Resultado:** frente e pendências documentadas; nenhum asset do Asset Forge integrado ainda.
 - **Commits:** `f144b2b` — feat(prototipo): importar baseline do protótipo Godot 4.8
 - **Próximo passo:** registrar os links dos repositórios do Asset Forge e definir o primeiro lote.
+
+## 28/12/2026 — Cenário remodelado
+
+- Geradas fachadas de madeira, molduras, varandas e elementos de teto para as construções.
+- Integrados abetos com ramos texturizados, samambaias e lago com margem irregular e pedras.
+- Leitos com estrutura e colchão substituem os blocos visuais da enfermaria.
+- Captura gráfica em `evidencias/remodelagem/lago.png`. A água usa superfície plana e a vegetação distante ainda apresenta baixa densidade.

@@ -40,6 +40,8 @@ func _ready() -> void:
         return
     if interaction_type == "item":
         _build_pickup_model()
+    elif visual_mesh == null:
+        visual.visible = false
     _label = Label3D.new()
     _label.name = "WorldPromptLabel"
     _label.text = _short_label()
@@ -49,9 +51,13 @@ func _ready() -> void:
     _label.outline_size = 7
     _label.modulate = Color(1.0, 0.88, 0.58, 1.0)
     _label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    _label.visible = false
     add_child(_label)
 
 func _process(delta: float) -> void:
+    if _label != null:
+        var player := get_tree().get_first_node_in_group("player")
+        _label.visible = player != null and player.get("current_interactable") == self
     if interaction_type == "item" and not _collected:
         _bob_time += delta
         visual.position.y = _base_visual_y + sin(_bob_time * 2.3) * 0.07

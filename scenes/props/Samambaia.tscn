@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="ArrayMesh" path="res://assets/environment/samambaia.obj" id="mesh"]
+[sub_resource type="StandardMaterial3D" id="leaf"]
+albedo_color = Color(0.12, 0.21, 0.095, 1)
+cull_mode = 2
+roughness = 0.92
+[node name="Samambaias" type="MeshInstance3D"]
+mesh = ExtResource("mesh")
+material_override = SubResource("leaf")

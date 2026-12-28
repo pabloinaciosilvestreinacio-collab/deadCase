@@ -1,0 +1,191 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/lago_agua.obj" id="water"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/lago_margem.obj" id="shore"]
+[ext_resource type="Shader" path="res://assets/environment/lago.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/mud_forest_diff_1k.jpg" id="mud"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rock_moss_set_01/rock_moss_set_01_1k.gltf" id="rock"]
+
+[ext_resource type="Texture2D" path="res://assets/environment/ondas.png" id="waves"]
+
+[sub_resource type="ShaderMaterial" id="water_mat"]
+shader = ExtResource("shader")
+shader_parameter/waves = ExtResource("waves")
+
+[sub_resource type="StandardMaterial3D" id="shore_mat"]
+albedo_color = Color(0.52, 0.48, 0.37, 1)
+albedo_texture = ExtResource("mud")
+roughness = 0.88
+
+[node name="Lago" type="Node3D"]
+position = Vector3(-40, 0, 14)
+
+[node name="Agua" type="MeshInstance3D" parent="."]
+mesh = ExtResource("water")
+material_override = SubResource("water_mat")
+cast_shadow = 0
+
+[node name="Margem" type="MeshInstance3D" parent="."]
+mesh = ExtResource("shore")
+material_override = SubResource("shore_mat")
+
+[node name="Rocha_00" parent="." instance=ExtResource("rock")]
+position = Vector3(8.924, 0.02, 0.000)
+rotation = Vector3(0, 0.000, 0)
+scale = Vector3(0.089, 0.089, 0.089)
+
+[node name="Rocha_01" parent="." instance=ExtResource("rock")]
+position = Vector3(9.483, 0.02, 2.235)
+rotation = Vector3(0, 0.196, 0)
+scale = Vector3(0.247, 0.247, 0.247)
+
+[node name="Rocha_02" parent="." instance=ExtResource("rock")]
+position = Vector3(8.211, 0.02, 5.060)
+rotation = Vector3(0, 0.393, 0)
+scale = Vector3(0.115, 0.115, 0.115)
+
+[node name="Rocha_03" parent="." instance=ExtResource("rock")]
+position = Vector3(7.544, 0.02, 6.878)
+rotation = Vector3(0, 0.589, 0)
+scale = Vector3(0.191, 0.191, 0.191)
+
+[node name="Rocha_04" parent="." instance=ExtResource("rock")]
+position = Vector3(6.036, 0.02, 8.981)
+rotation = Vector3(0, 0.785, 0)
+scale = Vector3(0.241, 0.241, 0.241)
+
+[node name="Rocha_05" parent="." instance=ExtResource("rock")]
+position = Vector3(5.364, 0.02, 10.983)
+rotation = Vector3(0, 0.982, 0)
+scale = Vector3(0.270, 0.270, 0.270)
+
+[node name="Rocha_06" parent="." instance=ExtResource("rock")]
+position = Vector3(3.439, 0.02, 12.351)
+rotation = Vector3(0, 1.178, 0)
+scale = Vector3(0.189, 0.189, 0.189)
+
+[node name="Rocha_07" parent="." instance=ExtResource("rock")]
+position = Vector3(1.853, 0.02, 11.483)
+rotation = Vector3(0, 1.374, 0)
+scale = Vector3(0.200, 0.200, 0.200)
+
+[node name="Rocha_08" parent="." instance=ExtResource("rock")]
+position = Vector3(0.000, 0.02, 11.426)
+rotation = Vector3(0, 1.571, 0)
+scale = Vector3(0.085, 0.085, 0.085)
+
+[node name="Rocha_09" parent="." instance=ExtResource("rock")]
+position = Vector3(-1.325, 0.02, 12.451)
+rotation = Vector3(0, 1.767, 0)
+scale = Vector3(0.184, 0.184, 0.184)
+
+[node name="Rocha_10" parent="." instance=ExtResource("rock")]
+position = Vector3(-3.242, 0.02, 11.645)
+rotation = Vector3(0, 1.963, 0)
+scale = Vector3(0.169, 0.169, 0.169)
+
+[node name="Rocha_11" parent="." instance=ExtResource("rock")]
+position = Vector3(-4.754, 0.02, 11.543)
+rotation = Vector3(0, 2.160, 0)
+scale = Vector3(0.285, 0.285, 0.285)
+
+[node name="Rocha_12" parent="." instance=ExtResource("rock")]
+position = Vector3(-5.871, 0.02, 8.735)
+rotation = Vector3(0, 2.356, 0)
+scale = Vector3(0.211, 0.211, 0.211)
+
+[node name="Rocha_13" parent="." instance=ExtResource("rock")]
+position = Vector3(-7.375, 0.02, 7.972)
+rotation = Vector3(0, 2.553, 0)
+scale = Vector3(0.261, 0.261, 0.261)
+
+[node name="Rocha_14" parent="." instance=ExtResource("rock")]
+position = Vector3(-8.725, 0.02, 5.377)
+rotation = Vector3(0, 2.749, 0)
+scale = Vector3(0.184, 0.184, 0.184)
+
+[node name="Rocha_15" parent="." instance=ExtResource("rock")]
+position = Vector3(-9.463, 0.02, 3.380)
+rotation = Vector3(0, 2.945, 0)
+scale = Vector3(0.122, 0.122, 0.122)
+
+[node name="Rocha_16" parent="." instance=ExtResource("rock")]
+position = Vector3(-8.177, 0.02, 0.000)
+rotation = Vector3(0, 3.142, 0)
+scale = Vector3(0.284, 0.284, 0.284)
+
+[node name="Rocha_17" parent="." instance=ExtResource("rock")]
+position = Vector3(-8.115, 0.02, -1.912)
+rotation = Vector3(0, 3.338, 0)
+scale = Vector3(0.277, 0.277, 0.277)
+
+[node name="Rocha_18" parent="." instance=ExtResource("rock")]
+position = Vector3(-8.112, 0.02, -4.999)
+rotation = Vector3(0, 3.534, 0)
+scale = Vector3(0.170, 0.170, 0.170)
+
+[node name="Rocha_19" parent="." instance=ExtResource("rock")]
+position = Vector3(-6.889, 0.02, -6.281)
+rotation = Vector3(0, 3.731, 0)
+scale = Vector3(0.103, 0.103, 0.103)
+
+[node name="Rocha_20" parent="." instance=ExtResource("rock")]
+position = Vector3(-5.788, 0.02, -8.612)
+rotation = Vector3(0, 3.927, 0)
+scale = Vector3(0.203, 0.203, 0.203)
+
+[node name="Rocha_21" parent="." instance=ExtResource("rock")]
+position = Vector3(-4.538, 0.02, -9.294)
+rotation = Vector3(0, 4.123, 0)
+scale = Vector3(0.199, 0.199, 0.199)
+
+[node name="Rocha_22" parent="." instance=ExtResource("rock")]
+position = Vector3(-3.437, 0.02, -12.347)
+rotation = Vector3(0, 4.320, 0)
+scale = Vector3(0.265, 0.265, 0.265)
+
+[node name="Rocha_23" parent="." instance=ExtResource("rock")]
+position = Vector3(-2.383, 0.02, -14.769)
+rotation = Vector3(0, 4.516, 0)
+scale = Vector3(0.223, 0.223, 0.223)
+
+[node name="Rocha_24" parent="." instance=ExtResource("rock")]
+position = Vector3(-0.000, 0.02, -14.932)
+rotation = Vector3(0, 4.712, 0)
+scale = Vector3(0.202, 0.202, 0.202)
+
+[node name="Rocha_25" parent="." instance=ExtResource("rock")]
+position = Vector3(1.507, 0.02, -14.159)
+rotation = Vector3(0, 4.909, 0)
+scale = Vector3(0.218, 0.218, 0.218)
+
+[node name="Rocha_26" parent="." instance=ExtResource("rock")]
+position = Vector3(3.288, 0.02, -11.811)
+rotation = Vector3(0, 5.105, 0)
+scale = Vector3(0.170, 0.170, 0.170)
+
+[node name="Rocha_27" parent="." instance=ExtResource("rock")]
+position = Vector3(4.185, 0.02, -10.161)
+rotation = Vector3(0, 5.301, 0)
+scale = Vector3(0.092, 0.092, 0.092)
+
+[node name="Rocha_28" parent="." instance=ExtResource("rock")]
+position = Vector3(6.070, 0.02, -9.030)
+rotation = Vector3(0, 5.498, 0)
+scale = Vector3(0.095, 0.095, 0.095)
+
+[node name="Rocha_29" parent="." instance=ExtResource("rock")]
+position = Vector3(6.427, 0.02, -6.947)
+rotation = Vector3(0, 5.694, 0)
+scale = Vector3(0.306, 0.306, 0.306)
+
+[node name="Rocha_30" parent="." instance=ExtResource("rock")]
+position = Vector3(7.387, 0.02, -4.552)
+rotation = Vector3(0, 5.890, 0)
+scale = Vector3(0.281, 0.281, 0.281)
+
+[node name="Rocha_31" parent="." instance=ExtResource("rock")]
+position = Vector3(7.514, 0.02, -2.684)
+rotation = Vector3(0, 6.087, 0)
+scale = Vector3(0.151, 0.151, 0.151)
+

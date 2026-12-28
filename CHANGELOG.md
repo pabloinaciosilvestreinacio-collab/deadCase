@@ -29,3 +29,10 @@
 - Os erros reportados em `Cabana07.tscn` e `Main.tscn` eram falhas em cascata causadas pelas cenas instanciadas acima; as referências foram auditadas.
 - Auditoria estática: 11 cenas verificadas; IDs de recursos únicos, referências `ExtResource`/`SubResource` resolvidas e caminhos `res://` existentes.
 - Integridade do pacote ZIP verificada. A execução dentro do editor Godot 4.8 ainda deve ser confirmada localmente.
+
+## 28/12/2026 — Remodelagem de personagens e cenário
+
+- Integradas malhas humanas rigadas e clipes da UAL1, variantes de infectados e pose de paciente.
+- Remodeladas fachadas, leitos, vegetação e lago. Atualizados ícones e visibilidade dos rótulos.
+- Godot 4.8 gráfico passou nas 31 verificações de integração. Teste de rig verificou 19 ossos e 26 clipes.
+- Evidências e limitações em [RELATORIO_REMODELAGEM](docs/RELATORIO_REMODELAGEM.md).

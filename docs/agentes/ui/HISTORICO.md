@@ -17,3 +17,9 @@
 - **Resultado:** `ui` segue com HUD, menus, diálogos, prompts, minimapa, identidade visual, helpers e modais; `interfaces-jogador` assume as telas de inventário/diário/documentos e os itens.
 - **Commits:** `docs(agentes): criar frente de interfaces do jogador (inventário, diário e documentos)`
 - **Próximo passo:** alinhar com `interfaces-jogador` a direção visual e as mudanças em helpers/atalhos antes de editar `game_ui.gd`.
+
+## 28/12/2026 — Ícones e seleção visual
+
+- Ícones SVG próprios integrados ao HUD e ao inventário.
+- Rótulos de interação 3D aparecem apenas para o objeto selecionado, reduzindo sobreposição no cenário.
+- A validação gráfica integrada passou com 31 verificações.

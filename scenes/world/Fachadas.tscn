@@ -1,0 +1,48 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/madeira.obj" id="wood"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/acabamento.obj" id="trim"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/vidro.obj" id="glass"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/telhado.obj" id="roof"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_diff_1k.jpg" id="woodtex"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/weathered_planks_nor_gl_1k.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/rusty_metal_02_diff_1k.jpg" id="metal"]
+
+[sub_resource type="StandardMaterial3D" id="woodmat"]
+albedo_color = Color(0.67, 0.54, 0.40, 1)
+albedo_texture = ExtResource("woodtex")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="trimmat"]
+albedo_color = Color(0.39, 0.29, 0.21, 1)
+albedo_texture = ExtResource("woodtex")
+normal_enabled = true
+normal_texture = ExtResource("normal")
+roughness = 0.89
+
+[sub_resource type="StandardMaterial3D" id="glassmat"]
+albedo_color = Color(0.055, 0.095, 0.105, 1)
+metallic = 0.45
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="roofmat"]
+albedo_color = Color(0.51, 0.54, 0.51, 1)
+albedo_texture = ExtResource("metal")
+metallic = 0.35
+roughness = 0.78
+
+[node name="Fachadas" type="Node3D"]
+[node name="Revestimento" type="MeshInstance3D" parent="."]
+mesh = ExtResource("wood")
+material_override = SubResource("woodmat")
+[node name="Esquadrias" type="MeshInstance3D" parent="."]
+mesh = ExtResource("trim")
+material_override = SubResource("trimmat")
+[node name="Janelas" type="MeshInstance3D" parent="."]
+mesh = ExtResource("glass")
+material_override = SubResource("glassmat")
+[node name="Coberturas" type="MeshInstance3D" parent="."]
+mesh = ExtResource("roof")
+material_override = SubResource("roofmat")
