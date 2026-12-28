@@ -276,7 +276,7 @@ def add_garment(folder, name, texture, mat):
     mod = obj.modifiers.new("Deformacao", "ARMATURE")
     mod.object = arm
 
-shirt = {"protagonista": "Polo_Verde.png", "sobrevivente": "Polo_Sobrevivente.png", "infectado": "Polo_Infectado.png"}[VARIANT]
+shirt = {"protagonista": "Polo_Patrulha.png", "sobrevivente": "Polo_Sobrevivente.png", "infectado": "Polo_Infectado.png"}[VARIANT]
 add_garment("polo", "Camisa", shirt, "Jaqueta")
 add_garment("calca", "Calca", "Pants_wool.png", "Calca")
 add_garment("botas", "Botas", "BootsAnkleM.png", "Botas")
@@ -332,19 +332,121 @@ def pack_piece(name, loc, size, bevel):
     vg.add(list(range(len(obj.data.vertices))), 1.0, "REPLACE")
     mod = obj.modifiers.new("Deformacao", "ARMATURE")
     mod.object = arm
-pack_piece("Mochila", (0, .205, 1.27), (.34, .19, .44), .065)
-pack_piece("Bolso externo", (0, .315, 1.19), (.27, .08, .21), .035)
-pack_piece("Tampa", (0, .23, 1.48), (.33, .18, .085), .035)
-for sign in (-1, 1):
-    path = [(sign*.14, .23, 1.43), (sign*.17, .10, 1.53),
-            (sign*.17, -.015, 1.55), (sign*.16, -.13, 1.46),
-            (sign*.15, -.15, 1.29), (sign*.16, -.12, 1.10),
-            (sign*.17, .10, 1.05), (sign*.14, .21, 1.10)]
-    coords = []
-    for x, y, z in path:
-        coords.extend(((x-.019,y,z),(x+.019,y,z)))
-    polys = [(i*2,i*2+1,i*2+3,i*2+2) for i in range(len(path)-1)]
-    skin_surface("Alca", coords, polys, [[("spine01",1.0)]]*len(coords), "Mochila")
+def patrol_kit():
+    # Perfis horizontais superelípticos, em mm. Uma superfície por material.
+    palette = {
+        "Nylon": (.047,.064,.079), "Fita": (.019,.024,.028),
+        "Cordura": (.116,.128,.099), "Vivo": (.22,.209,.157),
+        "Refletivo": (.85,.83,.69), "Distintivo": (.62,.39,.12),
+    }
+    batches = {}
+    for name, color in palette.items():
+        materials[name] = material(name, color, .42 if name == "Distintivo" else .82)
+        batches[name] = ([], [], [])
+
+    def loft(mat, rows, bone="spine01", power=.56, count=24):
+        coords, polys, weights = batches[mat]
+        start = len(coords)
+        for j, (z,x,y,w,d) in enumerate(rows):
+            for i in range(count):
+                a = math.tau*i/count
+                u,v = math.cos(a), math.sin(a)
+                delta = .013*math.sin(5*a+j) if mat == "Cordura" else 0
+                coords.append(((x+w*math.copysign(abs(u)**power,u))/1000,
+                               (y+d*math.copysign(abs(v)**power,v)*(1+delta))/1000,z/1000))
+                weights.append([(bone,1.)])
+                if j:
+                    k = start+(j-1)*count
+                    p,q = k+i,k+(i+1)%count
+                    polys.append((p,q,q+count,p+count))
+        polys.extend([tuple(reversed(range(start,start+count))),
+                      tuple(range(len(coords)-count,len(coords)))])
+
+    def pad(mat,x,y,z,w,d,h,bone="spine01"):
+        loft(mat,[(z+t*h,x,y,w*r,d*r) for t,r in
+                  [(-1,.8),(-.84,1),(.84,1),(1,.8)]],bone,.32,12)
+
+    # Colete, cós e porta-algemas.
+    loft("Nylon",[(1120,0,-31,179,131),(1160,0,-35,186,138),
+                  (1270,0,-40,179,141),(1390,0,-38,198,152),
+                  (1460,0,-34,185,147),(1510,0,-32,146,123)],power=.82)
+    loft("Fita",[(1040,0,-22,193,151),(1103,0,-25,192,149)],"spine05",.88)
+    pad("Vivo",0,-178,1074,39,9,21,"spine05")
+    for s in (-1,1):
+        pad("Fita",s*151,-131,1060,41,32,73,"spine05")
+        pad("Nylon",s*151,-156,1091,40,13,31,"spine05")
+        pad("Vivo",s*151,-169,1085,6,3,6,"spine05")
+        for side in (-1,1):
+            loft("Fita",[(1080,s*163,side*100,22,12),(1300,s*139,side*155,24,14),
+                         (1460,s*128,side*144,27,16),(1550,s*124,side*103,26,17),
+                         (1605,s*121,side*44,25,20),(1612,s*120,0,23,19)])
+        pad("Nylon",s*74,-184,1235,57,13,59)
+        pad("Fita",s*74,-199,1260,58,5,18)
+    # Rádio analógico, grade e antena.
+    pad("Fita",-131,-181,1412,38,24,62)
+    pad("Fita",-152,-176,1516,5,5,54)
+    for z in range(1392,1444,9):
+        pad("Vivo",-131,-206,z,25,2,1.6)
+    loft("Distintivo",[(1350,110,-191,3,3),(1377,110,-190,32,8),
+                       (1424,110,-184,34,9),(1431,110,-182,19,6)])
+    pad("Nylon",110,-199,1396,16,3,15)
+    # Mochila flexível, bolso frontal e fitas de compressão.
+    loft("Cordura",[(1080,0,160,119,56),(1100,0,164,158,87),
+                     (1160,0,168,171,96),(1285,0,171,161,98),
+                     (1400,0,177,165,96),(1460,0,178,154,85),
+                     (1500,0,173,129,66),(1520,0,166,83,43),(1526,0,165,46,24)])
+    loft("Nylon",[(1110,0,255,103,24),(1130,0,265,136,39),
+                   (1210,0,265,141,45),(1300,0,265,130,35),(1321,0,260,109,23)])
+    for z in (1274,1286):
+        pad("Vivo",0,305,z,119,3,2)
+    pad("Fita",76,310,1250,6,4,27)
+    for s in (-1,1):
+        pad("Nylon",s*162,168,1191,35,71,84)
+        pad("Fita",s*165,168,1244,37,73,14)
+        loft("Fita",[(1102,s*91,246,15,7),(1155,s*95,305,15,6),
+                     (1220,s*95,309,15,5)])
+        pad("Vivo",s*95,316,1188,19,5,14)
+        pad("Fita",s*95,322,1188,12,2,7)
+        loft("Fita",[(1410,s*135,249,14,7),(1475,s*121,247,14,6),
+                     (1516,s*83,210,14,7),(1521,s*76,146,14,7)])
+    # Letras em traços, sem fonte externa.
+    points = [(0,2),(1,2),(2,2),(0,1),(2,1),(0,0),(1,0),(2,0)]
+    strokes = ["01243 035","01247530","03567","012 16 567","2103567","2103567 34"]
+    for side,y,z,size in [(1,279,1380,14),(-1,-196,1340,8)]:
+        pad("Fita",0,y,z,8.8*size,6,2.3*size)
+        for i,letter in enumerate(strokes):
+            for path in letter.split():
+                for a,b in zip(path,path[1:]):
+                    x1,z1 = points[int(a)]
+                    x2,z2 = points[int(b)]
+                    x = -side*((i-2.5)*2.85+(x1+x2)/2-1)*size
+                    pad("Refletivo",x,y+side*7,z+((z1+z2)/2-1)*size,
+                        (abs(x2-x1)/2+.18)*size,1,(abs(z2-z1)/2+.18)*size)
+    for name,(verts,faces,groups) in batches.items():
+        skin_surface(name,verts,faces,groups,name)
+    # Coque baixo e mechas laterais.
+    hair = materials["Cabelo"]
+    head_detail("Coque",(0,.063,1.745),(.058,.055,.055),hair)
+    for s in (-1,1):
+        head_detail("Mecha",(s*.068,-.026,1.77),(.021,.072,.059),hair)
+        head_detail("Sobrancelha",(s*.034,-.151,1.735),(.023,.004,.003),hair)
+
+if VARIANT == "protagonista":
+    patrol_kit()
+else:
+    pack_piece("Mochila", (0, .205, 1.27), (.34, .19, .44), .065)
+    pack_piece("Bolso externo", (0, .315, 1.19), (.27, .08, .21), .035)
+    pack_piece("Tampa", (0, .23, 1.48), (.33, .18, .085), .035)
+    for sign in (-1, 1):
+        path = [(sign*.14, .23, 1.43), (sign*.17, .10, 1.53),
+                (sign*.17, -.015, 1.55), (sign*.16, -.13, 1.46),
+                (sign*.15, -.15, 1.29), (sign*.16, -.12, 1.10),
+                (sign*.17, .10, 1.05), (sign*.14, .21, 1.10)]
+        coords = []
+        for x, y, z in path:
+            coords.extend(((x-.019,y,z),(x+.019,y,z)))
+        polys = [(i*2,i*2+1,i*2+3,i*2+2) for i in range(len(path)-1)]
+        skin_surface("Alca", coords, polys, [[("spine01",1.0)]]*len(coords), "Mochila")
 
 # Clipes autorais de esqueleto, amostrados em 24 Hz.
 arm.animation_data_create()
@@ -461,7 +563,7 @@ if VARIANT == "protagonista":
              "Hit_Chest":"ual_hit", "Death01":"ual_death",
              "Interact":"ual_interact", "PickUp_Table":"ual_pickup"}
     for source_name, target_name in clips.items():
-        src_action = bpy.data.actions.get(source_name)
+        src_action = bpy.data.actions.get(source_name) or bpy.data.actions.get(source_name + "_Armature")
         if not src_action:
             raise ValueError("Missing UAL clip: "+source_name)
         src_anim.action = src_action
