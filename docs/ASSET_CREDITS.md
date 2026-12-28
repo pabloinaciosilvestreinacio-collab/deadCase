@@ -88,3 +88,5 @@ Todos os arquivos abaixo são **CC0** (domínio público) do Poly Haven, baixado
 - A descrição da referência TurboSquid 1235378 orientou a avaliação de proporções. Nenhum arquivo do modelo foi usado.
 
 Sarja, lona e normal de tecido são texturas autorais de 512 px geradas por `tools/personagem/tecido_patrulha.py`. A forma de empunhadura e a pose bimanual foram criadas no gerador do projeto.
+
+A-frame, coberturas, troncos, luminárias, painel de chaves, cortinas, suportes e eletrodutos são malhas originais em `tools/ambiente/gerar_fachadas.py`. Reutilizam as texturas Poly Haven já creditadas. Nenhuma referência visual de terceiros foi redistribuída.

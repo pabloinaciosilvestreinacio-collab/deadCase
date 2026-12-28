@@ -1,0 +1,21 @@
+# Pinewood · primeira passagem de arquitetura
+
+A Bíblia e as descrições do usuário guiaram a silhueta e o contraste. As imagens da Library não ficaram disponíveis. Câmeras de inspeção em Main com luz e névoa da fase. O teste de captura reposiciona apenas a câmera.
+
+| Setor | Exterior | Interior |
+| --- | --- | --- |
+| Recepção | ![Recepção](evidencias/arquitetura/recepcao-exterior.png) | ![Balcão](evidencias/arquitetura/recepcao-interior.png) |
+| Cabana 07 | ![Cabana](evidencias/arquitetura/cabana-exterior.png) | ![Quarto](evidencias/arquitetura/cabana-interior.png) |
+| Enfermaria | ![Enfermaria](evidencias/arquitetura/enfermaria-exterior.png) | ![Leitos](evidencias/arquitetura/enfermaria-interior.png) |
+| Gerador | ![Casa de máquinas](evidencias/arquitetura/gerador-exterior.png) | ![Painel](evidencias/arquitetura/gerador-interior.png) |
+
+A recepção passou a ter cobertura triangular, frente de vidro, sacada, vigas e varanda com escada. A sacada é visual e o pavimento superior não é acessível. A entrada possui colisão inclinada para atravessar os degraus. O térreo manteve porta, balcão, itens e funcionário. Os outros três edifícios têm troncos, tesouras, coberturas de alturas distintas e sinais funcionais. As janelas laterais continuam decorativas. A revisão dos caixilhos, do mobiliário provisório, da orientação do funcionário e da densidade de objetos segue aberta.
+
+O teste de entrada saiu de z=29 por movimento normal, chegou à altura de 0,226 m na escada, acionou a porta e terminou em z=18,94 no interior. Integração gráfica com 31 verificações sem falhas em GL Compatibility e Mesa por software. Não houve percurso manual completo. A execução headless com taxa fixa também completou as verificações e indicou duas instâncias ObjectDB remanescentes ao encerrar.
+
+```sh
+python tools/ambiente/gerar_fachadas.py
+godot --headless --import
+godot --headless --fixed-fps 60 --script tests/entrada.gd
+godot --audio-driver Dummy --resolution 960x540 --script tests/arquitetura.gd -- /tmp/resort-
+```

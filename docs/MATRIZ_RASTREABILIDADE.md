@@ -69,3 +69,7 @@ Atualizar em cada checkpoint. Evidências automáticas cobrem somente as ações
 | 12. Primeira exploração sem guia de pelo menos 60 minutos | Não medida | Planejar ritmo por setor, explorar pistas, puzzles, tensão, combate moderado e retornos com mudanças. Registrar tempo ativo em sessão humana inédita sem guia, descontando pausas. Não validar por simulação nem prolongar com espera ou deslocamento vazio. |
 | 13. Investigação e quebra-cabeças | Pendente | Pesquisar padrões sem copiar. Protótipos dedutíveis para registros da recepção, armário por ficha e etiqueta, peças e painel abstrato do gerador, pistas AMSC, retorno por corredor/cais e múltiplas pistas na Cabana 07. Preservar a mecânica do gerador e o cânone. Verificar estados persistentes, feedback, erros, acertos, repetição e ausência de bloqueios irreversíveis. |
 | 14. Atmosfera e desempenho | Parcial | Contraste quente/frio, névoa por profundidade ou altura, floresta e lago legíveis, luzes práticas com transição ao ligar o gerador, sombras seletivas. Comparar capturas e custos nas condições reais da fase. GL Compatibility, sem névoa volumétrica de Forward+, alvo de 4 GB. |
+
+### Arquitetura e interiores · base f885f3d
+
+Itens 3, 5, 8 e 14 em revisão. [Oito capturas e teste de entrada](ARQUITETURA_RESORT.md). Passagem física a partir da chegada e 31 verificações gráficas concluídas. Sacada decorativa e percurso completo ainda pendente. Itens 6 e 7 continuam em revisão separada.

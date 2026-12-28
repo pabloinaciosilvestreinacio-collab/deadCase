@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/madeira.obj" id="wood"]
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/acabamento.obj" id="trim"]
@@ -10,6 +10,10 @@
 
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/vitrais.obj" id="panes"]
 
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/metal.obj" id="metal"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/luz.obj" id="luz"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/papel.obj" id="papel"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/tecido.obj" id="tecido"]
 [sub_resource type="StandardMaterial3D" id="tinted"]
 transparency = 1
 cull_mode = 2
@@ -43,6 +47,27 @@ albedo_color = Color(0.24, 0.28, 0.31, 1)
 albedo_texture = ExtResource("metal")
 metallic = 0.35
 roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="metal_mat"]
+albedo_color = Color(0.31,0.34,0.32,1)
+roughness = 0.72
+metallic = 0.58
+
+[sub_resource type="StandardMaterial3D" id="luz_mat"]
+albedo_color = Color(1,0.86,0.59,1)
+roughness = 0.72
+emission_enabled = true
+emission = Color(1,0.79,0.48,1)
+
+[sub_resource type="StandardMaterial3D" id="papel_mat"]
+albedo_color = Color(0.84,0.8,0.62,1)
+roughness = 0.72
+
+
+[sub_resource type="StandardMaterial3D" id="tecido_mat"]
+albedo_color = Color(0.29,0.45,0.43,1)
+roughness = 0.72
+albedo_texture = ExtResource("woodtex")
 
 [node name="Fachadas" type="Node3D"]
 [node name="Revestimento" type="MeshInstance3D" parent="."]
@@ -250,3 +275,91 @@ position = Vector3(7.69, 1.6, 22.13)
 rotation = Vector3(0, 0, 0)
 scale = Vector3(0.22, 3.2, 0.22)
 shape = SubResource("solid")
+
+[node name="Metal" type="MeshInstance3D" parent="."]
+mesh = ExtResource("metal")
+material_override = SubResource("metal_mat")
+
+[node name="Luz" type="MeshInstance3D" parent="."]
+mesh = ExtResource("luz")
+material_override = SubResource("luz_mat")
+
+[node name="Papel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("papel")
+material_override = SubResource("papel_mat")
+
+[node name="Tecido" type="MeshInstance3D" parent="."]
+mesh = ExtResource("tecido")
+material_override = SubResource("tecido_mat")
+
+[node name="LuzBalcao" type="OmniLight3D" parent="."]
+position = Vector3(1.65,2.24,16.7)
+light_color = Color(1,0.65,0.36,1)
+light_energy = 2.15
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+
+[node name="LuzChaves" type="OmniLight3D" parent="."]
+position = Vector3(0,2.6,10)
+light_color = Color(1,0.6,0.32,1)
+light_energy = 1.4
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+
+[node name="LuzPaciente" type="OmniLight3D" parent="."]
+position = Vector3(17,2.58,-18.5)
+light_color = Color(0.68,0.89,1,1)
+light_energy = 2.15
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+
+[node name="LuzMaca" type="OmniLight3D" parent="."]
+position = Vector3(23.5,2.58,-20.9)
+light_color = Color(0.72,0.96,0.88,1)
+light_energy = 1.65
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+
+[node name="LuzEscrivaninha" type="OmniLight3D" parent="."]
+position = Vector3(-22.6,2.24,1.48)
+light_color = Color(1,0.65,0.31,1)
+light_energy = 2.15
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+
+[node name="LuzPainel" type="OmniLight3D" parent="."]
+position = Vector3(2.2,2.3,-28.2)
+light_color = Color(1,0.75,0.47,1)
+light_energy = 2.15
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+
+[node name="LuzVarandaL" type="OmniLight3D" parent="."]
+position = Vector3(-3.9,2.21,20.92)
+light_color = Color(1,0.61,0.35,1)
+light_energy = 1.5
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0
+
+[node name="LuzVarandaR" type="OmniLight3D" parent="."]
+position = Vector3(3.9,2.21,20.92)
+light_color = Color(1,0.61,0.35,1)
+light_energy = 1.5
+omni_range = 5
+distance_fade_enabled = true
+distance_fade_begin = 22.0
+distance_fade_length = 6.0

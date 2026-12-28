@@ -4,7 +4,7 @@ import math, random
 root=Path(__file__).resolve().parents[2]
 out=root/"assets/environment/fachadas"
 out.mkdir(parents=True,exist_ok=True)
-parts={k:([],[],[]) for k in ("madeira","acabamento","vidro","telhado","vitrais")}
+parts={k:([],[],[]) for k in ("madeira","acabamento","vidro","telhado","vitrais","metal","luz","papel","tecido")}
 rng=random.Random(2003)
 def box(kind, center, size, angle=0):
     verts,uvs,faces=parts[kind]
@@ -22,6 +22,87 @@ def box(kind, center, size, angle=0):
         u=rng.random()*3; v=rng.random()*3
         uvs.extend(((u,v),(u+w/2,v),(u+w/2,v+h/1.5),(u,v+h/1.5)))
         faces.append([(start+i+1,ui+j+1) for j,i in enumerate(indices)])
+def roundwood(kind,start,end,radius,tip=None,n=10):
+    verts,uvs,faces=parts[kind]
+    base=len(verts)
+    a,b,c=(end[i]-start[i] for i in range(3))
+    length=math.sqrt(a*a+b*b+c*c)
+    a,b,c=a/length,b/length,c/length
+    r=math.hypot(a,c)
+    u=(c/r,0,-a/r) if r else (1,0,0)
+    v=(b*u[2]-c*u[1],c*u[0]-a*u[2],a*u[1]-b*u[0])
+    for center,rad in ((start,radius),(end,tip if tip is not None else radius)):
+        for i in range(n):
+            t=math.tau*i/n
+            verts.append(tuple(center[j]+rad*(math.cos(t)*u[j]+math.sin(t)*v[j]) for j in range(3)))
+    for i in range(n):
+        j=(i+1)%n
+        k=len(uvs)
+        uvs.extend(((0,i/n), (0,(i+1)/n),(length/2,(i+1)/n),(length/2,i/n)))
+        faces.append([(base+p+1,k+l+1) for l,p in enumerate((i,j,j+n,i+n))])
+    for side in range(2):
+        cap=[]
+        for i in range(n):
+            t=math.tau*i/n
+            uvs.append((.5+.25*math.cos(t),.5+.25*math.sin(t)))
+            cap.append((base+side*n+i+1,len(uvs)))
+        faces.append(cap if side else cap[::-1])
+
+def interiors():
+    # Luminárias suspensas, com fundo emissivo e cúpula de metal.
+    for x,z in [(-1.7,16.55),(1.7,16.55),(-22.6,1.48),(2.2,-28.2),(-3.9,20.92),(3.9,20.92)]:
+        roundwood("telhado",(x,2.66,z),(x,3.13,z),.017)
+        roundwood("telhado",(x,2.47,z),(x,2.72,z),.31,.085,16)
+        roundwood("luz",(x,2.45,z),(x,2.48,z),.252,.26,16)
+    # Painel para chaves físicas, fichas de papel, balcão com molduras.
+    box("acabamento",(0,1.82,8.32),(4.62,1.84,.17))
+    for i in range(6):
+        box("madeira",(0,.93+i*.35,8.51),(4.6,.043,.28))
+    for i in range(13):
+        box("madeira",(-2.28+i*.38,1.82,8.49),(.04,1.8,.24))
+    for i in range(12):
+        for j in range(5):
+            if rng.random() < .32: continue
+            x,y=-2.09+i*.38,1.10+j*.35
+            box("metal",(x,y+.04,8.48),(.023,.158,.02))
+            box("papel",(x,y-.07,8.48),(.118,.106,.034))
+    for i in range(11):
+        box("acabamento",(-2.45+.49*i,.61,16.90),(.065,1.1,.1))
+    for y in (.17,1.06):
+        box("madeira",(0,y,16.92),(5.04,.11,.11))
+    # Cortinas clínicas de pregas, trilho e suporte de soro.
+    for x,z in [(17,-19.6),(23.5,-22)]:
+        roundwood("metal",(x-1.3,2.77,z-.96),(x+1.3,2.77,z-.96),.032)
+        for i in range(26):
+            px=x-1.27+.1*i
+            pz=z-.96+.055*(-1)**i
+            box("tecido",(px,1.64,pz),(.115,2.08+.025*math.sin(i),.088))
+            if i%3==0:
+                roundwood("metal",(px,2.61,pz),(px,2.78,z-.96),.011)
+        roundwood("metal",(x+.59,.69,z),(x+.59,2.17,z),.019)
+        roundwood("metal",(x+.44,2.17,z),(x+.76,2.17,z),.016)
+        roundwood("papel",(x+.48,1.82,z),(x+.48,2.14,z),.055,.084)
+        roundwood("metal",(x+.48,1.82,z),(x+.32,.92,z),.005)
+        box("telhado",(x,2.93,z+1.1),(2.15,.12,.48))
+        for gap in (-.14,.14):
+            roundwood("luz",(x-.96,2.85,z+1.1+gap),(x+.96,2.85,z+1.1+gap),.025)
+    # Persianas de ventilação e eletrodutos no grupo gerador.
+    for i in range(15):
+        box("metal",(-.4,.36+i*.058,-29.218),(2.25,.027,.068))
+    for i in range(3):
+        x=1.93+i*.26
+        roundwood("metal",(x,1.9,-29.4),(x,2.88,-29.4),.046)
+        roundwood("metal",(x,2.88,-29.4),(x,2.88,-35.8),.046)
+        roundwood("papel",(x,1.39,-29.18),(x,1.39,-29.12),.085)
+        box("acabamento",(x,1.38,-29.11),(.012,.1,.01),.45-i*.51)
+    # Bagageiro e cabides da cabana, sem bloquear a circulação.
+    for x in (-23,-17):
+        box("madeira",(x,1.92,-4.61),(3.54,.16,.35))
+        for dx in (-1.38,-.69,0,.69,1.38):
+            roundwood("metal",(x+dx,1.91,-4.55),(x+dx,1.97,-4.36),.032)
+        for i in range(6):
+            box("madeira",(x,1.05+.18*i,-4.78),(3.35,.164,.09))
+
 def rafter(kind,x1,y1,x2,y2,z,thickness,depth):
     length=math.hypot(x2-x1,y2-y1)
     box(kind,((x1+x2)/2,(y1+y2)/2,z),(length,thickness,depth),
@@ -135,7 +216,12 @@ for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14
             zz=z+side*(d/2+.177)
             spans=[(-w/2,w/2)] if side<0 else [(-w/2,-1.12),(1.12,w/2)]
             for lo,hi in spans:
-                if z!=14 or side<0 or row<5:
+                if z in (0,-20,-30) and x != 18:
+                    extra=.22 if row%2 else .04
+                    left=lo-extra if lo < -2 else lo
+                    right=hi+extra if hi > 2 else hi
+                    roundwood("madeira",(x+left,y,zz),(x+right,y,zz),.106,n=8)
+                elif z!=14 or side<0 or row<5:
                     box("madeira",(x+(lo+hi)/2,y,zz),(hi-lo,.188,.055))
             xx=x+side*(w/2+.177)
             box("madeira",(xx,y,z),(.055,.188,d))
@@ -201,6 +287,7 @@ for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14
     box("madeira",(x,3.15,z),(w-.32,.065,d-.32))
     for dz in range(-int(d/2)+1,int(d/2),2):
         box("acabamento",(x,3.03,z+dz),(w-.30,.18,.15))
+interiors()
 for kind,(verts,uvs,faces) in parts.items():
     lines=[f"v {x:.5f} {y:.5f} {z:.5f}" for x,y,z in verts]
     lines += [f"vt {u:.5f} {v:.5f}" for u,v in uvs]
