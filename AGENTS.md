@@ -124,3 +124,7 @@ docs(agentes): registrar handoff inicial do agente de gameplay
 2. Atualize a memória: `HISTORICO.md` (nova entrada ao final, incluindo que a bíblia de referências foi consultada e como), `MEMORIAS.md` (se houver decisão ou aprendizado durável) e `HANDOFF.md` (estado atual e próximos passos). Subagente efêmero devolve esse resumo ao solicitante.
 3. Faça commit(s) em unidades coerentes, com o assunto relevante registrado no histórico.
 4. Se o plano terminou ou foi cancelado, mova-o para `docs/planos/executados/` com a seção **Resultado** preenchida.
+
+## Procedimentos de desenvolvimento
+
+Para tarefas de desenvolvimento de jogos, consulte primeiro a skill `router` quando instalada e siga a orientação selecionada. Preserve Godot 4.8 e as regras de escopo deste arquivo.

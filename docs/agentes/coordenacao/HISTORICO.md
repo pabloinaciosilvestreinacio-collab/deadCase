@@ -54,3 +54,10 @@
 - **Resultado:** bíblia versionada em `main` e regra de consulta obrigatória registrada em todos os pontos de entrada; nenhum código do jogo alterado.
 - **Commits:** `docs(agentes): adicionar bíblia de referências como leitura obrigatória`
 - **Próximo passo:** sincronizadas `frente/ui`, `frente/interfaces-jogador`, `frente/correcao-bugs` e `frente/godot-prototipo` com `main` (fast-forward e push, a partir de `696e910`). Falta `frente/personagem-rigging`, cuja worktree tem alterações locais não commitadas em scripts/cenas do personagem: o chat da frente deve preservar o trabalho e incorporar `main` antes de continuar, ou ler a bíblia na pasta principal. Cobrar a consulta registrada no histórico a cada entrega.
+
+## 2026-12-28 — Auditoria Codex
+
+- Bíblia consultada nos blocos de geometria, ambiência, iconografia e época 2003.
+- Criada a [matriz de rastreabilidade](../../MATRIZ_RASTREABILIDADE.md) com limites dos testes. Godot 4.8 abriu em GL Compatibility com ANGLE.
+- A frente de rigging publicou `b948462` para a pose do paciente. Revisão visual e integração permanecem pendentes.
+- Foram consultadas as skills router, godot-dev-director e godot-game-verification. Blender não foi localizado no PATH nem em Program Files.

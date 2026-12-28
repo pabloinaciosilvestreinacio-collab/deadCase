@@ -37,3 +37,7 @@
 - **Índice de agentes:** [`docs/agentes/README.md`](../README.md)
 - **Baseline:** commit `f144b2b`; estrutura inicial de memória: commit `668cc3d`.
 - **Mapa:** `scenes/Main.tscn` → `scenes/world/Cabana07.tscn`; lógica em `scripts/`.
+
+## Atualização de 2026-12-28
+
+A auditoria está em [MATRIZ_RASTREABILIDADE](../../MATRIZ_RASTREABILIDADE.md). Revisar a pose do paciente na branch `frente/personagem-rigging` antes de integrar. A campanha completa e a comparação visual permanecem pendentes.
