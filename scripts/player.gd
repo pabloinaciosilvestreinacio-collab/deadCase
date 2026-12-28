@@ -50,6 +50,7 @@ var current_cam_height: float = 1.66
 var current_anim_name: String = "idle"
 var _last_sector: String = ""
 var _sector_timer: float = 0.0
+var _step_noise_timer: float = 0.0
 
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var visual: Node3D = $Visual
@@ -410,8 +411,11 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and is_on_floor() and not crouching:
 		velocity.y = jump_strength
-	if is_running:
-		_emit_noise(11.0)
+	_step_noise_timer = maxf(0.0, _step_noise_timer - delta)
+	if direction.length_squared() > 0.01 and is_on_floor() and _step_noise_timer <= 0.0:
+		var noise_radius: float = 11.0 if is_running else (1.8 if crouching else (3.0 if aiming else 4.5))
+		_emit_noise(noise_radius)
+		_step_noise_timer = 0.32 if is_running else (0.65 if crouching else 0.48)
 
 	move_and_slide()
 	_animate_player(delta, Vector2(velocity.x, velocity.z).length(), is_running)

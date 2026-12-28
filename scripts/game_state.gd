@@ -19,6 +19,7 @@ var documents: Array[Dictionary] = []
 var objective_text: String = "Entre na recepção e fale com o funcionário."
 var has_weapon: bool = false
 var generator_restored: bool = false
+var generator_fuse_installed: bool = false
 var employee_spoken: bool = false
 var cabin_file_found: bool = false
 var survivor_decided: bool = false
@@ -156,6 +157,18 @@ func start_dialogue(actor_id: String, title: String, body: String, choices: Arra
 
 
 func choose_dialogue(choice_id: String) -> void:
+	if current_dialogue_actor == "generator_panel":
+		current_dialogue_actor = ""
+		dialogue_closed.emit()
+		modal_open = false
+		if choice_id == "aux_main":
+			generator_restored = true
+			generator_changed.emit(true)
+			set_objective("Vá até a clareira de extração e sinalize a equipe de resgate.")
+			notify("Gerador restaurado. Rádio de emergência energizado.")
+		elif choice_id != "cancel":
+			notify("O disjuntor principal desarmou. Confira a ordem no painel.")
+		return
 	if current_dialogue_actor != "":
 		dialogue_choice_made.emit(current_dialogue_actor, choice_id)
 	current_dialogue_actor = ""
@@ -181,6 +194,8 @@ func get_trust(actor_id: String) -> int:
 
 
 func resolve_survivor(helped: bool) -> void:
+	if survivor_decided:
+		return
 	survivor_decided = true
 	survivor_rescued = helped
 	survivor_abandoned = not helped
@@ -198,16 +213,20 @@ func activate_generator() -> bool:
 	if generator_restored:
 		notify("O gerador já está funcionando.")
 		return true
-	if not has_item("fuse"):
-		notify("Falta um fusível industrial. Procure na sala de armazenamento.")
-		return false
-	consume_item("fuse", 1)
-	generator_restored = true
-	generator_changed.emit(true)
-	set_objective("Vá até a clareira de extração e sinalize a equipe de resgate.")
-	notify("Gerador restaurado. Rádio de emergência energizado.")
-	return true
-
+	if not generator_fuse_installed:
+		if not has_item("fuse"):
+			notify("Falta um fusível industrial. Procure na sala de armazenamento.")
+			return false
+		consume_item("fuse", 1)
+		generator_fuse_installed = true
+	start_dialogue("generator_panel", "PAINEL DO GERADOR",
+		"Fusível instalado. A placa indica que o circuito auxiliar deve estabilizar antes do principal.",
+		[
+			{"id": "aux_main", "label": "Rearmar auxiliar e depois principal"},
+			{"id": "main_aux", "label": "Rearmar principal e depois auxiliar"},
+			{"id": "cancel", "label": "Voltar"}
+		])
+	return false
 
 func finish_mission() -> void:
 	if not generator_restored:
@@ -220,7 +239,7 @@ func finish_mission() -> void:
 		result += " O sobrevivente foi resgatado."
 	elif survivor_abandoned:
 		result += " O sobrevivente foi deixado para trás."
-	if documents.size() >= 5:
+	if documents.size() >= 6:
 		result += " Todas as evidências principais foram reunidas."
 	else:
 		result += " Algumas evidências ficaram para trás."
@@ -233,6 +252,7 @@ func reset_for_new_run() -> void:
 	objective_text = "Entre na recepção e fale com o funcionário."
 	has_weapon = false
 	generator_restored = false
+	generator_fuse_installed = false
 	employee_spoken = false
 	cabin_file_found = false
 	survivor_decided = false

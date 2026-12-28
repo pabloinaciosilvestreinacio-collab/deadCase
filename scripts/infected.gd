@@ -243,6 +243,7 @@ func _physics_process(delta: float) -> void:
 	elif visible_to_player and distance <= attack_distance:
 		state = AIState.ATTACK
 		last_known_pos = player.global_position
+		search_timer = 4.5
 		velocity.x = move_toward(velocity.x, 0.0, 10.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, 10.0 * delta)
 		look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
