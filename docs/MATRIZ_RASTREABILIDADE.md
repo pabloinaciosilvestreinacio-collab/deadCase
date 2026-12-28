@@ -99,3 +99,5 @@ Itens 3, 4 e 12 · [Percurso contínuo](PERCURSO.md) com dois desfechos simulado
 
 ### Investigação após 3212708
 Item 13 parcial. Diário cruza D-01/D-04 e depois D-06. Conclusões opcionais em memória. [Segunda questão](evidencias/percurso/radio.png). Teste de interface com documentos injetados em ordem inversa em tests/registros.gd, headless e gráfico, incluindo erro, cancelamento, acerto e reinício. Os dois percursos seguem independentes dessas conclusões. Restam armário, painel ampliado, outras pistas e medição sem guia.
+
+Itens 3–4 após 990ed72 · [D-02 visível e selecionável](PERCURSO.md#revisão-do-d-02). Testados bloqueio, E, câmera gráfica e duas rotas. Entrada, gavetas e integração headless passaram. Falta cobertura das demais interações.

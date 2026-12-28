@@ -83,7 +83,7 @@ func _ready() -> void:
 	if spring_arm.shape is SphereShape3D:
 		spring_arm.shape = spring_arm.shape.duplicate()
 	spring_arm.add_excluded_object(get_rid())
-	spring_arm.collision_mask = 1
+	spring_arm.collision_mask = 17
 	camera.current = true
 	flashlight.visible = flashlight_on
 	_build_animations()
@@ -570,7 +570,7 @@ func _update_camera(delta: float) -> void:
 	var head_origin: Vector3 = camera_pivot.global_position
 	var cam_right: Vector3 = camera_pivot.global_transform.basis.x.normalized()
 	var shoulder_end: Vector3 = head_origin + cam_right * (desired_shoulder + 0.28)
-	var lat_query := PhysicsRayQueryParameters3D.create(head_origin, shoulder_end, 1)
+	var lat_query := PhysicsRayQueryParameters3D.create(head_origin, shoulder_end, 17)
 	lat_query.collide_with_areas = false
 	lat_query.collide_with_bodies = true
 	lat_query.exclude = [get_rid()]
@@ -579,7 +579,14 @@ func _update_camera(delta: float) -> void:
 	if not lat_hit.is_empty():
 		var hit_dist: float = head_origin.distance_to(lat_hit["position"])
 		allowed_shoulder = maxf(0.0, hit_dist - 0.28)
-	current_shoulder_offset = lerpf(current_shoulder_offset, allowed_shoulder, delta * 14.0)
+	# O deslocamento lateral da lente fica fora da esfera do SpringArm.
+	var center := head_origin + spring_arm.global_basis.z * spring_arm.get_hit_length() + Vector3.UP * 0.16
+	lat_query.from = center
+	lat_query.to = center + cam_right * (allowed_shoulder + 0.18)
+	var edge := space.intersect_ray(lat_query)
+	if not edge.is_empty():
+		allowed_shoulder = minf(allowed_shoulder, maxf(0.0, center.distance_to(edge.position) - 0.18))
+	current_shoulder_offset = minf(allowed_shoulder, lerpf(current_shoulder_offset, allowed_shoulder, minf(delta * 14.0, 1.0)))
 
 	# Shake sutil somado ao h_offset / v_offset
 	var shake_x: float = randf_range(-1.0, 1.0) * shake_strength * 0.045 if shake_strength > 0.001 else 0.0
@@ -645,13 +652,22 @@ func _find_interactable(node: Node) -> Node:
 	return null
 
 
+func _has_access(target: Node3D) -> bool:
+	var point := target.global_position
+	if target.is_in_group("doors") or target.has_method("_on_dialogue_choice"):
+		point.y += 1.25
+	var query := PhysicsRayQueryParameters3D.create(camera_pivot.global_position, point, 17, [get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.is_empty() or target.is_ancestor_of(hit.collider) or target == hit.collider
+
+
 func _update_interactable() -> void:
 	var candidate: Node = null
 	var screen_center: Vector2 = get_viewport().get_visible_rect().size * 0.5
 	var origin: Vector3 = camera.project_ray_origin(screen_center)
 	var ray_length: float = interaction_distance + spring_arm.spring_length + 1.25
 	var finish: Vector3 = origin + camera.project_ray_normal(screen_center) * ray_length
-	var query := PhysicsRayQueryParameters3D.create(origin, finish, 5)
+	var query := PhysicsRayQueryParameters3D.create(origin, finish, 21)
 	query.collide_with_areas = true
 	query.collide_with_bodies = true
 	query.exclude = [get_rid()]
@@ -668,7 +684,7 @@ func _update_interactable() -> void:
 		if candidate_3d != null:
 			best_distance = global_position.distance_to(Vector3(candidate_3d.global_position.x, global_position.y, candidate_3d.global_position.z))
 			var candidate_range: float = 2.95 if candidate.is_in_group("doors") else interaction_distance + 0.25
-			if best_distance > candidate_range:
+			if best_distance > candidate_range or not _has_access(candidate_3d):
 				candidate = null
 				best_distance = interaction_distance + 0.25
 
@@ -691,7 +707,7 @@ func _update_interactable() -> void:
 		var minimum_facing: float = -0.15 if is_door else 0.12
 		if facing < minimum_facing:
 			continue
-		if distance < best_distance:
+		if distance < best_distance and _has_access(target_3d):
 			best_distance = distance
 			candidate = target
 

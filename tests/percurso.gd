@@ -68,6 +68,42 @@ func use(path: String, choice := "") -> void:
 		ui.call("_close_modal")
 	await ticks(32 if "Door_" in path or "Pickup" in path else 4)
 
+func check_cabin() -> void:
+	var doc := world.get_node("Document_D02") as Node3D
+	var delta := doc.global_position - player.global_position
+	pivot.global_rotation = Vector3(0, atan2(-delta.x, -delta.z), 0)
+	await ticks(12)
+	var camera := player.get_viewport().get_camera_3d()
+	var ray := PhysicsRayQueryParameters3D.create(camera.get_camera_transform().origin, doc.global_position, 16)
+	if not player.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+		fail("folha da porta cobre o D-02")
+		return
+	await capture("cabana")
+	# Controle negativo para o seletor por proximidade.
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(2, 2, 0.08)
+	shape.shape = box
+	wall.add_child(shape)
+	world.add_child(wall)
+	wall.global_position = doc.global_position.lerp(pivot.global_position, 0.5)
+	await ticks(3)
+	if player.get("current_interactable") == doc:
+		fail("seleção através da parede")
+		return
+	wall.queue_free()
+	await ticks(3)
+	Input.action_press("interact")
+	await ticks(2)
+	Input.action_release("interact")
+	await ticks(2)
+	if not state.get("cabin_file_found") or not state.get("modal_open"):
+		fail("E não abriu D-02")
+		return
+	ui.call("_close_modal")
+
+
 func _run() -> void:
 	var scene := load("res://scenes/Main.tscn").instantiate() as Node3D
 	root.add_child(scene)
@@ -103,8 +139,7 @@ func _run() -> void:
 	await use("Door_Cabana07")
 	await walk(-20,3.5)
 	await walk(-21.6,3.4)
-	await use("Document_D02")
-	await capture("cabana")
+	await check_cabin()
 	await walk(-20,3.5)
 	await walk(-20,7.55)
 	Input.action_press("run")

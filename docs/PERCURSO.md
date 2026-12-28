@@ -11,3 +11,10 @@ Também executei a primeira em GL Compatibility via Mesa llvmpipe com `godot --a
 | ![](evidencias/percurso/entrada.png) | ![](evidencias/percurso/cabana.png) | ![](evidencias/percurso/deposito.png) |
 | Enfermaria | Gerador | Extração |
 | ![](evidencias/percurso/enfermaria.png) | ![](evidencias/percurso/gerador.png) | ![](evidencias/percurso/extracao.png) |
+
+## Revisão do D-02
+A folha aberta ficava fora da máscara física da câmera. Agora uma forma na camada 5 acompanha a dobradiça sem travar a passagem. A câmera limita o deslocamento lateral da lente quando há um obstáculo. O seletor também verifica o segmento entre a policial e o alvo nas camadas 1 e 5. O indicador do mundo ficou menor.
+
+![Depois, mesma aproximação](evidencias/percurso/cabana-livre.png)
+
+Em tests/percurso.gd o D-02 é a exceção à chamada direta. Um anteparo temporário bloqueia a seleção e, após sua retirada, a ação de E abre o leitor. O teste também verifica se a folha cruza a linha entre lente e documento. As duas rotas chegaram ao fim com seis documentos. Outros ângulos e a seleção de cada item da fase continuam em revisão.

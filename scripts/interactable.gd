@@ -50,7 +50,7 @@ func _ready() -> void:
     _label.text = _short_label() if not _drawer else "GAVETA"
     _label.position = Vector3(0, 1.05, 0)
     _label.font_size = 48
-    _label.pixel_size = 0.008
+    _label.pixel_size = 0.0028
     _label.outline_size = 7
     _label.modulate = Color(1.0, 0.88, 0.58, 1.0)
     _label.billboard = BaseMaterial3D.BILLBOARD_ENABLED

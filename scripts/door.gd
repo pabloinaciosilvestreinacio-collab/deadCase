@@ -22,6 +22,18 @@ var _collision_restore_pending: bool = false
 func _ready() -> void:
 	add_to_group("interactables")
 	add_to_group("doors")
+	# A folha continua opaca durante a abertura, sem bloquear o jogador.
+	var occluder := AnimatableBody3D.new()
+	occluder.name = "CameraLeaf"
+	occluder.collision_layer = 16
+	occluder.collision_mask = 0
+	occluder.sync_to_physics = false
+	occluder.transform = door_body.transform
+	var leaf := CollisionShape3D.new()
+	leaf.shape = collision_shape.shape
+	leaf.transform = collision_shape.transform
+	occluder.add_child(leaf)
+	hinge.add_child(occluder)
 	interaction_area.collision_layer = 4
 	interaction_area.collision_mask = 0
 	interaction_area.monitoring = true
