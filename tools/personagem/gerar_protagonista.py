@@ -364,7 +364,7 @@ def patrol_kit():
 
     def pad(mat,x,y,z,w,d,h,bone="spine01"):
         loft(mat,[(z+t*h,x,y,w*r,d*r) for t,r in
-                  [(-1,.8),(-.84,1),(.84,1),(1,.8)]],bone,.32,12)
+                  [(-1,.8),(-.84,1),(.84,1),(1,.8)]],bone,.32,8)
 
     # Colete, cós e porta-algemas.
     loft("Nylon",[(1120,0,-31,179,131),(1160,0,-35,186,138),
@@ -378,8 +378,8 @@ def patrol_kit():
         pad("Vivo",s*151,-169,1085,6,3,6,"spine05")
         for side in (-1,1):
             loft("Fita",[(1080,s*163,side*100,22,12),(1300,s*139,side*155,24,14),
-                         (1460,s*128,side*144,27,16),(1550,s*124,side*103,26,17),
-                         (1605,s*121,side*44,25,20),(1612,s*120,0,23,19)])
+                         (1460,s*128,side*144,27,16),(1550,s*124,side*129,26,20),
+                         (1616,s*121,side*70,25,23),(1634,s*120,0,23,25)])
         pad("Nylon",s*74,-184,1235,57,13,59)
         pad("Fita",s*74,-199,1260,58,5,18)
     # Rádio analógico, grade e antena.
@@ -420,15 +420,54 @@ def patrol_kit():
                     x1,z1 = points[int(a)]
                     x2,z2 = points[int(b)]
                     x = -side*((i-2.5)*2.85+(x1+x2)/2-1)*size
-                    pad("Refletivo",x,y+side*7,z+((z1+z2)/2-1)*size,
-                        (abs(x2-x1)/2+.18)*size,1,(abs(z2-z1)/2+.18)*size)
+                    height = z+((z1+z2)/2-1)*size
+                    dx = (abs(x2-x1)/2+.18)*size
+                    dz = (abs(z2-z1)/2+.18)*size
+                    verts, faces, groups = batches["Refletivo"]
+                    k = len(verts)
+                    for u,v in [(1,-1),(-1,-1),(-1,1),(1,1)]:
+                        verts.append(((x+side*u*dx)/1000,(y+side*8)/1000,(height+v*dz)/1000))
+                        groups.append([("spine01",1.)])
+                    faces.append((k,k+1,k+2,k+3))
     for name,(verts,faces,groups) in batches.items():
-        skin_surface(name,verts,faces,groups,name)
+        mesh = skin_surface(name,verts,faces,groups,name).data
+        if name in ("Cordura", "Nylon"):
+            tint = mesh.color_attributes.new(name="Desgaste", type="BYTE_COLOR", domain="POINT")
+            for v in mesh.vertices:
+                x,y,z = v.co
+                fade = .82 + .09*math.sin(87*x+47*z) + .08*math.cos(139*y-79*z)
+                tint.data[v.index].color = (fade,fade,fade,1)
     # Coque baixo e mechas laterais.
     hair = materials["Cabelo"]
     head_detail("Coque",(0,.063,1.745),(.058,.055,.055),hair)
+    # Pigmentação por vértice sobre a pele, preservando o UV MakeHuman.
+    skin = bpy.data.objects["Pele"].data
+    tint = skin.color_attributes.new(name="Tom", type="BYTE_COLOR", domain="POINT")
+    for v in skin.vertices:
+        x,y,z = v.co
+        def spot(cx,cz,rx,rz):
+            return math.exp(-((abs(x)-cx)/rx)**2 - ((z-cz)/rz)**2) if y < -.09 else 0
+        lips = spot(0,1.655,.026,.006)
+        cheek = spot(.046,1.69,.031,.021)
+        shadow = spot(.033,1.72,.024,.014)
+        tint.data[v.index].color = (1-.31*lips-.43*shadow,
+                                    .93-.59*lips-.16*cheek-.41*shadow,
+                                    .87-.42*lips-.11*cheek-.37*shadow,1)
+        # Curvatura progressiva nas falanges, sem mover o punho.
+        if abs(x) > .47 and z < 1.14:
+            bend = min(1,(1.14-z)/.085)**2
+            v.co.x -= math.copysign(.032*bend,x)
+            v.co.z += .012*bend
+
+    # Volume contínuo da linha do cabelo até a nuca.
+    materials["Castanho"] = hair
+    batches["Castanho"] = ([],[],[])
+    loft("Castanho", [(1696,0,15,54,32),(1725,0,0,76,59),
+                      (1760,0,-23,86,94),(1781,0,-48,88,116),
+                      (1813,-4,-47,81,106),(1841,-7,-44,64,81),
+                      (1857,-8,-45,35,47),(1861,-8,-44,12,16)],"head",.93,36)
+    skin_surface("Penteado",*batches["Castanho"],"Castanho")
     for s in (-1,1):
-        head_detail("Mecha",(s*.068,-.026,1.77),(.021,.072,.059),hair)
         head_detail("Sobrancelha",(s*.034,-.151,1.735),(.023,.004,.003),hair)
 
 if VARIANT == "protagonista":

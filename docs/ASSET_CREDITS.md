@@ -74,3 +74,8 @@ Todos os arquivos abaixo são **CC0** (domínio público) do Poly Haven, baixado
 - Biblioteca Universal Animation Library 1 de Quaternius, CC0, em https://quaternius.com/packs/universalanimationlibrary.html . O GLB sem movimento de raiz foi obtido pelo espelho https://github.com/WaviestSun/atelier-packs/releases/tag/characters-1 . SHA-256 `69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997`. A licença está em `tools/personagem/fonte/ual/License.txt`.
 - Galhos de abeto derivados de https://polyhaven.com/a/fir_tree_01 , CC0. O atlas original utilizado está em `assets/environment/agulhas.png` e o recorte em `ramo_abeto.png`.
 - Modelos de cama, fachadas, samambaias e margem do lago gerados para o projeto por scripts em `tools/ambiente/`.
+
+## Conjunto de patrulha da protagonista
+
+- Polo_Patrulha.png deriva da polo CC0 de Namuhekam via Polo_Verde.png. Autoria e licença no cabeçalho de `tools/personagem/fonte/vestuario/polo/namuhekam_male_polo_shirt.mhclo`.
+- Colete, mochila, ferragens, identificação vetorial, rádio, cinto e penteado são geometria original do projeto em `patrol_kit()`. A inscrição POLICE usa traços próprios. Não há fontes, marcas ou modelos externos novos.
