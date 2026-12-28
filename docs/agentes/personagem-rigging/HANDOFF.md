@@ -36,3 +36,9 @@
 - **Contrato de nós do jogador em `scripts/player.gd`:** `$Visual`, `$Visual/Head`, `$Visual/LeftArm`, `$Visual/RightArm`, `$Visual/LeftLeg`, `$Visual/RightLeg`, `$Visual/RightArm/Weapon`, `$Visual/RightArm/Weapon/MuzzleFlash`, `$Visual/RightArm/Weapon/MuzzleLight` e `$AnimationPlayer`.
 - **Referência para o futuro (NPCs/infectados):** `infected.gd` usa `Visual/Torso`, `Visual/Head/EyeLeft`, `Visual/Head/EyeRight` nas variantes e `visual.scale` para porte; `actor.gd` usa `Visual/Body`, `Visual/Vest`, `Head`, braços e pernas. Não alterar sem necessidade.
 - **Escopo compartilhado:** `player.gd` também é editado por `godot-prototipo`; mexer só no necessário para rig/animação e avisar no handoff. Não editar UI, `game_state.gd` ou cenas de mundo.
+
+## Atualização de 2026-12-28
+
+A pose sentada do paciente foi ajustada em `Actor.tscn` e `actor.gd`. O teste geométrico está em `tests/pose_paciente.gd`. A execução gráfica abriu com ANGLE, sem inspeção manual da pose. A substituição dos modelos e a integração de animações continuam pendentes.
+
+Próximo passo da frente é verificar a origem e licença dos modelos e bibliotecas locais e testar a compatibilidade dos esqueletos em cópia isolada antes de integrar.

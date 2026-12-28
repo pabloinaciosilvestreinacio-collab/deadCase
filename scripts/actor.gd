@@ -34,11 +34,13 @@ func _ready() -> void:
 		var tag := visual.get_node_or_null("NameTag") as Node3D
 		if tag != null:
 			tag.visible = false
-		# Pose sentada/encostada ferido na maca/cama
-		visual.position = Vector3(0, -0.34, 0.12)
-		visual.rotation = Vector3(deg_to_rad(18.0), 0, deg_to_rad(10.0))
-		left_leg.rotation.x = deg_to_rad(-82.0)
-		right_leg.rotation.x = deg_to_rad(-76.0)
+		# A maca está centrada na origem do ator, com topo a 0,82 m.
+		# Posiciona o quadril na borda e deixa os pés fora da maca.
+		visual.position = Vector3(0, -0.05, -0.56)
+		left_leg.rotation.x = deg_to_rad(85.0)
+		right_leg.rotation.x = deg_to_rad(85.0)
+		left_leg.get_node("Knee").rotation.x = deg_to_rad(-85.0)
+		right_leg.get_node("Knee").rotation.x = deg_to_rad(-85.0)
 		left_arm.rotation = Vector3(deg_to_rad(-32.0), 0, deg_to_rad(-18.0))
 		right_arm.rotation = Vector3(deg_to_rad(-44.0), 0, deg_to_rad(25.0))
 	GameState.dialogue_choice_made.connect(_on_dialogue_choice)

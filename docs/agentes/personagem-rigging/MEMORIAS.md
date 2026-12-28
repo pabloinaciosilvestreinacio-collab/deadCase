@@ -20,3 +20,8 @@
 - Um commit por etapa coerente (ex.: importar modelo; montar rig; animações; integração).
 - Registrar licença/origem dos assets usados em `docs/ASSET_CREDITS.md`.
 - Trabalhar na branch `frente/personagem-rigging`; integração em `main` é da `coordenacao`.
+
+## 2026-12-28 — Pose do paciente
+
+- A maca de referência tem topo a 0,82 m. A pose sentada usa o quadril na borda e joelhos articulados para evitar inclinar o corpo inteiro.
+- Testar poses com os limites reais da superfície e verificar a silhueta em gameplay.

@@ -52,3 +52,8 @@ Substituir o personagem primitivo do jogador por um personagem 3D com rig humano
 - **Entregue:** <o que foi feito>
 - **Commits/links:** <commits ou referências>
 - **Aprendizados duráveis:** <link para MEMORIAS.md ou "nenhum">
+
+## Atualização de 2026-12-28
+
+- Pose do paciente ajustada na borda da maca com joelhos articulados. Teste geométrico em `tests/pose_paciente.gd` passou no Godot 4.8.
+- Execução gráfica de 180 frames sem erros de script. A inspeção visual e a substituição dos modelos continuam pendentes.
