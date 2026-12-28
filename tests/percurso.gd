@@ -1,0 +1,172 @@
+extends SceneTree
+
+var player: CharacterBody3D
+var pivot: Node3D
+var world: Node
+var state: Node
+var ui: Node
+var failed := false
+var alternate := OS.get_cmdline_user_args().has("alternativo")
+var prefix := ""
+
+func capture(label: String) -> void:
+	if prefix.is_empty() or failed:
+		return
+	RenderingServer.render_loop_enabled = true
+	await RenderingServer.frame_post_draw
+	if root.get_texture().get_image().save_png(prefix+label+".png") != OK:
+		fail("captura "+label)
+	RenderingServer.render_loop_enabled = false
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func ticks(count: int) -> void:
+	for i in range(count):
+		await physics_frame
+
+func fail(reason: String) -> void:
+	if not failed:
+		print("FALHA ", reason, " posição ", player.position, " vida ", player.get("health"))
+		failed = true
+		quit(1)
+
+func walk(x: float, z: float) -> void:
+	if failed:
+		return
+	var target := Vector2(x,z)
+	Input.action_press("move_forward")
+	var reached := false
+	for i in range(560):
+		var diff := target - Vector2(player.position.x,player.position.z)
+		if diff.length() < .26:
+			reached = true
+			break
+		pivot.global_rotation = Vector3(0,atan2(-diff.x,-diff.y),0)
+		await physics_frame
+	Input.action_release("move_forward")
+	if not reached:
+		fail("caminho até "+str(target))
+	await ticks(9)
+
+func use(path: String, choice := "") -> void:
+	if failed:
+		return
+	var obj := world.get_node(path) as Node3D
+	var diff := obj.global_position-player.global_position
+	if Vector2(diff.x,diff.z).length() > 3.2:
+		fail("distância de "+path)
+		return
+	pivot.global_rotation = Vector3(0,atan2(-diff.x,-diff.z),0)
+	await ticks(3)
+	print(path," em ",player.position," vida ",player.get("health"))
+	# Exercita o objeto próximo sem depender da posição do cursor.
+	obj.call("interact",player)
+	if not choice.is_empty():
+		state.call("choose_dialogue",choice)
+	if path.begins_with("Document"):
+		ui.call("_close_modal")
+	await ticks(32 if "Door_" in path or "Pickup" in path else 4)
+
+func _run() -> void:
+	var scene := load("res://scenes/Main.tscn").instantiate() as Node3D
+	root.add_child(scene)
+	current_scene = scene
+	ui = scene.get_node("GameUI")
+	ui.call("_begin_mission")
+	if DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().size() > 0 and OS.get_cmdline_user_args()[0] != "alternativo":
+		prefix = OS.get_cmdline_user_args()[0]
+		RenderingServer.render_loop_enabled = false
+	world = scene.get_node("Cabana07")
+	player = scene.get_node("Player")
+	state = root.get_node("GameState")
+	pivot = player.get_node("CameraPivot")
+	await ticks(4)
+	await walk(0,22)
+	await use("Door_Reception")
+	await walk(0,18.9)
+	await capture("entrada")
+	await use("Employee","calm" if alternate else "incident")
+	if alternate:
+		await use("ReceptionRadioDistraction")
+	await walk(-1.7,18)
+	await use("Document_D01")
+	await walk(3.4,18)
+	await walk(3.5,15)
+	await use("Document_D04")
+	await walk(3.4,18)
+	await walk(0,18.8)
+	await walk(0,24)
+	await walk(-12.6,24)
+	await walk(-12.6,7.3)
+	await walk(-20,7.3)
+	await use("Door_Cabana07")
+	await walk(-20,3.5)
+	await walk(-21.6,3.4)
+	await use("Document_D02")
+	await capture("cabana")
+	await walk(-20,3.5)
+	await walk(-20,7.55)
+	Input.action_press("run")
+	await walk(-14,7.55)
+	await walk(-11.8,5.8)
+	await walk(12,5.8)
+	await walk(14,7.55)
+	Input.action_release("run")
+	await walk(18,7.5)
+	await use("Door_Storage")
+	await walk(18,1.02)
+	for item in [["Pistol",18.2],["Bandage",17.18],["Medkit",16.16],["Ammo",19.22],["Fuse",20.24]]:
+		await walk(item[1],.99)
+		await use(item[0]+"Pickup")
+		await use(item[0]+"Pickup")
+		if item[0] == "Bandage":
+			player.call("_use_medical_item")
+	await capture("deposito")
+	await walk(18,.99)
+	await walk(18,7.65)
+	await walk(11.9,7.65)
+	await walk(11.9,5.5)
+	await walk(10,-10)
+	await walk(20,-11.8)
+	await use("Door_Infirmary")
+	await walk(20,-16.5)
+	await walk(22.7,-16.5)
+	await use("Document_D03")
+	await walk(19,-18)
+	await use("InjuredSurvivor","abandon" if alternate else "help")
+	await capture("enfermaria")
+	Input.action_press("run")
+	await walk(18.6,-21.6)
+	await use("Document_D05")
+	await walk(19,-18)
+	await walk(20,-16)
+	await walk(20,-11.8)
+	await walk(9,-11.8)
+	Input.action_release("run")
+	await walk(9,-21.9)
+	await walk(0,-21.9)
+	await use("ArchitectureFixes/Door_GeneratorRoom")
+	await walk(0,-27)
+	await walk(5.2,-28.2)
+	await use("Document_D06")
+	await walk(5.2,-26.5)
+	await walk(2.2,-26.5)
+	await walk(2.2,-27.15)
+	if alternate:
+		await use("GeneratorInteractable","main_aux")
+		if state.get("generator_restored"):
+			fail("gerador após erro")
+	await use("GeneratorInteractable","aux_main")
+	await capture("gerador")
+	await walk(0,-27)
+	await walk(0,-21.5)
+	await walk(-11,-21.5)
+	await walk(-22,-27)
+	await use("ExtractionPoint")
+	await capture("extracao")
+	if not failed:
+		print("Documentos ",state.get("documents").size()," resgate ",state.get("survivor_rescued")," extração ",state.get("mission_complete"))
+		var choice_ok: bool = state.get("survivor_abandoned" if alternate else "survivor_rescued")
+		var supplies_ok: bool = state.call("has_item","medkit") == alternate and not state.call("has_item","fuse")
+		quit(0 if state.get("mission_complete") and choice_ok and supplies_ok and state.get("documents").size() == 6 else 1)

@@ -94,3 +94,5 @@ Itens 10 e 11 parciais. [Sinalização, cais, estado de visita e minimapa](ARQUI
 ### Depósito · após 404a9a7
 
 Itens 15–18 parciais. [Abertura, animação e coleta em cinco gavetas](DEPOSITO.md). Recusa com inventário cheio preservou o item. Estado em memória durante a partida. Roteiro manual atualizado. Permanecem pendentes os demais móveis, revisão de colisões em ângulos oblíquos, transições e representação das armas virtuais.
+
+Itens 3, 4 e 12 · [Percurso contínuo](PERCURSO.md) com dois desfechos simulados e seis capturas. Oclusão na Cabana 07 pendente. Duração humana em aberto.
