@@ -57,6 +57,8 @@ var _step_noise_timer: float = 0.0
 @onready var visual: Node3D = $Visual
 @onready var human_visual: Node3D = $HumanVisual
 var human_anim: AnimationPlayer
+var grip_mesh: MeshInstance3D
+var grip_index := -1
 @onready var head_node: Node3D = $Visual/Head
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var pitch_pivot: Node3D = $CameraPivot/PitchPivot
@@ -95,10 +97,34 @@ func _ready() -> void:
 	for mesh in visual.find_children("*", "MeshInstance3D", true, false):
 		if not weapon_visual.is_ancestor_of(mesh):
 			mesh.visible = false
+	for part in human_visual.find_children("*", "MeshInstance3D", true, false):
+		var mesh := part as MeshInstance3D
+		var index := mesh.find_blend_shape_by_name("Empunhadura")
+		if index >= 0:
+			grip_mesh = mesh
+			grip_index = index
+			break
+	var skeleton := human_visual.find_child("Skeleton3D", true, false) as Skeleton3D
+	if skeleton:
+		var wrist := skeleton.find_bone("wrist.R")
+		if wrist >= 0:
+			skeleton.skeleton_updated.connect(_align_weapon_visual.bind(skeleton, wrist))
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	GameState.inventory_changed.connect(_on_inventory_changed)
 	_on_inventory_changed(GameState.inventory)
 	_emit_status()
+
+
+# O nó original mantém os efeitos e a visibilidade do inventário.
+# Apenas o desenho acompanha a mão. O disparo continua vindo da câmera.
+func _align_weapon_visual(skeleton: Skeleton3D, wrist: int) -> void:
+	if not weapon_visual.visible:
+		return
+	var palm := skeleton.global_transform * skeleton.get_bone_global_pose(wrist)
+	var forward := palm.basis.y.normalized()
+	var direction := -camera.global_basis.z if aiming else (forward + Vector3.DOWN * 0.4).normalized()
+	var up := global_basis.x if absf(direction.y) > 0.98 else Vector3.UP
+	weapon_visual.global_transform = Transform3D(Basis.looking_at(direction, up), palm.origin + forward * 0.085)
 
 
 func _build_animations() -> void:
@@ -442,6 +468,9 @@ func _physics_process(delta: float) -> void:
 
 func _animate_player(delta: float, horiz_speed: float, is_running: bool) -> void:
 	animation_clock += delta
+	if grip_mesh:
+		var curl := grip_mesh.get_blend_shape_value(grip_index)
+		grip_mesh.set_blend_shape_value(grip_index, move_toward(curl, 1.0 if aiming else 0.0, delta * 7.0))
 	if human_anim:
 		var clip := "ual_idle"
 		if dead:

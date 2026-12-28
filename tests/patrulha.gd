@@ -26,7 +26,7 @@ func _run() -> void:
 			"agachada":
 				Input.action_press("crouch")
 			"mira":
-				root.get_node("GameState").set("has_weapon", true)
+				root.get_node("GameState").call("add_item", "pistol", "Pistola", "weapon")
 				Input.action_press("aim")
 		RenderingServer.render_loop_enabled = false
 		for tick in range(24):
@@ -46,4 +46,17 @@ func _run() -> void:
 		if anim.current_animation != states[pose] or root.get_texture().get_image().save_png(prefix + pose + ".png") != OK:
 			quit(1)
 			return
-	quit()
+	var skeleton := player.get_node("HumanVisual").find_child("Skeleton3D", true, false) as Skeleton3D
+	var wrist := skeleton.get_bone_global_pose(skeleton.find_bone("wrist.R"))
+	var pistol := player.get_node("Visual/RightArm/Weapon") as Node3D
+	var distance := skeleton.to_global(wrist.origin).distance_to(pistol.global_position)
+	print("Mira, distância punho-arma ", distance, " alinhamento ", pistol.global_basis.z.dot(tps.global_basis.z))
+	if not pistol.is_visible_in_tree() or distance > 0.11 or pistol.global_basis.z.dot(tps.global_basis.z) < 0.99:
+		quit(1)
+		return
+	scene.get_node("GameUI").visible = false
+	camera.global_position = player.global_position + Vector3(1.2, 1.58, -.52)
+	camera.look_at(player.global_position + Vector3(0,1.5,-.28))
+	camera.make_current()
+	await RenderingServer.frame_post_draw
+	quit(root.get_texture().get_image().save_png(prefix + "perfil.png"))

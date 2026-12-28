@@ -273,6 +273,8 @@ def add_garment(folder, name, texture, mat):
     if facial:
         for i,(indices,bary) in enumerate(mappings):
             coords[i] = offsets[i] + sum((positions[k]*w for k,w in zip(indices,bary)), Vector())
+            if name == "Sobrancelha":
+                coords[i].z = 1.738 + (coords[i].z-1.738)*.75
             if name == "Rabo":
                 # Encurtar o rabo de cavalo e afastá-lo das alças.
                 pt = coords[i]
@@ -452,6 +454,9 @@ def patrol_kit():
                          (1616,s*121,side*70,25,23),(1634,s*120,0,23,25)])
         pad("Nylon",s*74,-184,1235,57,13,59)
         pad("Fita",s*74,-199,1260,58,5,18)
+        pad("Vivo",s*74,-205,1258,5,2,5)
+        for edge in (-1,1):
+            pad("Fita",s*74+edge*49,-197,1211,1.6,2,31)
     # Rádio analógico, grade e antena.
     pad("Fita",-131,-181,1412,38,24,62)
     pad("Fita",-152,-176,1516,5,5,54)
@@ -502,11 +507,29 @@ def patrol_kit():
     for name,(verts,faces,groups) in batches.items():
         mesh = skin_surface(name,verts,faces,groups,name).data
         if name in ("Cordura", "Nylon"):
-            tint = mesh.color_attributes.new(name="Desgaste", type="BYTE_COLOR", domain="POINT")
-            for v in mesh.vertices:
-                x,y,z = v.co
-                fade = .82 + .09*math.sin(87*x+47*z) + .08*math.cos(139*y-79*z)
-                tint.data[v.index].color = (fade,fade,fade,1)
+            # Projeção por face para manter o tamanho da trama em todas as peças.
+            uv = mesh.uv_layers.new(name="Sarja")
+            for face in mesh.polygons:
+                axis = max(range(3), key=lambda j: abs(face.normal[j]))
+                for loop in face.loop_indices:
+                    v = mesh.vertices[mesh.loops[loop].vertex_index].co
+                    uv.data[loop].uv = (v[1 if axis == 0 else 0]*3, v[1 if axis == 2 else 2]*3)
+            mat = materials[name]
+            nodes = mat.node_tree.nodes
+            links = mat.node_tree.links
+            bsdf = nodes.get("Principled BSDF")
+            for file in ("Sarja" if name == "Nylon" else "Lona", "Sarja_N"):
+                tex = nodes.new("ShaderNodeTexImage")
+                tex.image = bpy.data.images.load(str(PATROL / (file + ".png")), check_existing=True)
+                tex.image.pack()
+                if file != "Sarja_N":
+                    links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+                else:
+                    tex.image.colorspace_settings.name = "Non-Color"
+                    normal = nodes.new("ShaderNodeNormalMap")
+                    normal.inputs["Strength"].default_value = .67
+                    links.new(tex.outputs["Color"], normal.inputs["Color"])
+                    links.new(normal.outputs["Normal"], bsdf.inputs["Normal"])
     for v in bpy.data.objects["Pele"].data.vertices:
         x,y,z = v.co
         # Curvatura progressiva nas falanges, sem mover o punho.
@@ -514,6 +537,34 @@ def patrol_kit():
             bend = min(1,(1.14-z)/.085)**2
             v.co.x -= math.copysign(.032*bend,x)
             v.co.z += .012*bend
+
+    # Flexão no espaço da mão para não alterar o rig nem as outras animações.
+    body = bpy.data.objects["Pele"]
+    body.shape_key_add(name="Basis")
+    grip = body.shape_key_add(name="Empunhadura")
+    for side,goal,sign in [(".R",(.12,-.9,.05),1),(".L",(-.45,-.9,.08),-1)]:
+        wrist = arm_data.bones["wrist"+side]
+        rest = wrist.head_local
+        rotation = (wrist.tail_local-rest).rotation_difference(Vector(goal))
+        for vertex in body.data.vertices:
+            if not any(g.group == body.vertex_groups[wrist.name].index and g.weight > .5 for g in vertex.groups):
+                continue
+            x,y,z = rotation @ (vertex.co-rest)
+            reach = -y
+            strength = min(1., max(0., (reach-.028)/.074))
+            if strength == 0:
+                continue
+            # O polegar permanece no lado oposto aos outros dedos.
+            thumb = (sign*x > .004 and z > .025) if sign == 1 else (x < -.033 and z > .025)
+            if thumb:
+                z -= .044*strength
+            else:
+                arc = max(0., reach-.101)
+                angle = min(math.pi*.86, arc/.024)
+                y += arc - .024*math.sin(angle)
+                x += sign*(.024*(1-math.cos(angle)) - .008*strength)
+                z -= .046*strength
+            grip.data[vertex.index].co = rest + rotation.inverted() @ Vector((x,y,z))
 
 if VARIANT == "protagonista":
     patrol_kit()
@@ -601,10 +652,27 @@ for clip, poses in {
     action = bpy.data.actions.new(clip)
     action.use_fake_user = True
     arm.animation_data.action = action
+    if clip == "aim" and VARIANT == "protagonista":
+        poses = [(0,0,0), (12,0,.012), (24,0,0)]
     for frame, swing, twist in poses:
         rotate_world("spine01", (0, 0, 1), twist, frame+1)
         rotate_world("head", (0, 0, 1), -twist*.35, frame+1)
         for side, sign in ((".L", 1), (".R", -1)):
+            if clip == "aim" and VARIANT == "protagonista":
+                # Posições relativas ao ombro, com cotovelos levemente flexionados.
+                targets = ((.015,-.23,-.06),(.065,-.23,.10),(.12,-.9,.05)) if sign < 0 else (
+                           (-.09,-.21,-.10),(-.16,-.20,.116),(-.45,-.9,.08))
+                parent_q = Quaternion((0,0,1),twist)
+                for part, target in zip(("upperarm01","lowerarm01","wrist"),targets):
+                    bone = arm_data.bones[part+side]
+                    basis = bone.matrix_local.to_quaternion()
+                    delta = (bone.tail_local-bone.head_local).rotation_difference(Vector(target))
+                    pb = arm.pose.bones[part+side]
+                    pb.rotation_mode = "QUATERNION"
+                    pb.rotation_quaternion = basis.inverted() @ parent_q.inverted() @ delta @ basis
+                    pb.keyframe_insert(data_path="rotation_quaternion", frame=frame+1)
+                    parent_q = delta
+                continue
             pb = arm.pose.bones["upperarm01"+side]
             basis = arm_data.bones["upperarm01"+side].matrix_local.to_3x3().to_quaternion()
             q = Quaternion((1, 0, 0), swing if sign < 0 else swing*.45) @ Quaternion((0, 1, 0), sign*.65)

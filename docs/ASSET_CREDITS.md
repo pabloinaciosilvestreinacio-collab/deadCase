@@ -86,3 +86,5 @@ Todos os arquivos abaixo são **CC0** (domínio público) do Poly Haven, baixado
 - [MakeHuman System Assets](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html), pacote CC0, SHA-256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107. Ponytail01, eyebrow001, low-poly eyes e brown_eye. Texturas de cabelo e olhos reduzidas para 1024 e 512, olhos dessaturados. Cabelo encurtado e remontado pelos pesos do arquivo mhclo.
 - MargaretToigo, toigo_light_skin_female_freckles, [Skins 01](https://static.makehumancommunity.org/assets/assetpacks/skins01.html), CC0, SHA-256 do pacote 7495ab99287053bd19ff1636114e64b608994d9f7437fea6cc75ea387f96dba9. Sardas.jpg reduzido para 2048 e Relevo.png derivado do gradiente de luminância a 1024. O relevo é uma aproximação artística.
 - A descrição da referência TurboSquid 1235378 orientou a avaliação de proporções. Nenhum arquivo do modelo foi usado.
+
+Sarja, lona e normal de tecido são texturas autorais de 512 px geradas por `tools/personagem/tecido_patrulha.py`. A forma de empunhadura e a pose bimanual foram criadas no gerador do projeto.
