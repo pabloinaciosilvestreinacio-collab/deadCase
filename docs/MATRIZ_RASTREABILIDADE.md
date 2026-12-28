@@ -73,3 +73,7 @@ Atualizar em cada checkpoint. Evidências automáticas cobrem somente as ações
 ### Arquitetura e interiores · base f885f3d
 
 Itens 3, 5, 8 e 14 em revisão. [Oito capturas e teste de entrada](ARQUITETURA_RESORT.md). Passagem física a partir da chegada e 31 verificações gráficas concluídas. Sacada decorativa e percurso completo ainda pendente. Itens 6 e 7 continuam em revisão separada.
+
+### Rede elétrica · após 461d96e
+
+Itens 3, 8 e 14. [Mesmo painel nas duas condições](ARQUITETURA_RESORT.md#retorno-da-energia), comando e tempos registrados. tests/energia.gd validou erro, acerto e reinício em headless e GL. Falta aferir hardware real.

@@ -1,5 +1,6 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
+[ext_resource type="Script" path="res://scripts/luzes_resort.gd" id="power"]
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/madeira.obj" id="wood"]
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/acabamento.obj" id="trim"]
 [ext_resource type="ArrayMesh" path="res://assets/environment/fachadas/vidro.obj" id="glass"]
@@ -70,6 +71,7 @@ roughness = 0.72
 albedo_texture = ExtResource("woodtex")
 
 [node name="Fachadas" type="Node3D"]
+script = ExtResource("power")
 [node name="Revestimento" type="MeshInstance3D" parent="."]
 mesh = ExtResource("wood")
 material_override = SubResource("woodmat")

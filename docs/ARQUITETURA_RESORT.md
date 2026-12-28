@@ -19,3 +19,13 @@ godot --headless --import
 godot --headless --fixed-fps 60 --script tests/entrada.gd
 godot --audio-driver Dummy --resolution 960x540 --script tests/arquitetura.gd -- /tmp/resort-
 ```
+
+## Retorno da energia
+
+| Reserva | Rede após o painel |
+| --- | --- |
+| ![Reserva](evidencias/arquitetura/reserva.png) | ![Rede](evidencias/arquitetura/rede.png) |
+
+O sinal existente do gerador controla nove luzes locais e a emissão das luminárias. O teste verifica sequência incorreta, sequência correta, transição e reinício. O painel passou de 0,74 a 3,20 de energia. A névoa convencional de Main foi preservada conforme a [matriz de renderizadores Godot](https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html).
+
+`godot --audio-driver Dummy --fixed-fps 30 --resolution 960x540 --script tests/energia.gd -- /tmp/energia-` na nuvem, GL Compatibility e llvmpipe. Após três quadros de aquecimento por condição, oito intervalos de quadro deram médias de 185,625 ms em reserva e 200,875 ms em rede. Foram 205 chamadas de desenho em ambos. A amostra curta em software não isola o custo da luz nem mede o PC alvo. As oito imagens anteriores registram a fase de construção antes da transição.

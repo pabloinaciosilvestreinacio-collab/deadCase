@@ -252,6 +252,7 @@ func reset_for_new_run() -> void:
 	objective_text = "Entre na recepção e fale com o funcionário."
 	has_weapon = false
 	generator_restored = false
+	generator_changed.emit(false)
 	generator_fuse_installed = false
 	employee_spoken = false
 	cabin_file_found = false
