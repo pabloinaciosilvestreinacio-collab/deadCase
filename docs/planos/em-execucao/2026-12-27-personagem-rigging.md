@@ -57,3 +57,8 @@ Substituir o personagem primitivo do jogador por um personagem 3D com rig humano
 
 - Pose do paciente ajustada na borda da maca com joelhos articulados. Teste geométrico em `tests/pose_paciente.gd` passou no Godot 4.8.
 - Execução gráfica de 180 frames sem erros de script. A inspeção visual e a substituição dos modelos continuam pendentes.
+
+### Revisão em nuvem de 28/12/2026
+
+- [x] Produzir primeira versão de patrulha na branch isolada, testar a missão e comparar as três vistas no [relatório](../../REVISAO_PATRULHA.md).
+- [ ] Refinar rosto, mãos, materiais e contato do equipamento em movimento antes de replicar a outros personagens.
