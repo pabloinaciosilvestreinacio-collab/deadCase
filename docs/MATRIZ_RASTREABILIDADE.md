@@ -59,3 +59,13 @@ Atualizar em cada checkpoint. Evidências automáticas cobrem somente as ações
 - 5. Recepção A-frame com cobertura escura próxima ao chão, madeira natural, vidraça, varanda elevada, escada, guarda-corpo e sacada. Em teste no gerador de fachadas.
 - 5. Cabana 07, enfermaria e gerador com troncos, vigas e telhados de duas águas, diferenciados por função. Preservar escala, espaços transitáveis e instalações canadenses de 2003. Conferir placas e infraestrutura elétrica. Primeira passagem em revisão.
 - 3 e 8. Manter portas, interiores e percurso. Testar entrada a partir do ponto de chegada e capturar dentro e fora em Main. As descrições das duas referências do usuário foram usadas sem incorporar imagens à Bíblia.
+
+### Ampliação de escopo · 28/12/2026 às 20h01 de Fortaleza
+
+| Trabalho | Estado | Critério de aceite |
+| --- | --- | --- |
+| 10. Sinalização física | Pendente | Placas de madeira em postes com travessa, escora e cordas. Nomes em inglês no mundo e UI localizada. Conferir legibilidade em TPS nas entradas e bifurcações, além de setas apontando para a rota real. |
+| 11. Geografia original e mapa | Pendente | Clareira central, cabanas distribuídas organicamente, margem, cais, floresta densa e trilhas curvas conectadas. Conferir minimapa e geometria de recepção, enfermaria, gerador, Cabana 07, depósito, corredor de serviço, cabanas, lago, trilhas e extração. Visitas, bloqueios e pistas devem refletir descobertas sem revelar soluções. Não reproduzir Birdie Maps. |
+| 12. Primeira exploração sem guia de pelo menos 60 minutos | Não medida | Planejar ritmo por setor, explorar pistas, puzzles, tensão, combate moderado e retornos com mudanças. Registrar tempo ativo em sessão humana inédita sem guia, descontando pausas. Não validar por simulação nem prolongar com espera ou deslocamento vazio. |
+| 13. Investigação e quebra-cabeças | Pendente | Pesquisar padrões sem copiar. Protótipos dedutíveis para registros da recepção, armário por ficha e etiqueta, peças e painel abstrato do gerador, pistas AMSC, retorno por corredor/cais e múltiplas pistas na Cabana 07. Preservar a mecânica do gerador e o cânone. Verificar estados persistentes, feedback, erros, acertos, repetição e ausência de bloqueios irreversíveis. |
+| 14. Atmosfera e desempenho | Parcial | Contraste quente/frio, névoa por profundidade ou altura, floresta e lago legíveis, luzes práticas com transição ao ligar o gerador, sombras seletivas. Comparar capturas e custos nas condições reais da fase. GL Compatibility, sem névoa volumétrica de Forward+, alvo de 4 GB. |
