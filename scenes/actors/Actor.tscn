@@ -146,14 +146,17 @@ position = Vector3(0, -0.22, 0)
 mesh = SubResource("Mesh_Limb")
 material_override = SubResource("Mat_Pants")
 
-[node name="Shin" type="MeshInstance3D" parent="Visual/LeftLeg"]
-position = Vector3(0, -0.54, 0)
-scale = Vector3(0.88, 0.92, 0.88)
+[node name="Knee" type="Node3D" parent="Visual/LeftLeg"]
+position = Vector3(0, -0.40, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Visual/LeftLeg/Knee"]
+position = Vector3(0, -0.16, 0)
+scale = Vector3(0.88, 0.84, 0.88)
 mesh = SubResource("Mesh_Limb")
 material_override = SubResource("Mat_Pants")
 
-[node name="Shoe" type="MeshInstance3D" parent="Visual/LeftLeg"]
-position = Vector3(0, -0.74, -0.04)
+[node name="Shoe" type="MeshInstance3D" parent="Visual/LeftLeg/Knee"]
+position = Vector3(0, -0.36, -0.04)
 mesh = SubResource("Mesh_Shoe")
 material_override = SubResource("Mat_Apron")
 
@@ -165,13 +168,16 @@ position = Vector3(0, -0.22, 0)
 mesh = SubResource("Mesh_Limb")
 material_override = SubResource("Mat_Pants")
 
-[node name="Shin" type="MeshInstance3D" parent="Visual/RightLeg"]
-position = Vector3(0, -0.54, 0)
-scale = Vector3(0.88, 0.92, 0.88)
+[node name="Knee" type="Node3D" parent="Visual/RightLeg"]
+position = Vector3(0, -0.40, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Visual/RightLeg/Knee"]
+position = Vector3(0, -0.16, 0)
+scale = Vector3(0.88, 0.84, 0.88)
 mesh = SubResource("Mesh_Limb")
 material_override = SubResource("Mat_Pants")
 
-[node name="Shoe" type="MeshInstance3D" parent="Visual/RightLeg"]
-position = Vector3(0, -0.74, -0.04)
+[node name="Shoe" type="MeshInstance3D" parent="Visual/RightLeg/Knee"]
+position = Vector3(0, -0.36, -0.04)
 mesh = SubResource("Mesh_Shoe")
 material_override = SubResource("Mat_Apron")

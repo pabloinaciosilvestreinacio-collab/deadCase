@@ -26,19 +26,31 @@ func _ready() -> void:
 		patient_mat.albedo_color = Color(0.68, 0.65, 0.60, 1)
 		patient_mat.roughness = 0.94
 		body_mesh.material_override = patient_mat
+		vest_mesh.visible = false
 		var bandage_mat := StandardMaterial3D.new()
-		bandage_mat.albedo_color = Color(0.55, 0.12, 0.10, 1)
-		bandage_mat.roughness = 0.85
-		vest_mesh.material_override = bandage_mat
-		vest_mesh.scale = Vector3(1.02, 0.45, 1.02)
+		bandage_mat.albedo_color = Color(0.64, 0.59, 0.50, 1)
+		bandage_mat.roughness = 0.95
+		var wrap := CylinderMesh.new()
+		wrap.top_radius = 0.083
+		wrap.bottom_radius = 0.083
+		wrap.height = 0.14
+		wrap.radial_segments = 16
+		var bandage := MeshInstance3D.new()
+		bandage.name = "Bandage"
+		bandage.mesh = wrap
+		bandage.material_override = bandage_mat
+		bandage.position = Vector3(0, -0.30, 0)
+		right_arm.add_child(bandage)
 		var tag := visual.get_node_or_null("NameTag") as Node3D
 		if tag != null:
 			tag.visible = false
-		# Pose sentada/encostada ferido na maca/cama
-		visual.position = Vector3(0, -0.34, 0.12)
-		visual.rotation = Vector3(deg_to_rad(18.0), 0, deg_to_rad(10.0))
-		left_leg.rotation.x = deg_to_rad(-82.0)
-		right_leg.rotation.x = deg_to_rad(-76.0)
+		# A maca está centrada na origem do ator, com topo a 0,82 m.
+		# Posiciona o quadril na borda e deixa os pés fora da maca.
+		visual.position = Vector3(0, -0.05, -0.56)
+		left_leg.rotation.x = deg_to_rad(85.0)
+		right_leg.rotation.x = deg_to_rad(85.0)
+		left_leg.get_node("Knee").rotation.x = deg_to_rad(-85.0)
+		right_leg.get_node("Knee").rotation.x = deg_to_rad(-85.0)
 		left_arm.rotation = Vector3(deg_to_rad(-32.0), 0, deg_to_rad(-18.0))
 		right_arm.rotation = Vector3(deg_to_rad(-44.0), 0, deg_to_rad(25.0))
 	GameState.dialogue_choice_made.connect(_on_dialogue_choice)
