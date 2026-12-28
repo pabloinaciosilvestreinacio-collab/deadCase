@@ -1,0 +1,7 @@
+# Referências de trabalho do elenco · 28/12/2026
+
+Pablo aprovou os exemplos abaixo como direção visual. A Bíblia original permanece intacta. As descrições recebidas orientam a revisão. As imagens da Library não foram incorporadas ao repositório.
+
+- **Protagonista**. TurboSquid Police Officer Man Character 1235378. Usar proporções humanas, expressão neutra, pescoço e ombros naturais, gola, costuras, bolsos, insígnia discreta e cinto funcional como critérios. A policial continua mulher, no Canadá em 2003. Apenas referência, sem aquisição ou cópia.
+- **Recepção**. [Recepcionista Mint](https://mint.gg/pt/modelos-3d-gratis/recepcionista) e [alternativa formal](https://mint.gg/free-3d-models/receptionist-character). Referência de mulher adulta, cabelo castanho pelos ombros, polo azul-marinho, crachá, calça escura, sapatos fechados e atitude educada com leve ansiedade. Conferir cânone do funcionário antes de aplicar qualquer alteração. Verificar a indicação CC0 no arquivo, topologia, pesos, rig, custo e compatibilidade do GLB antes de integrar. Pode ser uma malha estática.
+- **Infectado comum**. 3DExport Male Zombie 538874, anúncio pago, somente referência. Rosto marcado, olhar opaco, mãos reconhecíveis, roupa cotidiana marrom escura gasta e postura assimétrica. Buscar fonte redistribuível ou criar malha própria. Reservar silhuetas, comportamento e marcha distintos para stalker e brute.
