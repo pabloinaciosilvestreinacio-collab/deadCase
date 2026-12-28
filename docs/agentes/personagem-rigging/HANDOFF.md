@@ -42,3 +42,7 @@
 A pose sentada do paciente foi ajustada em `Actor.tscn` e `actor.gd`. O teste geométrico está em `tests/pose_paciente.gd`. A execução gráfica abriu com ANGLE, sem inspeção manual da pose. A substituição dos modelos e a integração de animações continuam pendentes.
 
 Próximo passo da frente é verificar a origem e licença dos modelos e bibliotecas locais e testar a compatibilidade dos esqueletos em cópia isolada antes de integrar.
+
+## Evidência gráfica de 2026-12-28
+
+A pose foi inspecionada na [captura da enfermaria](../../evidencias/paciente-pose.png). O personagem ainda usa geometria primitiva. A substituição do modelo continua pendente.
