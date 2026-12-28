@@ -60,3 +60,7 @@ Levar o protótipo atual do Dead Case a um estado mais estável, leve e apresent
 - **Entregue:** <o que foi feito>
 - **Commits/links:** <commits ou referências>
 - **Aprendizados duráveis:** <link para MEMORIAS.md ou "nenhum">
+
+## Auditoria de 2026-12-28
+
+A [matriz de rastreabilidade](../../MATRIZ_RASTREABILIDADE.md) registra o estado observado e os testes pendentes. A abertura gráfica e o teste headless não validam a missão completa.
