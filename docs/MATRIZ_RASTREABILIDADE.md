@@ -96,3 +96,6 @@ Itens 10 e 11 parciais. [Sinalização, cais, estado de visita e minimapa](ARQUI
 Itens 15–18 parciais. [Abertura, animação e coleta em cinco gavetas](DEPOSITO.md). Recusa com inventário cheio preservou o item. Estado em memória durante a partida. Roteiro manual atualizado. Permanecem pendentes os demais móveis, revisão de colisões em ângulos oblíquos, transições e representação das armas virtuais.
 
 Itens 3, 4 e 12 · [Percurso contínuo](PERCURSO.md) com dois desfechos simulados e seis capturas. Oclusão na Cabana 07 pendente. Duração humana em aberto.
+
+### Investigação após 3212708
+Item 13 parcial. Diário cruza D-01/D-04 e depois D-06. Conclusões opcionais em memória. [Segunda questão](evidencias/percurso/radio.png). Teste de interface com documentos injetados em ordem inversa em tests/registros.gd, headless e gráfico, incluindo erro, cancelamento, acerto e reinício. Os dois percursos seguem independentes dessas conclusões. Restam armário, painel ampliado, outras pistas e medição sem guia.

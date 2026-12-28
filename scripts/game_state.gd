@@ -158,7 +158,46 @@ func start_dialogue(actor_id: String, title: String, body: String, choices: Arra
 	dialogue_opened.emit(actor_id, title, body, choices)
 
 
+# Cruzamento opcional do diário. Cada conclusão dura até a próxima partida.
+var access_verified := false
+var radio_verified := false
+
+
+func review_records() -> void:
+	var ids := {}
+	for entry in documents:
+		ids[entry["id"]] = true
+	if current_dialogue_actor != "" or not ids.has("D-01") or not ids.has("D-04"):
+		return
+	if not access_verified:
+		start_dialogue("review_access", "D-01 / D-04 • Controle de hóspedes",
+			"Qual anotação corresponde à acomodação dos voluntários identificados por número?", [
+			{"id": "trail", "label": "17/10 • 21h40 — retirada da chave"},
+			{"id": "cabin", "label": "17/10 • 22h15 — acesso sem registro"},
+			{"id": "cancel", "label": "Rever documentos"}])
+	elif ids.has("D-06") and not radio_verified:
+		start_dialogue("review_radio", "D-04 / D-06 • Comunicações",
+			"Quanto tempo passou entre a chamada não identificada e o pedido de bloqueio anotado no controle de chaves?", [
+			{"id": "14", "label": "14 minutos"},
+			{"id": "4", "label": "4 minutos"},
+			{"id": "cancel", "label": "Rever documentos"}])
+
+
 func choose_dialogue(choice_id: String) -> void:
+	if current_dialogue_actor in ["review_access", "review_radio"]:
+		var first := current_dialogue_actor == "review_access"
+		close_dialogue()
+		if choice_id == "cancel":
+			return
+		if first and choice_id == "cabin":
+			access_verified = true
+			notify("Cabana 07 • Acesso sem registro às 22h15.")
+		elif not first and choice_id == "4":
+			radio_verified = true
+			notify("Chamada às 00h28. Pedido de bloqueio às 00h32.")
+		else:
+			notify("Confira a acomodação no D-01." if first else "Distinga a chamada do pedido da administração.")
+		return
 	if current_dialogue_actor == "generator_panel":
 		current_dialogue_actor = ""
 		dialogue_closed.emit()
@@ -249,6 +288,8 @@ func finish_mission() -> void:
 
 
 func reset_for_new_run() -> void:
+	access_verified = false
+	radio_verified = false
 	inventory.clear()
 	documents.clear()
 	visited_sectors.clear()

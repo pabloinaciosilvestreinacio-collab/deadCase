@@ -808,6 +808,16 @@ func _on_journal_changed(entries: Array) -> void:
 				journal_open_btn.show()
 			)
 		journal_list.add_child(b)
+	if found_map.has("D-01") and found_map.has("D-04"):
+		var review := _styled_button("Cruzar hóspedes e chaves", 260)
+		if GameState.access_verified:
+			review.text = "✓ Cabana 07 • 22h15"
+			review.disabled = true
+			if found_map.has("D-06"):
+				review.text = "✓ 22h15 • Rádio 00h28 → 00h32" if GameState.radio_verified else "Cruzar chaves e rádio"
+				review.disabled = GameState.radio_verified
+		review.pressed.connect(GameState.review_records)
+		journal_list.add_child(review)
 
 func _on_objective_changed(value: String) -> void:
 	if objective_label != null:

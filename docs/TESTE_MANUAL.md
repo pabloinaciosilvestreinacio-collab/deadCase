@@ -24,3 +24,6 @@
 - Documentos, inventário, diálogos, objetivos e extração respondem.
 
 O projeto foi validado estruturalmente por inspeção de referências e arquivos. A execução final do motor deve ser conferida no Godot instalado no PC, pois este ambiente não possui o executável Godot.
+
+### Cruzamento opcional no diário
+Recolha D-01 e D-04 em qualquer ordem. Abra o diário e selecione “Cruzar hóspedes e chaves”. Cancele, reabra, escolha a retirada da chave e confira a dica. Selecione o acesso sem registro. Reabra o diário após D-06 e compare a chamada com o controle de chaves. Tente 14 e depois 4 minutos. Confira o resumo ao reabrir e o desaparecimento dele numa nova partida. Verifique também a extração sem investigar.
