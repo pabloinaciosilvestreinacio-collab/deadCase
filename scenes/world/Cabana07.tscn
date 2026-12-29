@@ -1569,8 +1569,10 @@ shape = SubResource("BS_85_WarningSign_Board")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.000, 0.000, -9.000)
 move_speed = 2.0
 health = 85
+archetype = "tactical"
 
 [node name="Infected_Infirmary" parent="." instance=ExtResource("4_infected")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.000, 0.000, -24.000)
 move_speed = 1.6
 health = 120
+archetype = "patient"

@@ -51,21 +51,36 @@ var current_anim_name: String = "idle"
 var _last_sector: String = ""
 var _sector_timer: float = 0.0
 
+const PLAYER_CLIPS: Dictionary = {
+	"idle": ["ual1", "Idle", true],
+	"walk": ["ual1", "Walk", true],
+	"run": ["ual1", "Sprint", true],
+	"crouch_walk": ["ual1", "Crouch_Fwd", true],
+	"crouch_idle": ["ual1", "Crouch_Idle", true],
+	"aim": ["ual1", "Pistol_Aim_Neutral", true],
+	"shoot": ["ual1", "Pistol_Shoot", false],
+	"reload": ["ual1", "Pistol_Reload", false],
+	"jump": ["ual1", "Jump", true],
+	"melee_1": ["ual1", "Punch_Jab", false],
+	"melee_2": ["ual1", "Punch_Cross", false],
+	"melee_3": ["ual1", "Sword_Attack", false],
+	"dodge": ["ual1", "Roll", false],
+	"death": ["ual1", "Death01", false],
+	"hit": ["ual1", "Hit_Chest", false],
+}
+const SKELETON_PATH: String = "Visual/Model/Body/Armature/Skeleton3D"
+const WEAPON_ROOT: String = "Visual/Model/Body/Armature/Skeleton3D/HandR/Weapon"
+
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var visual: Node3D = $Visual
-@onready var head_node: Node3D = $Visual/Head
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var pitch_pivot: Node3D = $CameraPivot/PitchPivot
 @onready var spring_arm: SpringArm3D = $CameraPivot/PitchPivot/SpringArm3D
 @onready var camera: Camera3D = $CameraPivot/PitchPivot/SpringArm3D/Camera3D
 @onready var flashlight: SpotLight3D = $CameraPivot/PitchPivot/Flashlight
-@onready var weapon_visual: Node3D = $Visual/RightArm/Weapon
-@onready var muzzle_flash: MeshInstance3D = $Visual/RightArm/Weapon/MuzzleFlash
-@onready var muzzle_light: OmniLight3D = $Visual/RightArm/Weapon/MuzzleLight
-@onready var left_arm: Node3D = $Visual/LeftArm
-@onready var right_arm: Node3D = $Visual/RightArm
-@onready var left_leg: Node3D = $Visual/LeftLeg
-@onready var right_leg: Node3D = $Visual/RightLeg
+@onready var weapon_visual: Node3D = get_node_or_null(WEAPON_ROOT) as Node3D
+@onready var muzzle_flash: MeshInstance3D = get_node_or_null(WEAPON_ROOT + "/MuzzleFlash") as MeshInstance3D
+@onready var muzzle_light: OmniLight3D = get_node_or_null(WEAPON_ROOT + "/MuzzleLight") as OmniLight3D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 
 
@@ -90,150 +105,11 @@ func _ready() -> void:
 func _build_animations() -> void:
 	if anim_player == null:
 		return
-	var lib := AnimationLibrary.new()
-
-	# IDLE: respiração suave
-	var a_idle := Animation.new()
-	a_idle.length = 2.4
-	a_idle.loop_mode = Animation.LOOP_LINEAR
-	var t_pos := a_idle.add_track(Animation.TYPE_VALUE)
-	a_idle.track_set_path(t_pos, NodePath("Visual:position:y"))
-	a_idle.track_insert_key(t_pos, 0.0, 0.0)
-	a_idle.track_insert_key(t_pos, 1.2, 0.018)
-	a_idle.track_insert_key(t_pos, 2.4, 0.0)
-	var t_head := a_idle.add_track(Animation.TYPE_VALUE)
-	a_idle.track_set_path(t_head, NodePath("Visual/Head:rotation:x"))
-	a_idle.track_insert_key(t_head, 0.0, 0.0)
-	a_idle.track_insert_key(t_head, 1.2, 0.03)
-	a_idle.track_insert_key(t_head, 2.4, 0.0)
-	lib.add_animation(&"idle", a_idle)
-
-	# WALK: ciclo de passo natural
-	var a_walk := Animation.new()
-	a_walk.length = 0.88
-	a_walk.loop_mode = Animation.LOOP_LINEAR
-	_add_gait_tracks(a_walk, 0.50, 0.34, 0.035)
-	lib.add_animation(&"walk", a_walk)
-
-	# RUN: passada mais larga e inclinação para frente
-	var a_run := Animation.new()
-	a_run.length = 0.58
-	a_run.loop_mode = Animation.LOOP_LINEAR
-	_add_gait_tracks(a_run, 0.86, 0.62, 0.06)
-	var t_lean := a_run.add_track(Animation.TYPE_VALUE)
-	a_run.track_set_path(t_lean, NodePath("Visual:rotation:x"))
-	a_run.track_insert_key(t_lean, 0.0, -0.14)
-	a_run.track_insert_key(t_lean, 0.58, -0.14)
-	lib.add_animation(&"run", a_run)
-
-	# CROUCH WALK: postura baixa e cautelosa
-	var a_cwalk := Animation.new()
-	a_cwalk.length = 1.05
-	a_cwalk.loop_mode = Animation.LOOP_LINEAR
-	_add_gait_tracks(a_cwalk, 0.36, 0.22, 0.02)
-	var t_clean := a_cwalk.add_track(Animation.TYPE_VALUE)
-	a_cwalk.track_set_path(t_clean, NodePath("Visual:rotation:x"))
-	a_cwalk.track_insert_key(t_clean, 0.0, -0.22)
-	a_cwalk.track_insert_key(t_clean, 1.05, -0.22)
-	lib.add_animation(&"crouch_walk", a_cwalk)
-
-	# DEATH: queda dramática
-	var a_death := Animation.new()
-	a_death.length = 0.85
-	a_death.loop_mode = Animation.LOOP_NONE
-	var td_rot := a_death.add_track(Animation.TYPE_VALUE)
-	a_death.track_set_path(td_rot, NodePath("Visual:rotation:x"))
-	a_death.track_insert_key(td_rot, 0.0, 0.0)
-	a_death.track_insert_key(td_rot, 0.85, deg_to_rad(86.0))
-	var td_pos := a_death.add_track(Animation.TYPE_VALUE)
-	a_death.track_set_path(td_pos, NodePath("Visual:position:y"))
-	a_death.track_insert_key(td_pos, 0.0, 0.0)
-	a_death.track_insert_key(td_pos, 0.85, 0.14)
-	lib.add_animation(&"death", a_death)
-
-	# MELEE 1: Gancho/direto rápido de direita
-	var a_m1 := Animation.new()
-	a_m1.length = 0.42
-	a_m1.loop_mode = Animation.LOOP_NONE
-	_add_melee_track(a_m1, "Visual/RightArm:rotation:x", [0.0, 0.12, 0.24, 0.42], [0.0, -0.35, 1.55, 0.0])
-	_add_melee_track(a_m1, "Visual/RightArm:rotation:z", [0.0, 0.12, 0.24, 0.42], [0.0, 0.35, -0.25, 0.0])
-	_add_melee_track(a_m1, "Visual:rotation:y", [0.0, 0.12, 0.24, 0.42], [0.0, -0.32, 0.42, 0.0])
-	_add_melee_track(a_m1, "Visual:rotation:x", [0.0, 0.12, 0.24, 0.42], [0.0, 0.08, -0.18, 0.0])
-	lib.add_animation(&"melee_1", a_m1)
-
-	# MELEE 2: Cruzado de esquerda
-	var a_m2 := Animation.new()
-	a_m2.length = 0.46
-	a_m2.loop_mode = Animation.LOOP_NONE
-	_add_melee_track(a_m2, "Visual/LeftArm:rotation:x", [0.0, 0.13, 0.26, 0.46], [0.0, -0.35, 1.65, 0.0])
-	_add_melee_track(a_m2, "Visual/LeftArm:rotation:z", [0.0, 0.13, 0.26, 0.46], [0.0, -0.45, 0.30, 0.0])
-	_add_melee_track(a_m2, "Visual:rotation:y", [0.0, 0.13, 0.26, 0.46], [0.0, 0.38, -0.46, 0.0])
-	_add_melee_track(a_m2, "Visual:rotation:x", [0.0, 0.13, 0.26, 0.46], [0.0, 0.08, -0.20, 0.0])
-	lib.add_animation(&"melee_2", a_m2)
-
-	# MELEE 3: Empurrão tático pesado (ambos os braços)
-	var a_m3 := Animation.new()
-	a_m3.length = 0.56
-	a_m3.loop_mode = Animation.LOOP_NONE
-	_add_melee_track(a_m3, "Visual/RightArm:rotation:x", [0.0, 0.18, 0.32, 0.56], [0.0, -0.45, 1.52, 0.0])
-	_add_melee_track(a_m3, "Visual/LeftArm:rotation:x", [0.0, 0.18, 0.32, 0.56], [0.0, -0.45, 1.52, 0.0])
-	_add_melee_track(a_m3, "Visual:rotation:x", [0.0, 0.18, 0.32, 0.56], [0.0, 0.16, -0.34, 0.0])
-	_add_melee_track(a_m3, "Visual:position:z", [0.0, 0.18, 0.32, 0.56], [0.0, 0.08, -0.24, 0.0])
-	lib.add_animation(&"melee_3", a_m3)
-
-	# DODGE: Esquiva rápida
-	var a_dodge := Animation.new()
-	a_dodge.length = 0.34
-	a_dodge.loop_mode = Animation.LOOP_NONE
-	_add_melee_track(a_dodge, "Visual:rotation:z", [0.0, 0.14, 0.34], [0.0, 0.36, 0.0])
-	_add_melee_track(a_dodge, "Visual:position:y", [0.0, 0.14, 0.34], [0.0, -0.14, 0.0])
-	lib.add_animation(&"dodge", a_dodge)
-
+	if anim_player.has_animation_library(&""):
+		anim_player.remove_animation_library(&"")
+	var lib: AnimationLibrary = CharacterAnimations.build_library(SKELETON_PATH, PLAYER_CLIPS)
 	anim_player.add_animation_library(&"", lib)
 	anim_player.play(&"idle")
-
-
-func _add_melee_track(anim: Animation, path: String, times: Array, values: Array) -> void:
-	var tr := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(tr, NodePath(path))
-	for i in range(times.size()):
-		anim.track_insert_key(tr, float(times[i]), float(values[i]))
-
-
-func _add_gait_tracks(anim: Animation, leg_amp: float, arm_amp: float, bob: float) -> void:
-	var half: float = anim.length * 0.5
-	var full: float = anim.length
-	var ll := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(ll, NodePath("Visual/LeftLeg:rotation:x"))
-	anim.track_insert_key(ll, 0.0, leg_amp)
-	anim.track_insert_key(ll, half, -leg_amp)
-	anim.track_insert_key(ll, full, leg_amp)
-
-	var rl := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(rl, NodePath("Visual/RightLeg:rotation:x"))
-	anim.track_insert_key(rl, 0.0, -leg_amp)
-	anim.track_insert_key(rl, half, leg_amp)
-	anim.track_insert_key(rl, full, -leg_amp)
-
-	var la := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(la, NodePath("Visual/LeftArm:rotation:x"))
-	anim.track_insert_key(la, 0.0, -arm_amp)
-	anim.track_insert_key(la, half, arm_amp)
-	anim.track_insert_key(la, full, -arm_amp)
-
-	var ra := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(ra, NodePath("Visual/RightArm:rotation:x"))
-	anim.track_insert_key(ra, 0.0, arm_amp)
-	anim.track_insert_key(ra, half, -arm_amp)
-	anim.track_insert_key(ra, full, arm_amp)
-
-	var py := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(py, NodePath("Visual:position:y"))
-	anim.track_insert_key(py, 0.0, 0.0)
-	anim.track_insert_key(py, half * 0.5, bob)
-	anim.track_insert_key(py, half, 0.0)
-	anim.track_insert_key(py, half * 1.5, bob)
-	anim.track_insert_key(py, full, 0.0)
 
 
 func _setup_input_actions() -> void:
@@ -427,36 +303,29 @@ func _animate_player(delta: float, horiz_speed: float, is_running: bool) -> void
 	if melee_timer > 0.0 or dodge_timer > 0.0:
 		return
 	var desired_anim: String = "idle"
-	if horiz_speed > 0.35:
+	if reload_timer > 0.0:
+		desired_anim = "reload"
+	elif aiming:
+		if shot_cooldown > 0.2 and horiz_speed <= 0.35:
+			desired_anim = "shoot"
+		else:
+			desired_anim = "aim"
+	elif not is_on_floor() and not crouching:
+		desired_anim = "jump"
+	elif horiz_speed > 0.35:
 		if crouching:
 			desired_anim = "crouch_walk"
 		elif is_running:
 			desired_anim = "run"
 		else:
 			desired_anim = "walk"
+	elif crouching:
+		desired_anim = "crouch_idle"
 	if anim_player != null and desired_anim != current_anim_name and anim_player.has_animation(desired_anim):
 		current_anim_name = desired_anim
-		anim_player.play(desired_anim, 0.18)
+		anim_player.play(desired_anim, 0.15)
 
-	# Sobreposição de pose para mira, agachamento parado e reação de impacto
-	if desired_anim == "idle":
-		visual.rotation.x = lerp_angle(visual.rotation.x, -0.18 if crouching else 0.0, delta * 9.0)
-	if aiming:
-		right_arm.rotation.x = lerp_angle(right_arm.rotation.x, deg_to_rad(88.0) - pitch_pivot.rotation.x * 0.65, delta * 14.0)
-		right_arm.rotation.z = lerp_angle(right_arm.rotation.z, deg_to_rad(8.0), delta * 10.0)
-		left_arm.rotation.x = lerp_angle(left_arm.rotation.x, deg_to_rad(72.0) - pitch_pivot.rotation.x * 0.55, delta * 14.0)
-		left_arm.rotation.z = lerp_angle(left_arm.rotation.z, deg_to_rad(-28.0), delta * 10.0)
-	elif reload_timer > 0.0:
-		right_arm.rotation.x = lerp_angle(right_arm.rotation.x, deg_to_rad(52.0), delta * 12.0)
-		left_arm.rotation.x = lerp_angle(left_arm.rotation.x, deg_to_rad(68.0), delta * 12.0)
-	elif desired_anim == "idle":
-		left_arm.rotation.x = lerp_angle(left_arm.rotation.x, 0.0, delta * 8.0)
-		right_arm.rotation.x = lerp_angle(right_arm.rotation.x, 0.08 if GameState.has_weapon else 0.0, delta * 8.0)
-		left_arm.rotation.z = lerp_angle(left_arm.rotation.z, 0.0, delta * 8.0)
-		right_arm.rotation.z = lerp_angle(right_arm.rotation.z, 0.0, delta * 8.0)
-		left_leg.rotation.x = lerp_angle(left_leg.rotation.x, 0.0, delta * 10.0)
-		right_leg.rotation.x = lerp_angle(right_leg.rotation.x, 0.0, delta * 10.0)
-
+	# Reação de impacto: inclinação lateral leve do conjunto visual
 	var recoil_tilt: float = hit_reaction_timer * 0.25
 	visual.rotation.z = lerp_angle(visual.rotation.z, recoil_tilt, delta * 12.0)
 
@@ -476,7 +345,6 @@ func _set_crouch(value: bool) -> void:
 	if capsule != null:
 		capsule.height = 1.25 if crouching else 1.85
 		collision_shape.position.y = capsule.height * 0.5
-	visual.scale.y = 0.78 if crouching else 1.0
 
 
 func _update_camera(delta: float) -> void:

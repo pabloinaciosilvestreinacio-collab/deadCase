@@ -1,72 +1,60 @@
 extends Area3D
 
+const SURVIVOR_BASE: PackedScene = preload("res://assets/characters/base/Superhero_Female_FullBody.gltf")
+const SURVIVOR_TEXTURE: Texture2D = preload("res://assets/characters/variants/body_survivor.png")
+const SURVIVOR_NORMAL: Texture2D = preload("res://assets/characters/variants/body_female_normal.png")
+const SURVIVOR_ROUGHNESS: Texture2D = preload("res://assets/characters/variants/body_female_roughness.png")
+const SURVIVOR_HAIR: PackedScene = preload("res://assets/characters/hair/Hair_Long.gltf")
+
+const ACTOR_CLIPS: Dictionary = {
+	"idle": ["ual1", "Idle", true],
+	"talk": ["ual1", "Idle_Talking", true],
+}
+const SKELETON_PATH: String = "Visual/Model/Body/Armature/Skeleton3D"
+
 @export_enum("employee", "injured_survivor") var actor_type: String = "employee"
 @export var actor_id: String = "reception_employee"
 @export var display_name: String = "Funcionário"
 
 @onready var visual: Node3D = $Visual
-@onready var body_mesh: MeshInstance3D = $Visual/Body
-@onready var vest_mesh: MeshInstance3D = $Visual/Vest
-@onready var head_node: Node3D = $Visual/Head
-@onready var left_arm: Node3D = $Visual/LeftArm
-@onready var right_arm: Node3D = $Visual/RightArm
-@onready var left_leg: Node3D = $Visual/LeftLeg
-@onready var right_leg: Node3D = $Visual/RightLeg
+@onready var model: Node3D = $Visual/Model
+@onready var anim_player: AnimationPlayer = $AnimationPlayer
 
-var animation_time: float = 0.0
 
 func _ready() -> void:
 	add_to_group("interactables")
 	collision_layer = 4
 	collision_mask = 0
 	monitoring = true
+	_build_animations()
 	if actor_type == "injured_survivor":
-		# Visual diferenciado: camisa clara de paciente/estudante manchada de sangue e sem colete do hotel
-		var patient_mat := StandardMaterial3D.new()
-		patient_mat.albedo_color = Color(0.68, 0.65, 0.60, 1)
-		patient_mat.roughness = 0.94
-		body_mesh.material_override = patient_mat
-		vest_mesh.visible = false
-		var bandage_mat := StandardMaterial3D.new()
-		bandage_mat.albedo_color = Color(0.64, 0.59, 0.50, 1)
-		bandage_mat.roughness = 0.95
-		var wrap := CylinderMesh.new()
-		wrap.top_radius = 0.083
-		wrap.bottom_radius = 0.083
-		wrap.height = 0.14
-		wrap.radial_segments = 16
-		var bandage := MeshInstance3D.new()
-		bandage.name = "Bandage"
-		bandage.mesh = wrap
-		bandage.material_override = bandage_mat
-		bandage.position = Vector3(0, -0.30, 0)
-		right_arm.add_child(bandage)
-		var tag := visual.get_node_or_null("NameTag") as Node3D
-		if tag != null:
-			tag.visible = false
-		# A maca está centrada na origem do ator, com topo a 0,82 m.
-		# Posiciona o quadril na borda e deixa os pés fora da maca.
-		visual.position = Vector3(0, -0.05, -0.56)
-		left_leg.rotation.x = deg_to_rad(85.0)
-		right_leg.rotation.x = deg_to_rad(85.0)
-		left_leg.get_node("Knee").rotation.x = deg_to_rad(-85.0)
-		right_leg.get_node("Knee").rotation.x = deg_to_rad(-85.0)
-		left_arm.rotation = Vector3(deg_to_rad(-32.0), 0, deg_to_rad(-18.0))
-		right_arm.rotation = Vector3(deg_to_rad(-44.0), 0, deg_to_rad(25.0))
+		# Sobrevivente ferida: corpo feminino, camisola de paciente manchada de sangue,
+		# deitada de costas na maca da enfermaria (pivô do rig nos pés, por isso o offset).
+		model.set("normal_texture", SURVIVOR_NORMAL)
+		model.set("roughness_texture", SURVIVOR_ROUGHNESS)
+		model.call("configure", SURVIVOR_BASE, SURVIVOR_TEXTURE, SURVIVOR_HAIR, Color(0.24, 0.18, 0.13))
+		# Deitada de costas na maca (eixo longo da maca é X; pés em -X, cabeça em +X).
+		visual.position = Vector3(-0.88, 0.90, 0.0)
+		visual.rotation_degrees = Vector3(90.0, 90.0, 0.0)
+		_play_anim("idle", 0.0, 0.6)
+	else:
+		_play_anim("talk", 0.0, 1.0)
 	GameState.dialogue_choice_made.connect(_on_dialogue_choice)
 
-func _process(delta: float) -> void:
-	animation_time += delta
-	if actor_type == "employee":
-		visual.position.y = sin(animation_time * 2.2) * 0.018
-		head_node.rotation.y = sin(animation_time * 0.85) * 0.18
-		left_arm.rotation.x = -0.15 + sin(animation_time * 1.9) * 0.06
-		right_arm.rotation.x = -0.15 - sin(animation_time * 1.9) * 0.06
-	else:
-		# Respiração pesada e tremor leve
-		var breath: float = sin(animation_time * 2.6)
-		body_mesh.scale = Vector3(1.0 + breath * 0.025, 1.0, 1.0 + breath * 0.04)
-		head_node.rotation.x = 0.22 + breath * 0.04
+
+func _build_animations() -> void:
+	if anim_player == null:
+		return
+	if anim_player.has_animation_library(&""):
+		anim_player.remove_animation_library(&"")
+	anim_player.add_animation_library(&"", CharacterAnimations.build_library(SKELETON_PATH, ACTOR_CLIPS))
+
+
+func _play_anim(name: String, blend: float = 0.2, speed: float = 1.0) -> void:
+	if anim_player != null and anim_player.has_animation(name):
+		anim_player.play(name, blend)
+		anim_player.speed_scale = speed
+
 
 func get_interaction_prompt() -> String:
 	return "E — Falar com %s" % display_name

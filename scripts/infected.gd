@@ -3,6 +3,11 @@ extends CharacterBody3D
 enum AIState { IDLE, INVESTIGATE, PURSUE, ATTACK, SEARCH, STUNNED, DEAD }
 
 @export_enum("common", "stalker", "brute") var variant: String = "common"
+## Aparência (arquétipo da bíblia de referências), independente da variante de
+## combate: "auto" segue a variante (common→policial, stalker→paciente,
+## brute→tático). Assim dá para usar o visual de paciente/tático sem alterar
+## vida, velocidade ou dano.
+@export_enum("auto", "police", "patient", "tactical") var archetype: String = "auto"
 @export var health: int = 100
 @export var move_speed: float = 1.9
 @export var detection_distance: float = 18.0
@@ -12,11 +17,6 @@ enum AIState { IDLE, INVESTIGATE, PURSUE, ATTACK, SEARCH, STUNNED, DEAD }
 @export var attack_interval: float = 1.45
 
 @onready var visual: Node3D = $Visual
-@onready var left_arm: Node3D = $Visual/LeftArm
-@onready var right_arm: Node3D = $Visual/RightArm
-@onready var left_leg: Node3D = $Visual/LeftLeg
-@onready var right_leg: Node3D = $Visual/RightLeg
-@onready var head_node: Node3D = $Visual/Head
 @onready var alert_label: Label3D = $AlertLabel
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 
@@ -39,10 +39,28 @@ func _ready() -> void:
 	_build_animations()
 	_play_anim("idle")
 
+const INFECTED_CLIPS: Dictionary = {
+	"idle": ["ual2", "Zombie_Idle", true],
+	"walk": ["ual2", "Zombie_Walk_Fwd", true],
+	"attack": ["ual2", "Zombie_Scratch", false],
+	"hit": ["ual1", "Hit_Chest", false],
+	"death": ["ual1", "Death01", false],
+}
+const MALE_BASE: PackedScene = preload("res://assets/characters/base/Superhero_Male_FullBody.gltf")
+const FEMALE_BASE: PackedScene = preload("res://assets/characters/base/Superhero_Female_FullBody.gltf")
+const TEX_PATIENT: Texture2D = preload("res://assets/characters/variants/body_infected_patient_f.png")
+const TEX_TACTICAL: Texture2D = preload("res://assets/characters/variants/body_infected_tactical.png")
+const NORMAL_M: Texture2D = preload("res://assets/characters/variants/body_male_normal.png")
+const ROUGH_M: Texture2D = preload("res://assets/characters/variants/body_male_roughness.png")
+const NORMAL_F: Texture2D = preload("res://assets/characters/variants/body_female_normal.png")
+const ROUGH_F: Texture2D = preload("res://assets/characters/variants/body_female_roughness.png")
+const HAIR_PATIENT: PackedScene = preload("res://assets/characters/hair/Hair_Long.gltf")
+const HAIR_TACTICAL: PackedScene = preload("res://assets/characters/hair/Hair_Buzzed.gltf")
+const SKELETON_PATH: String = "Visual/Model/Body/Armature/Skeleton3D"
+
+
+## Aplica os números da variante de combate e, em seguida, o arquétipo visual.
 func _apply_variant_stats() -> void:
-	var torso := visual.get_node_or_null("Torso") as MeshInstance3D
-	var eye_l := visual.get_node_or_null("Head/EyeLeft") as MeshInstance3D
-	var eye_r := visual.get_node_or_null("Head/EyeRight") as MeshInstance3D
 	match variant:
 		"stalker":
 			health = 70
@@ -51,20 +69,6 @@ func _apply_variant_stats() -> void:
 			hearing_multiplier = 1.65
 			damage = 14
 			attack_interval = 1.05
-			visual.scale = Vector3(0.90, 0.98, 0.90)
-			if torso != null:
-				var m := StandardMaterial3D.new()
-				m.albedo_color = Color(0.24, 0.14, 0.12, 1)
-				m.roughness = 0.9
-				torso.material_override = m
-			if eye_l != null and eye_r != null:
-				var em := StandardMaterial3D.new()
-				em.albedo_color = Color(1.0, 0.48, 0.15, 1)
-				em.emission_enabled = true
-				em.emission = Color(1.0, 0.35, 0.08, 1)
-				em.emission_energy_multiplier = 2.8
-				eye_l.material_override = em
-				eye_r.material_override = em
 		"brute":
 			health = 185
 			move_speed = 1.4
@@ -72,116 +76,58 @@ func _apply_variant_stats() -> void:
 			hearing_multiplier = 0.85
 			damage = 28
 			attack_interval = 1.85
-			visual.scale = Vector3(1.22, 1.14, 1.22)
-			if torso != null:
-				var bm := StandardMaterial3D.new()
-				bm.albedo_color = Color(0.11, 0.11, 0.12, 1)
-				bm.roughness = 0.85
-				torso.material_override = bm
 		_:
 			pass
+	_apply_archetype()
+
+
+## Arquétipos da bíblia de referências:
+## - police: policial infectado (uniforme azul-marinho e equipamento de serviço);
+## - patient: paciente de camisola clara da enfermaria (base feminina);
+## - tactical: sobrevivente tático infectado, colete escuro marcado POLICE.
+func _apply_archetype() -> void:
+	var model := visual.get_node_or_null("Model")
+	if model == null:
+		return
+	var chosen: String = archetype
+	if chosen == "auto":
+		match variant:
+			"stalker":
+				chosen = "patient"
+			"brute":
+				chosen = "tactical"
+			_:
+				chosen = "police"
+	match chosen:
+		"patient":
+			visual.scale = Vector3(0.92, 0.99, 0.92)
+			model.call("configure", FEMALE_BASE, TEX_PATIENT, HAIR_PATIENT, Color(0.21, 0.16, 0.12), "none", null, NORMAL_F, ROUGH_F)
+			model.call("set_eye_material", _make_eye_material(Color(1.0, 0.48, 0.15, 1.0), Color(1.0, 0.35, 0.08, 1.0), 2.8))
+		"tactical":
+			visual.scale = Vector3(1.20, 1.13, 1.20)
+			model.call("configure", MALE_BASE, TEX_TACTICAL, HAIR_TACTICAL, Color(0.16, 0.15, 0.14), "tactical", null, NORMAL_M, ROUGH_M)
+			model.call("set_eye_material", _make_eye_material(Color(0.95, 0.55, 0.20, 1.0), Color(0.90, 0.40, 0.10, 1.0), 2.4))
+		_:
+			# police: o próprio Infected.tscn já traz o policial infectado.
+			pass
+
+
+func _make_eye_material(albedo: Color, emission: Color, energy: float) -> StandardMaterial3D:
+	var em := StandardMaterial3D.new()
+	em.albedo_color = albedo
+	em.emission_enabled = true
+	em.emission = emission
+	em.emission_energy_multiplier = energy
+	return em
+
 
 func _build_animations() -> void:
 	if anim_player == null:
 		return
-	var lib := AnimationLibrary.new()
+	if anim_player.has_animation_library(&""):
+		anim_player.remove_animation_library(&"")
+	anim_player.add_animation_library(&"", CharacterAnimations.build_library(SKELETON_PATH, INFECTED_CLIPS))
 
-	var a_idle := Animation.new()
-	a_idle.length = 2.2
-	a_idle.loop_mode = Animation.LOOP_LINEAR
-	var ti := a_idle.add_track(Animation.TYPE_VALUE)
-	a_idle.track_set_path(ti, NodePath("Visual:rotation:z"))
-	a_idle.track_insert_key(ti, 0.0, -0.04)
-	a_idle.track_insert_key(ti, 1.1, 0.04)
-	a_idle.track_insert_key(ti, 2.2, -0.04)
-	var th := a_idle.add_track(Animation.TYPE_VALUE)
-	a_idle.track_set_path(th, NodePath("Visual/Head:rotation:z"))
-	a_idle.track_insert_key(th, 0.0, 0.09)
-	a_idle.track_insert_key(th, 1.1, -0.07)
-	a_idle.track_insert_key(th, 2.2, 0.09)
-	lib.add_animation(&"idle", a_idle)
-
-	var a_walk := Animation.new()
-	a_walk.length = 0.96
-	a_walk.loop_mode = Animation.LOOP_LINEAR
-	_add_zombie_gait(a_walk, 0.56, 0.25)
-	lib.add_animation(&"walk", a_walk)
-
-	var a_attack := Animation.new()
-	a_attack.length = 0.5
-	a_attack.loop_mode = Animation.LOOP_NONE
-	var al := a_attack.add_track(Animation.TYPE_VALUE)
-	a_attack.track_set_path(al, NodePath("Visual/LeftArm:rotation:x"))
-	a_attack.track_insert_key(al, 0.0, -0.6)
-	a_attack.track_insert_key(al, 0.2, -1.55)
-	a_attack.track_insert_key(al, 0.5, -0.5)
-	var ar := a_attack.add_track(Animation.TYPE_VALUE)
-	a_attack.track_set_path(ar, NodePath("Visual/RightArm:rotation:x"))
-	a_attack.track_insert_key(ar, 0.0, -0.6)
-	a_attack.track_insert_key(ar, 0.2, -1.65)
-	a_attack.track_insert_key(ar, 0.5, -0.5)
-	lib.add_animation(&"attack", a_attack)
-
-	var a_death := Animation.new()
-	a_death.length = 0.75
-	a_death.loop_mode = Animation.LOOP_NONE
-	var dr := a_death.add_track(Animation.TYPE_VALUE)
-	a_death.track_set_path(dr, NodePath("Visual:rotation:x"))
-	a_death.track_insert_key(dr, 0.0, 0.0)
-	a_death.track_insert_key(dr, 0.75, deg_to_rad(88.0))
-	var dp := a_death.add_track(Animation.TYPE_VALUE)
-	a_death.track_set_path(dp, NodePath("Visual:position:y"))
-	a_death.track_insert_key(dp, 0.0, 0.0)
-	a_death.track_insert_key(dp, 0.75, 0.16)
-	lib.add_animation(&"death", a_death)
-
-	var a_hit := Animation.new()
-	a_hit.length = 0.34
-	a_hit.loop_mode = Animation.LOOP_NONE
-	var hr := a_hit.add_track(Animation.TYPE_VALUE)
-	a_hit.track_set_path(hr, NodePath("Visual:rotation:x"))
-	a_hit.track_insert_key(hr, 0.0, 0.0)
-	a_hit.track_insert_key(hr, 0.1, -0.34)
-	a_hit.track_insert_key(hr, 0.34, 0.0)
-	var hh := a_hit.add_track(Animation.TYPE_VALUE)
-	a_hit.track_set_path(hh, NodePath("Visual/Head:rotation:x"))
-	a_hit.track_insert_key(hh, 0.0, 0.12)
-	a_hit.track_insert_key(hh, 0.1, -0.35)
-	a_hit.track_insert_key(hh, 0.34, 0.12)
-	lib.add_animation(&"hit", a_hit)
-
-	anim_player.add_animation_library(&"", lib)
-
-func _add_zombie_gait(anim: Animation, leg_amp: float, arm_amp: float) -> void:
-	var h: float = anim.length * 0.5
-	var f: float = anim.length
-	var ll := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(ll, NodePath("Visual/LeftLeg:rotation:x"))
-	anim.track_insert_key(ll, 0.0, leg_amp)
-	anim.track_insert_key(ll, h, -leg_amp)
-	anim.track_insert_key(ll, f, leg_amp)
-	var rl := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(rl, NodePath("Visual/RightLeg:rotation:x"))
-	anim.track_insert_key(rl, 0.0, -leg_amp)
-	anim.track_insert_key(rl, h, leg_amp)
-	anim.track_insert_key(rl, f, -leg_amp)
-	var la := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(la, NodePath("Visual/LeftArm:rotation:x"))
-	anim.track_insert_key(la, 0.0, -1.05 - arm_amp)
-	anim.track_insert_key(la, h, -1.05 + arm_amp)
-	anim.track_insert_key(la, f, -1.05 - arm_amp)
-	var ra := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(ra, NodePath("Visual/RightArm:rotation:x"))
-	anim.track_insert_key(ra, 0.0, -1.05 + arm_amp)
-	anim.track_insert_key(ra, h, -1.05 - arm_amp)
-	anim.track_insert_key(ra, f, -1.05 + arm_amp)
-	var py := anim.add_track(Animation.TYPE_VALUE)
-	anim.track_set_path(py, NodePath("Visual:position:y"))
-	anim.track_insert_key(py, 0.0, 0.0)
-	anim.track_insert_key(py, h * 0.5, 0.045)
-	anim.track_insert_key(py, h, 0.0)
-	anim.track_insert_key(py, h * 1.5, 0.045)
-	anim.track_insert_key(py, f, 0.0)
 
 func _play_anim(name: String) -> void:
 	if anim_player != null and current_anim != name and anim_player.has_animation(name):
@@ -249,6 +195,7 @@ func _physics_process(delta: float) -> void:
 		if attack_timer <= 0.0:
 			player.call("take_damage", damage)
 			attack_timer = attack_interval
+			current_anim = ""
 			_play_anim("attack")
 	elif state == AIState.PURSUE or state == AIState.INVESTIGATE or state == AIState.SEARCH:
 		search_timer = maxf(search_timer - delta, 0.0)
