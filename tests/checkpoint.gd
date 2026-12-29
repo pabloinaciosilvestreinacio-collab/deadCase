@@ -103,6 +103,8 @@ func run():
 	ok = ok and state.documents.size()==6 and state.reservation_seen and state.conclusions.has_all(["A","F","G"]) and state.has_item("medkit") and not state.has_item("fuse")
 	ok = ok and world.get_node("EmergencyRadioInteractable/Canal").visible
 	ok = ok and world.get_node("Door_Reception").is_open and not world.has_node("Infected_Trail")
+	ui.journal_map._discover()
+	ok = ok and ui.journal_map._field.has_all(["BookingDesk","Notebook07","NorthTrace"])
 	ok = ok and state.trail_seen and state.notebook_seen and world.get_node("Notebook07")._opened
 	ok = ok and not world.has_node("FusePickup") and world.get_node("BandagePickup")._opened
 	ok = ok and player.health == 62 and abs(player.position.x-.75)<.05

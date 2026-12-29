@@ -201,3 +201,6 @@ Piloto isolado com preservação de fase entre passadas, preparação do primeir
 
 ### P1 • Elenco opcional na Main
 Rodar godot --script tests/patrulha_jogavel.gd -- elenco para o conjunto e abrir a Main normalmente para a versão de produção. Mirror acompanha os clipes dos atores originais, inclusive a velocidade de ataque. O controlador oculto mantém o relógio do dano. Seis modelos e sete instâncias, duas de common. [Comparação TPS](evidencias/rocketbox/apoio/contato.jpg) e [contato e esquiva](evidencias/rocketbox/apoio/contato.txt). O teste posiciona sucessivamente os três infectados na entrada. O uniforme escuro ainda confunde o brute e o parceiro. O golpe usa jab genérico, sem validação de sincronia no quadro de impacto. Custo de dois rigs por ator inviabiliza promover este modo sem otimização.
+
+### P2/P3/P6 • Marcas de campo
+O mapa desenha a passagem a partir da descoberta da porta Service07 e marca as origens de P-01, P-02 e P-03 por coordenadas dos objetos. A mesa preserva a referência quando a chave sai da gaveta. tests/trilha.gd verifica ausência antes da descoberta e posição após leitura. tests/checkpoint.gd confere os três pontos após carregar. [21 execuções](evidencias/rocketbox/apoio/rotas.txt) com quatro rotas. Reconstrução interativa do trajeto F pendente.

@@ -56,3 +56,6 @@ Na frente cloud-qualidade-visual, P0/P3 passou quatro combinações de percurso 
 ## Continuidade após e999c34
 
 Pilotos em tests/patrulha_jogavel.gd e tests/elenco_ual.gd, sem promoção de arte. Margem simplificada e menu revisado. P-03 opcional em (-12, -21), restaurado por checkpoint. Executar GODOT=godot bash tests/rotas.sh com perfil temporário criado pelo script. Pendentes contato das mãos, deslizamento residual, papéis distintos, rota dedutível F e aferição em hardware real. Campanha adormecida.
+
+## Após ed27c2a
+Rodar godot --script tests/patrulha_jogavel.gd -- elenco para testar o lote integrado no editor de desenvolvimento. Ainda experimental, não exportado. Revisar contato inicial da gaveta, sincronia dos golpes e custo dos rigs em duplicidade. O mapa recupera P-01 a P-03 e Service07. A campanha permanece adormecida.

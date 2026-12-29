@@ -1733,7 +1733,7 @@ item_kind = "key"
 visual_mesh = SubResource("Mesh_Item")
 visual_material = SubResource("Mat_Paper")
 
-[node name="BookingDesk" type="StaticBody3D" parent="."]
+[node name="BookingDesk" type="StaticBody3D" parent="." groups=["field_evidence"]]
 position = Vector3(-4.8,0.52,13.9)
 
 [node name="Wood" type="MeshInstance3D" parent="BookingDesk"]
@@ -1761,7 +1761,7 @@ light_color = Color(1,0.63,0.32,1)
 light_energy = 0.82
 omni_range = 2.4
 
-[node name="Notebook07" parent="." instance=ExtResource("1_interactable")]
+[node name="Notebook07" parent="." instance=ExtResource("1_interactable") groups=["field_evidence"]]
 position = Vector3(-24.6,1.02,-1.39)
 compartment = "PERSONAL EFFECTS"
 interaction_type = "search"
@@ -1795,7 +1795,7 @@ spot_angle = 67.0
 [node name="frente_07" parent="Cabin_Locker" instance=ExtResource("frente_07")]
 position = Vector3(0,0,0)
 
-[node name="NorthTrace" parent="." instance=ExtResource("1_interactable")]
+[node name="NorthTrace" parent="." instance=ExtResource("1_interactable") groups=["field_evidence"]]
 position = Vector3(-12,0.012,-21)
 interaction_type = "search"
 display_name = "Marcas no barro"

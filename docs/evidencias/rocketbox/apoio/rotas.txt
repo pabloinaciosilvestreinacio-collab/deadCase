@@ -1,0 +1,25 @@
+Documentos 6 resgate true extração true
+OK chave
+Documentos 6 resgate true extração true
+OK chave-cedo
+Documentos 6 resgate false extração true
+OK servico
+Documentos 6 resgate false extração true
+OK servico-cedo
+OK gravar
+OK continuar
+OK energia
+OK radio
+OK integracao
+OK interiores
+OK gavetas
+OK armario
+OK registros
+OK dossie
+OK elenco
+OK paciente
+OK trilha
+OK menu
+OK piloto
+OK base
+OK esquiva

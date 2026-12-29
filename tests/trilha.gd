@@ -46,7 +46,16 @@ func run():
 	await ticks(12)
 	player.hide()
 	await photo(camera,point,Vector3(.5,1,.56),"trilha")
+	var map=ui.journal_map
+	map._discover()
+	if not map._field.is_empty():
+		quit(1)
+		return
 	await press()
+	map._discover()
+	if map._field.size()!=1 or map._field.get("NorthTrace")!=map._world_to_map(point):
+		quit(1)
+		return
 	print("P-03 ",state.trail_seen," modal ",state.modal_open," posição ",player.position)
 	if not state.trail_seen or not state.modal_open or state.conclusions.has("F"):
 		quit(1)

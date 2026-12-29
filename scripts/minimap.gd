@@ -21,6 +21,7 @@ const SECTORS := {
 var _pulse: float = 0.0
 var _sample := 0.0
 var _known_clues := PackedVector2Array()
+var _field := {}
 var _blocks := PackedVector2Array()
 
 func _discover() -> void:
@@ -38,13 +39,16 @@ func _discover() -> void:
 
 	_blocks.clear()
 	_known_clues.clear()
-	# Somente portas conhecidas e documentos já lidos.
+	_field.clear()
+	# A mesa continua presente após a retirada da chave.
+	var visible_notes := {"BookingDesk":GameState.reservation_seen,"Notebook07":GameState.notebook_seen,"NorthTrace":GameState.trail_seen}
+	for place in get_tree().get_nodes_in_group("field_evidence"):
+		if visible_notes.get(String(place.name),false):
+			_field[String(place.name)] = _world_to_map(place.global_position)
 	for door in get_tree().get_nodes_in_group("doors"):
 		if GameState.discovered_doors.has(door.name) and door.locked and not GameState.has_item(door.required_key):
 			_blocks.append(_world_to_map(door.global_position))
 	for item in get_tree().get_nodes_in_group("interactables"):
-		if item.get("item_id") == "trace_north" and GameState.trail_seen:
-			_known_clues.append(_world_to_map(item.global_position))
 		if item.get("interaction_type") != "document":
 			continue
 		for entry in GameState.documents:
@@ -124,6 +128,8 @@ func _draw() -> void:
 		[Vector2(10,-9),Vector2(9,-21),Vector2(0,-21),Vector2(0,-24)],
 		[Vector2(0,-21),Vector2(-12,-21),Vector2(-22,-27.5)]
 	]
+	if GameState.discovered_doors.has("Service07"):
+		trails.append([Vector2(-12.6,6),Vector2(-12.6,-7.3),Vector2(-20,-7.3),Vector2(-20,-5)])
 	for trail in trails:
 		var points := PackedVector2Array()
 		for pos in trail:
@@ -143,6 +149,9 @@ func _draw() -> void:
 	draw_rect(Rect2(inf_p + Vector2(-2, -5), Vector2(4, 10)), Color(0.82, 0.22, 0.18, 0.9), true)
 	draw_rect(Rect2(inf_p + Vector2(-5, -2), Vector2(10, 4)), Color(0.82, 0.22, 0.18, 0.9), true)
 
+	for mark in _field.values():
+		var dot: Vector2 = mark
+		draw_colored_polygon(PackedVector2Array([dot+Vector2.UP*4,dot+Vector2.RIGHT*3,dot+Vector2.DOWN*4,dot+Vector2.LEFT*3]),Color("efbb64"))
 	for point in _blocks:
 		draw_circle(point,3,Color("ee7154"))
 	for point in _known_clues:
