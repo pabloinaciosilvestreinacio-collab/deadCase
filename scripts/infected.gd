@@ -307,7 +307,7 @@ func _physics_process(delta: float) -> void:
 			contact_delay = human_anim.get_animation("infected_attack").length * (12.0 / 21.0) / _attack_rate() if human_anim else 0.3
 		elif current_anim == "attack" and contact_delay == 0.0 and human_anim and not human_anim.is_playing():
 			_play_anim("idle")
-	elif state == AIState.PURSUE or state == AIState.INVESTIGATE or state == AIState.SEARCH:
+	elif state == AIState.ATTACK or state == AIState.PURSUE or state == AIState.INVESTIGATE or state == AIState.SEARCH:
 		search_timer = maxf(search_timer - delta, 0.0)
 		var to_last: Vector3 = last_known_pos - global_position
 		to_last.y = 0.0
