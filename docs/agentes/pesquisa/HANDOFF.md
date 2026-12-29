@@ -47,3 +47,6 @@ Leia [controle visual V1](../../em-desenvolvimento/2026-12-28-lab02-controle-vis
 
 ### Lab 04 — desempenho e otimização
 Ler [relatório](../../em-desenvolvimento/2026-12-29-lab04-desempenho.md) e scripts em performance-lab. Piloto isolado -78% geometria-base no lago e -49% no Main; 5/5 rotinas headless, render Blender isolado semelhante. Não declarar FPS, nem integrar antes de revisão TPS, benchmark gráfico 720p e QA. P0/A-B primeiro; em P2 avaliar floresta em células, materiais, LOD e sombras separadamente. Não iniciar campanha adormecida.
+
+### Asset Lab V2 — candidatos físicos para P1/P2/P5
+Ler [catálogo V2](../../em-desenvolvimento/2026-12-29-catalogo-assets-laboratorio-v2.md) e scripts/hash no asset-lab-v2. 33/33 recursos headless; 6 humanos Rocketbox, 3 infectados humanos com cinco clips transferidos (95 clips no teste incl recursos descartados), 5 interiores e 3 pilotos. Os 16 cartunescos NÃO entram; só movimento CC0. Teste inicial expôs escala FBX 0,01, corrigida; falta foot-lock/IK, mãos e prova TPS/720p. Pacotes em Library de Pablo: DEAD_CASE_AssetLabV2_Personagens.zip e DEAD_CASE_AssetLabV2_Interiores.zip; se não acessíveis, reproduzir com fontes e scripts. Não importar lote todo, P0/A-B primeiro; campanha adormecida.

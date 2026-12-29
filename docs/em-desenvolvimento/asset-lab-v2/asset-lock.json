@@ -1,0 +1,960 @@
+{
+  "schema": "deadcase-assetlab-v2",
+  "checkpoint": "c920302cd01dcd68c9c8cdabd8b77cec90a0a0bb",
+  "rocketbox": {
+    "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "license": "MIT",
+    "license_url": "https://github.com/microsoft/Microsoft-Rocketbox/blob/master/LICENSE.md",
+    "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "sources": [
+      {
+        "path": "raw/Assets/Avatars/Adults/Male_Adult_02/Export/Male_Adult_02.fbx",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02/Export/Male_Adult_02.fbx",
+        "bytes": 539920,
+        "sha256": "1c65e292e9057a23f7f70969f6971c631c1316fcaaf93e575a4557201c835018",
+        "git_blob": "26ff800005a7624afa37fc212d870ea4bf0b5a02"
+      },
+      {
+        "path": "raw/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_color.tga",
+        "bytes": 12582956,
+        "sha256": "52ef8bad71600de972eabeab2845019cf8ce6e274f11b9c7fbd315566c51e232",
+        "git_blob": "23e54f1b4e06ca411aa166a016d77f7536316151"
+      },
+      {
+        "path": "raw/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_normal.tga",
+        "bytes": 12582956,
+        "sha256": "531408d53eb369c8b546af69dac123ac8fb88e3238abb8e4cd7dd923580275eb",
+        "git_blob": "41ca68e957b5b17bb9a95221aebe686c2a3265ef"
+      },
+      {
+        "path": "raw/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_color.tga",
+        "bytes": 12582956,
+        "sha256": "f7d7d06bc9e3bee73bb037a0c55ca2915593fa5ef7b08da3f6a59409ed5cfc8f",
+        "git_blob": "ec68799915ff8aa26cd18a85c09b1e86c51b17a4"
+      },
+      {
+        "path": "raw/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_normal.tga",
+        "bytes": 12582956,
+        "sha256": "92c0dc60b1df8eec91a7528a5bde296ccc8f278c8c92945620c6d87435d67764",
+        "git_blob": "8aa92659559a4453b303805a0e5c536b763a8c41"
+      },
+      {
+        "path": "raw/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_opacity_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Adults/Male_Adult_02/Textures/m003_opacity_color.tga",
+        "bytes": 16777260,
+        "sha256": "2c0751e05d78587d3898ce60bbea8b3f23e78150b7e497b7e97fe8c66e91ee1e",
+        "git_blob": "8860d347a396261f06cbb2f620a28efffe11c334"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Business_Female_01/Export/Business_Female_01.fbx",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01/Export/Business_Female_01.fbx",
+        "bytes": 616576,
+        "sha256": "7a13fa1e633d7718fe53bc5a26d96552fd271db7dd48a4fe3ab93f520df23fc2",
+        "git_blob": "408977c02f0ccc970cbac76137d966569cb63914"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_color.tga",
+        "bytes": 12582956,
+        "sha256": "168c58454bf7c28171c6f4bf2e7be2106bd0285aea576ff4076a2168d8d97aec",
+        "git_blob": "0af4f272bb58a0108eb5b67fca27a4529be9bc46"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_normal.tga",
+        "bytes": 12582956,
+        "sha256": "afef9ffc32cc32a98fa874861bf88047a5a465af657dc998af4007912841f1fc",
+        "git_blob": "d99cb1bdc7cd1f1db627bee00ff6557d8596d173"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_color.tga",
+        "bytes": 12582956,
+        "sha256": "8a4f4762f69b67a4f40e80436b66e359d319606874895e0e02e51aba15a9ffd2",
+        "git_blob": "e9c636056a5c8414347653757656f8af4b102b88"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_normal.tga",
+        "bytes": 12582956,
+        "sha256": "31a9b1e4343698b58a2fc34b3b630e3672067b20b5c05849c3dea37b1710f3d1",
+        "git_blob": "9861572ab4b683b9bf6b025ce048385821338806"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Business_Female_01/Textures/f014_opacity_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Business_Female_01/Textures/f014_opacity_color.tga",
+        "bytes": 16777260,
+        "sha256": "2bbcf46ac04f0e913e06e36c90a7d53198c7db99d614c70dca80f0d1a95d8390",
+        "git_blob": "6b87a2b0f9e53a843a39112013ef9785e0110742"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Medical_Male_01/Export/Medical_Male_01.fbx",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01/Export/Medical_Male_01.fbx",
+        "bytes": 552016,
+        "sha256": "11df553be0a51691034be585ac402a933a530bb8e5529d6dba7a7462b87e5a3b",
+        "git_blob": "612eb4d79de6588c2e2fdf91fc06e20093d08170"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_body_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_body_color.tga",
+        "bytes": 12582956,
+        "sha256": "717b4569cac7b96fc8eadc4de001156af9f86138f4cc80764d1642024e91c145",
+        "git_blob": "aee1de062c7a59c96fa8528ef97b51ba574a742e"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_body_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_body_normal.tga",
+        "bytes": 12582956,
+        "sha256": "127c58dce77b212dc68fd4605ca666214438167cc76717fb791aabf46f974e04",
+        "git_blob": "18458694edd9ae657b76450b1f66ba185c8e86bc"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_head_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_head_color.tga",
+        "bytes": 12582956,
+        "sha256": "2422f9dacdbbe78a3c5ac2f593a541ab324ec41c8c65993f120a6864ab50c8f8",
+        "git_blob": "7d53da68e92a39a224b5df11ab429f9cd1f32e72"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_head_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_head_normal.tga",
+        "bytes": 12582956,
+        "sha256": "15c30dc6fe690d4779157f5ba1b76c60929e1992a47998cafe9750289f76f014",
+        "git_blob": "fe749c47ce07ea1ada84519110e0f232ff30dd41"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_opacity_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Medical_Male_01/Textures/m152_opacity_color.tga",
+        "bytes": 4194348,
+        "sha256": "7793ea45a31c2153cf1ef7319ce67c60fd6c84d59767ceb3e9f7f88160a720d9",
+        "git_blob": "85521bcee9b307ca431fdad86926e997ce7d3e0a"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Export/Police_Female_01.fbx",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Export/Police_Female_01.fbx",
+        "bytes": 827152,
+        "sha256": "d9f65c4864d96ffb5afbf383f2e35f2b48ce8a1b2604b18f8bd9923b619fddf6",
+        "git_blob": "912f4d02e442e02db2cdd51c25e48d4fbe075c0c"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_body_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_body_color.tga",
+        "bytes": 12582956,
+        "sha256": "7a262ecaa5fb79985c7ceb98ebb192b136b26cbe25c56b1fe8f6d8520cb23fb3",
+        "git_blob": "d41b160e89b6d9be7fc6f90e87a52189d9cb4b10"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_body_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_body_normal.tga",
+        "bytes": 12582956,
+        "sha256": "3b39514285387a8f06c4f0a03f5dcddc20f9f4d3f8a13bf7aaa00d802f1e8766",
+        "git_blob": "899fd235609b539dc55ea5a78b8480911e1c7db5"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_equipment_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_equipment_color.tga",
+        "bytes": 12582956,
+        "sha256": "9c17a7c8f141901887b132e9a10798f4dc99312c8c256798bbe59dc33cb0caaf",
+        "git_blob": "959d2994c3eb41fda0d32df2dfe53ec4001c27d0"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_equipment_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_equipment_normal.tga",
+        "bytes": 12582956,
+        "sha256": "93d57828925db7250d3656e4e6f9842d3d9d6b9e74358d20c067ed9dadf49607",
+        "git_blob": "22120187837644f896b61169e9212363de7c6876"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_head_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_head_color.tga",
+        "bytes": 12582956,
+        "sha256": "30c15f6a0768620203008a7fc2d55b99372bd76cb38900c1053d076b3ab78367",
+        "git_blob": "4d55c9a7910197ab63d8425ca9720fe40d57d956"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_head_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_head_normal.tga",
+        "bytes": 12582956,
+        "sha256": "7e5aa551960a296a38b0444301a57282e7d1f71208f0e2ea52bba2a43b6d3313",
+        "git_blob": "5b2fca295168284a52731eadd92e17ff382600dc"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_helmet_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_helmet_color.tga",
+        "bytes": 12582956,
+        "sha256": "bf0d5f74038e8fc6d2cc856ee7f9ce75d3fb7b59071ad25a3d2d70b0e9e072cd",
+        "git_blob": "8509f833394303b0f2be98cb01da1b45e81a4155"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_helmet_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_helmet_normal.tga",
+        "bytes": 12582956,
+        "sha256": "3b6ab592707feb09d2649d9034d2c9501d01199fde0e594e4f7a5e3596e395f9",
+        "git_blob": "b5008e6f32f374dbf435db5959ecafbb56a9c22b"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_opacity_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_opacity_color.tga",
+        "bytes": 1048620,
+        "sha256": "3db73df752cbbaa3f63030c80d152307b580d2f965498bf747a810334d8be43a",
+        "git_blob": "ca8bac181e7b134ca18950c16eda1c8c8bde976e"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Female_01/Textures/m157_opacity_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Female_01/Textures/m157_opacity_normal.tga",
+        "bytes": 786476,
+        "sha256": "8c852d7d057704c1a26d3b2f27ae77c4088b7520afcd7331632b4323a4d1d002",
+        "git_blob": "073ad18a56ada6a9f82bfce3619d29c521ab0894"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Export/Police_Male_02.fbx",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Export/Police_Male_02.fbx",
+        "bytes": 695888,
+        "sha256": "4eaef4f8a4043cc72f20c68e0515fb1616ec07a6ef11cd74916b9b7d7eb6cdf4",
+        "git_blob": "871f6f0262d024f027af12961d9cc4d8c420681d"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_body_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_body_color.tga",
+        "bytes": 12582956,
+        "sha256": "3b1ef3bc24d4a44accfae161b0b7b8e68131e4692396cc1ef774c9f99d870c9e",
+        "git_blob": "1bbfd822c10d9591ea37afec4cb4989a29e9b03b"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_body_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_body_normal.tga",
+        "bytes": 12582956,
+        "sha256": "9bb4bd6de3a695a7ca47ca87cdfd537465ecf5f707bf9dd90767c4da0b5a91db",
+        "git_blob": "1f088c87249bf48c22623a419a8d0f241df12b63"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_equipment_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_equipment_color.tga",
+        "bytes": 3145772,
+        "sha256": "b63c7e532a29314f827b02667634837f0d26103879015c51bc015dfd40a318ac",
+        "git_blob": "829f671c7d6053d4e6d9acb6d7362835c527ec19"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_equipment_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_equipment_normal.tga",
+        "bytes": 3145772,
+        "sha256": "9af91947f97a28d14124a648a18b5bc388cd08fd1fe8d397967165e0ce896da3",
+        "git_blob": "22eec93f391a79470904110590b25f24ab2dd122"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_head_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_head_color.tga",
+        "bytes": 12582956,
+        "sha256": "6b1633e569402f7dc92c6ce42491dc58dc29276814eb4a2509df651246875f97",
+        "git_blob": "9d5059984bc9dc3519e10aea4597a83e80dfd87b"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_head_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_head_normal.tga",
+        "bytes": 12582956,
+        "sha256": "22b8a4e897b071eb8bb54837de15ee6f18c532353b5666b20187bfefe1f6700d",
+        "git_blob": "20218d57c7c237bd7325ec7630efbb7876a9b9d5"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_helmet_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_helmet_color.tga",
+        "bytes": 12582956,
+        "sha256": "274e150387baf7454ca31464e06dc9a095b6149b5448b576ce510e1fa27c4cca",
+        "git_blob": "b953eb28ac3f781b14a9ef44d837435dd019c23f"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_helmet_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_helmet_normal.tga",
+        "bytes": 12582956,
+        "sha256": "9369fee3d55c2138dada064dee828d24b9d09ca4530e9dea2f4edce62aba675d",
+        "git_blob": "3cd7b2690b2ed04d0e3d4ba2a99eb8e9021606b6"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_opacity_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_opacity_color.tga",
+        "bytes": 1048620,
+        "sha256": "f449a0249ba230d58f39a1c6ecf6880824b3d67d9df16f67b5c7d33cc7b8d18b",
+        "git_blob": "86c28b5e0c89eec78d86b44fc3bbbfd719cbb48f"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Police_Male_02/Textures/m158_opacity_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Police_Male_02/Textures/m158_opacity_normal.tga",
+        "bytes": 786476,
+        "sha256": "b4ffc4f759ceccd03043e45ae0f05577e3ca4c10440d33d778941f04f37e1e6a",
+        "git_blob": "985fa7398d7847469c6c2b2aaded24d75bc6ac1f"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Security_Female_01/Export/Security_Female_01.fbx",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01/Export/Security_Female_01.fbx",
+        "bytes": 626544,
+        "sha256": "a2376f6b17680b717f67ddc836125efc5f1a5525208166428d6bf6680c8c3743",
+        "git_blob": "280c06f131efeefde8da3bf91a1264e72e6cbd58"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Security_Female_01/Textures/f170_body_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01/Textures/f170_body_color.tga",
+        "bytes": 12582956,
+        "sha256": "e957d79f2f398815773dc16b6be10f3cddec953db6db405b5b9db4068d864d17",
+        "git_blob": "8971067dc0b6b33ccc2c9e70e7c93d6ee8d9775f"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Security_Female_01/Textures/f170_body_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01/Textures/f170_body_normal.tga",
+        "bytes": 12582956,
+        "sha256": "b77a461cdb6894934ad7b1f4b73a234af4b72d73b6164510c6cfa059f601d651",
+        "git_blob": "e83475fc86de61238c084d2cbf2f85415b55ca3e"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Security_Female_01/Textures/f170_hat_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01/Textures/f170_hat_color.tga",
+        "bytes": 6291500,
+        "sha256": "a63971b1abb565d5c009a2e601217e493bb9501f56439e60468ef532fec0020d",
+        "git_blob": "efd7c886f7f0bc14fcb23fe74069de470ebb0e73"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Security_Female_01/Textures/f170_hat_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01/Textures/f170_hat_normal.tga",
+        "bytes": 6291500,
+        "sha256": "d374be266b786c61b87df6a8c3c77d49f642436600a15e41eb1dd401257ab6b7",
+        "git_blob": "1b091d2ab48f55a45055deaa39d4137b58d26312"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Security_Female_01/Textures/f170_head_color.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01/Textures/f170_head_color.tga",
+        "bytes": 12582956,
+        "sha256": "beed938304a690ffc2528253e8f374feeb8a516b7841a61b92651104cc867df2",
+        "git_blob": "6ce3ce689f5960fe0f657d5b1755e6c1795b09d0"
+      },
+      {
+        "path": "raw/Assets/Avatars/Professions/Security_Female_01/Textures/f170_head_normal.tga",
+        "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01/Textures/f170_head_normal.tga",
+        "bytes": 12582956,
+        "sha256": "a70a1a0b8de374bad00651a5f39a3f552a17d69605399241d6c3bb71cd372cf8",
+        "git_blob": "64cc55fdb5d6ff8b6bae14d8cf16b363e2db75fa"
+      }
+    ]
+  },
+  "polyy": {
+    "source": "https://polyyai.itch.io/3d-zombies-pack",
+    "license": "CC0",
+    "zip_bytes": 79674946,
+    "zip_sha256": "5695ead533d6590d69ae9b80b59172da61eb242adb6cb8133f2490edb8d054e5",
+    "all_models": [
+      {
+        "name": "zombie_bathrobe.glb",
+        "bytes": 5751452,
+        "sha256": "f02bd65780adf8f0ecec094c0184edf224ec98219b6c009cebc2700fe12915a7",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_bloater.glb",
+        "bytes": 4014264,
+        "sha256": "994deb00a1321e9cc1f38daf959f16108b2ced6a8852ad01c96895555ebdbfd8",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_brute.glb",
+        "bytes": 4100840,
+        "sha256": "291b7819c417e6ce251459bac4a435d77895deb039f6a5348ae6e53efe67ab10",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_butcher.glb",
+        "bytes": 4390336,
+        "sha256": "28321c2cf1a32056d37d0c6a6ca1e55dece24c80baa55f402e4eb6e8a210f02a",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_chef.glb",
+        "bytes": 4522412,
+        "sha256": "4fcea7105c76f017ffcb87309b2b5de028dd7f4f3798d668c1604b61f3d396cf",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_cop.glb",
+        "bytes": 4951440,
+        "sha256": "69cae47bd168b6d9e76bbe209de5bca2287e39b45df973a2e5beb85dd053440a",
+        "decision": "reprovado visualmente; zombie_cop usado apenas como doador de movimentos"
+      },
+      {
+        "name": "zombie_green_sweater.glb",
+        "bytes": 4514856,
+        "sha256": "6e545066d2547647657325d89bfd1f51b50e24de3de1f7104da08356fb672027",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_grocer.glb",
+        "bytes": 4915584,
+        "sha256": "5242e8bcea18ea65e6bdffacff0aef3128aab9e308a03074beea4e46904eee71",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_office_clerk.glb",
+        "bytes": 4872580,
+        "sha256": "11af49c53363a338cfb39f13a0184d8c31218fca3d93cfa93c50bbb4fd7c0905",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_overalls.glb",
+        "bytes": 4508840,
+        "sha256": "b5b9038e624f3ac03aa5a2cd28c70df8f31e28713c58eb40e9a7476c6f1db3be",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_ragged.glb",
+        "bytes": 4806164,
+        "sha256": "b26c2a4e98c793606d64c280e6a7b2ec9f159854b27b1e8a86e61a54fa7580ff",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_red_dress.glb",
+        "bytes": 4661300,
+        "sha256": "ae770dce27b4e0607a65d41c6aaa242e3515de5201fdb07c9fcd964d58950caa",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_red_hoodie.glb",
+        "bytes": 5416592,
+        "sha256": "c382e87760847303ccf45ee9a0e812dcdaf54800c797fafbda44c0497bd49494",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_rotten_suit.glb",
+        "bytes": 4624408,
+        "sha256": "a3a58c9528657d46754a7a75f76b37ccd399cdd6ee4a3158bcfaac5053d09b38",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_runner.glb",
+        "bytes": 4608316,
+        "sha256": "7a0e7c3c081fec80244268d162c9fcfb40f5fdaaa903dbda5d53fc3b8f8a30d3",
+        "decision": "reprovado visualmente"
+      },
+      {
+        "name": "zombie_yellow_hoodie.glb",
+        "bytes": 5604308,
+        "sha256": "35b2d847c5b736d2674bd25beec290076caee35be7242a5aa95a5208c3cce1a4",
+        "decision": "reprovado visualmente"
+      }
+    ]
+  },
+  "poly_haven": [
+    {
+      "asset": "old_bed_frame",
+      "source": "https://polyhaven.com/a/old_bed_frame",
+      "license": "CC0",
+      "authors": {
+        "Luca B": "All"
+      },
+      "files": [
+        {
+          "path": "models/props/old_bed_frame/old_bed_frame_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_bed_frame/old_bed_frame_1k.gltf",
+          "sha256": "661055e76d292ae5ec812f05077a6870414527c2d63947574ea8fc739e16de08",
+          "bytes": 3326,
+          "md5": "c89bd90f816adc4a0ef7af72d868be51"
+        },
+        {
+          "path": "models/props/old_bed_frame/textures/old_bed_frame_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_bed_frame/old_bed_frame_nor_gl_1k.jpg",
+          "sha256": "4c3d5132ae537a70d30216bb6055273fd00735e13b6c9d5064e0e545227ecba1",
+          "bytes": 642790,
+          "md5": "c202f1b179d7a418ccca622582734f67"
+        },
+        {
+          "path": "models/props/old_bed_frame/textures/old_bed_frame_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_bed_frame/old_bed_frame_diff_1k.jpg",
+          "sha256": "eb9929f07eb43f530562a6ba05d0653f937474ab76e0e5dccea40ec64744a6e0",
+          "bytes": 699001,
+          "md5": "f8ce1aa5413c1473f3bfa5ba95ea72ee"
+        },
+        {
+          "path": "models/props/old_bed_frame/textures/old_bed_frame_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/old_bed_frame/old_bed_frame_arm_1k.jpg",
+          "sha256": "c1f265ff346ede024bd869f7aaab9421212ebc9bedd4e0478cf0c2bec9dd315e",
+          "bytes": 831931,
+          "md5": "7da561d54a3373144e1744e83c901181"
+        },
+        {
+          "path": "models/props/old_bed_frame/old_bed_frame.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/old_bed_frame/old_bed_frame.bin",
+          "sha256": "1dcb3b5d335bd55d9f5a494adb284260042fc663e5c21b9b581a8b301dfffdd3",
+          "bytes": 1864580,
+          "md5": "f385c21ecbcb1da63cfe79cd22124c59"
+        }
+      ]
+    },
+    {
+      "asset": "wheelchair_01",
+      "source": "https://polyhaven.com/a/wheelchair_01",
+      "license": "CC0",
+      "authors": {
+        "Garreth Dean": "All"
+      },
+      "files": [
+        {
+          "path": "models/props/wheelchair_01/wheelchair_01_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wheelchair_01/wheelchair_01_1k.gltf",
+          "sha256": "6a59d638ceb35e46fe543f4b8b5e94b00fe2c6f15045c1d3cd7d9f46de34f645",
+          "bytes": 2702,
+          "md5": "53901a369849ad929d030279a3d1f719"
+        },
+        {
+          "path": "models/props/wheelchair_01/textures/wheelchair_01_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wheelchair_01/wheelchair_01_diff_1k.jpg",
+          "sha256": "15be1e2a5bd86a4c20f99157e8337016f873d4e4f2d3effc656729430214ac00",
+          "bytes": 126137,
+          "md5": "8f3f7ef28ebe675f20fefb8fbafb8ac3"
+        },
+        {
+          "path": "models/props/wheelchair_01/textures/wheelchair_01_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wheelchair_01/wheelchair_01_nor_gl_1k.jpg",
+          "sha256": "534469bf7bb00549fb383f533b7fcc0a7b4256fe59f42ec7495d1f121700f392",
+          "bytes": 210295,
+          "md5": "256c08e1dcf3a937b7d66a845bd21f04"
+        },
+        {
+          "path": "models/props/wheelchair_01/wheelchair_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wheelchair_01/wheelchair_01.bin",
+          "sha256": "66c7c1779171228f1a4691ec572a0346a258f65a88ca71ecc72b81b3bc765996",
+          "bytes": 1183752,
+          "md5": "419414082dc40cae13c9141d8922a218"
+        },
+        {
+          "path": "models/props/wheelchair_01/textures/wheelchair_01_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wheelchair_01/wheelchair_01_arm_1k.jpg",
+          "sha256": "29f5b9aab6d63ca1a218f8e34d03a78e9c92e8d643a8728978882223139c9192",
+          "bytes": 225508,
+          "md5": "4c4d70458a7848b9d4f60d0b2ec84d2c"
+        }
+      ]
+    },
+    {
+      "asset": "metal_office_desk",
+      "source": "https://polyhaven.com/a/metal_office_desk",
+      "license": "CC0",
+      "authors": {
+        "Ulan Cabanilla": "All"
+      },
+      "files": [
+        {
+          "path": "models/props/metal_office_desk/metal_office_desk_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_office_desk/metal_office_desk_1k.gltf",
+          "sha256": "f07032a5ee89aacceebf10fd9fa192c22775ae81861cfb0bdb1594497179373c",
+          "bytes": 13510,
+          "md5": "723956efef6da35ad41494efa5c3b820"
+        },
+        {
+          "path": "models/props/metal_office_desk/textures/metal_office_desk_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_office_desk/metal_office_desk_nor_gl_1k.jpg",
+          "sha256": "f57eb004937e46392151b803e0cb1d88983958d01ad11d93df78a82cfcc6c407",
+          "bytes": 170875,
+          "md5": "bcf6793df61d9b5f097f2b9518866c45"
+        },
+        {
+          "path": "models/props/metal_office_desk/textures/metal_office_desk_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_office_desk/metal_office_desk_diff_1k.jpg",
+          "sha256": "1f02e3e77e8f82a3600664c991bd45c1c187452d61e9ede4336c6f90f7fa3139",
+          "bytes": 470831,
+          "md5": "6a27263c95811fa902ddea6476d610e9"
+        },
+        {
+          "path": "models/props/metal_office_desk/textures/metal_office_desk_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_office_desk/metal_office_desk_arm_1k.jpg",
+          "sha256": "752916dd9bf8a163dc7e0d3673900791ee6d558bbe23894263ac92b42387f51b",
+          "bytes": 721614,
+          "md5": "fb76b1e17f07592608d3f144fce4bfce"
+        },
+        {
+          "path": "models/props/metal_office_desk/metal_office_desk.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_office_desk/metal_office_desk.bin",
+          "sha256": "65b558f41a75ad4822e31cc2a97eb34ed359199279a6bfbd650deb27cef78767",
+          "bytes": 229700,
+          "md5": "96f258b9a64d36ca011f44de23da7c65"
+        }
+      ]
+    },
+    {
+      "asset": "painted_wooden_cabinet",
+      "source": "https://polyhaven.com/a/painted_wooden_cabinet",
+      "license": "CC0",
+      "authors": {
+        "Kirill Sannikov": "All"
+      },
+      "files": [
+        {
+          "path": "models/props/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf",
+          "sha256": "ce04543cdb10e05fe9c2cc08e9c118b16c1c717a07bcbfac9b99859465c8d1ed",
+          "bytes": 9253,
+          "md5": "43f7a37a61773dadbafd46ab51b97c9e"
+        },
+        {
+          "path": "models/props/painted_wooden_cabinet/textures/painted_wooden_cabinet_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet/painted_wooden_cabinet_diff_1k.jpg",
+          "sha256": "2dbed9f9ec8e49fc2e87de8cd86e2029a80e9001b5102b4e47c7dfa913f34d89",
+          "bytes": 688654,
+          "md5": "cab7d6088249cb2687e0c79b2cdf62c5"
+        },
+        {
+          "path": "models/props/painted_wooden_cabinet/textures/painted_wooden_cabinet_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet/painted_wooden_cabinet_arm_1k.jpg",
+          "sha256": "34e0bcb00a62704d85161d41e844e798d4f894e416e7769079d50a21d561d171",
+          "bytes": 622122,
+          "md5": "616ce8f1c545087c463b79e7bea952a6"
+        },
+        {
+          "path": "models/props/painted_wooden_cabinet/textures/painted_wooden_cabinet_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet/painted_wooden_cabinet_nor_gl_1k.jpg",
+          "sha256": "e94edf68faeaf68016c28da9b9f299bb38c57463acd94130ecf98dcaef790016",
+          "bytes": 463678,
+          "md5": "e39fdc39e2fce036fd7a904ea3862671"
+        },
+        {
+          "path": "models/props/painted_wooden_cabinet/painted_wooden_cabinet.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_cabinet/painted_wooden_cabinet.bin",
+          "sha256": "1023d773d84c42f2709ec297247d90b0e2833e37241fbe852e2f33b41ae10cda",
+          "bytes": 78072,
+          "md5": "c86f9e483a0da1d5a9f68b08099a4166"
+        }
+      ]
+    },
+    {
+      "asset": "vintage_radio_transceiver",
+      "source": "https://polyhaven.com/a/vintage_radio_transceiver",
+      "license": "CC0",
+      "authors": {
+        "Mateusz Sadek": "All"
+      },
+      "files": [
+        {
+          "path": "models/props/vintage_radio_transceiver/vintage_radio_transceiver_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_radio_transceiver/vintage_radio_transceiver_1k.gltf",
+          "sha256": "556b668305968576b00d9f809070cb6b193b62d30c39e46b8c05cc34911757c3",
+          "bytes": 25848,
+          "md5": "abe85407660ef17f41faab948c7833ac"
+        },
+        {
+          "path": "models/props/vintage_radio_transceiver/textures/vintage_radio_transceiver_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_nor_gl_1k.jpg",
+          "sha256": "2f8136500d3a82cdab92efb12f6871656b4f6f920aa85f639156ba22c97b2ce4",
+          "bytes": 575198,
+          "md5": "854e6576a2f1e61ca311071baa89a435"
+        },
+        {
+          "path": "models/props/vintage_radio_transceiver/textures/vintage_radio_transceiver_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_diff_1k.jpg",
+          "sha256": "a730d1fa041bdead966ed04d501638de839ebde0163a64becac2132d9268bfe6",
+          "bytes": 754292,
+          "md5": "368967f76872933710e77959659bda95"
+        },
+        {
+          "path": "models/props/vintage_radio_transceiver/textures/vintage_radio_transceiver_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_arm_1k.jpg",
+          "sha256": "86e404440f9ccea0d6d554810bb5d98d4d7c6052271a97c82180238f1d0b6450",
+          "bytes": 943816,
+          "md5": "0bd1286f0c4cebbea0f3498e4453f72e"
+        },
+        {
+          "path": "models/props/vintage_radio_transceiver/textures/vintage_radio_transceiver_accessories_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_accessories_nor_gl_1k.jpg",
+          "sha256": "0d64ee0718c78f49ad5ef9a13c4eddb92afa9a9dd0f52da1c5bd5778e1367d6b",
+          "bytes": 591038,
+          "md5": "f61ff0918376a7f7a0b40ab3ccbc20ef"
+        },
+        {
+          "path": "models/props/vintage_radio_transceiver/textures/vintage_radio_transceiver_accessories_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_accessories_diff_1k.jpg",
+          "sha256": "54b544c6fd2e478ae75e1e5ac0361d95c423b6be393819e6df8965e119d53c3a",
+          "bytes": 739039,
+          "md5": "858f7c7cf0c1ab38457b4dc70abbd82b"
+        },
+        {
+          "path": "models/props/vintage_radio_transceiver/textures/vintage_radio_transceiver_accessories_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_radio_transceiver/vintage_radio_transceiver_accessories_arm_1k.jpg",
+          "sha256": "c3aa2b5f4bfe0fbc7409556b400b2159edb14d6b77cd14e501c6b875144db362",
+          "bytes": 932225,
+          "md5": "1951d58a87ae545213f642a0f4b30148"
+        },
+        {
+          "path": "models/props/vintage_radio_transceiver/vintage_radio_transceiver.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_radio_transceiver/vintage_radio_transceiver.bin",
+          "sha256": "392976de8f78517141a42c8a4685463c8db508d3ce4ac04e7235d6a5374c0de1",
+          "bytes": 1740024,
+          "md5": "81b1c00a7fe0254f6d507bb80111368f"
+        }
+      ]
+    }
+  ],
+  "delivered": [
+    {
+      "path": "candidatos/interiores/metal_office_desk/metal_office_desk.bin",
+      "bytes": 229700,
+      "sha256": "65b558f41a75ad4822e31cc2a97eb34ed359199279a6bfbd650deb27cef78767"
+    },
+    {
+      "path": "candidatos/interiores/metal_office_desk/metal_office_desk_1k.gltf",
+      "bytes": 13510,
+      "sha256": "f07032a5ee89aacceebf10fd9fa192c22775ae81861cfb0bdb1594497179373c"
+    },
+    {
+      "path": "candidatos/interiores/metal_office_desk/textures/metal_office_desk_arm_1k.jpg",
+      "bytes": 721614,
+      "sha256": "752916dd9bf8a163dc7e0d3673900791ee6d558bbe23894263ac92b42387f51b"
+    },
+    {
+      "path": "candidatos/interiores/metal_office_desk/textures/metal_office_desk_diff_1k.jpg",
+      "bytes": 470831,
+      "sha256": "1f02e3e77e8f82a3600664c991bd45c1c187452d61e9ede4336c6f90f7fa3139"
+    },
+    {
+      "path": "candidatos/interiores/metal_office_desk/textures/metal_office_desk_nor_gl_1k.jpg",
+      "bytes": 170875,
+      "sha256": "f57eb004937e46392151b803e0cb1d88983958d01ad11d93df78a82cfcc6c407"
+    },
+    {
+      "path": "candidatos/interiores/old_bed_frame/old_bed_frame.bin",
+      "bytes": 1864580,
+      "sha256": "1dcb3b5d335bd55d9f5a494adb284260042fc663e5c21b9b581a8b301dfffdd3"
+    },
+    {
+      "path": "candidatos/interiores/old_bed_frame/old_bed_frame_1k.gltf",
+      "bytes": 3326,
+      "sha256": "661055e76d292ae5ec812f05077a6870414527c2d63947574ea8fc739e16de08"
+    },
+    {
+      "path": "candidatos/interiores/old_bed_frame/textures/old_bed_frame_arm_1k.jpg",
+      "bytes": 831931,
+      "sha256": "c1f265ff346ede024bd869f7aaab9421212ebc9bedd4e0478cf0c2bec9dd315e"
+    },
+    {
+      "path": "candidatos/interiores/old_bed_frame/textures/old_bed_frame_diff_1k.jpg",
+      "bytes": 699001,
+      "sha256": "eb9929f07eb43f530562a6ba05d0653f937474ab76e0e5dccea40ec64744a6e0"
+    },
+    {
+      "path": "candidatos/interiores/old_bed_frame/textures/old_bed_frame_nor_gl_1k.jpg",
+      "bytes": 642790,
+      "sha256": "4c3d5132ae537a70d30216bb6055273fd00735e13b6c9d5064e0e545227ecba1"
+    },
+    {
+      "path": "candidatos/interiores/painted_wooden_cabinet/painted_wooden_cabinet.bin",
+      "bytes": 78072,
+      "sha256": "1023d773d84c42f2709ec297247d90b0e2833e37241fbe852e2f33b41ae10cda"
+    },
+    {
+      "path": "candidatos/interiores/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf",
+      "bytes": 9253,
+      "sha256": "ce04543cdb10e05fe9c2cc08e9c118b16c1c717a07bcbfac9b99859465c8d1ed"
+    },
+    {
+      "path": "candidatos/interiores/painted_wooden_cabinet/textures/painted_wooden_cabinet_arm_1k.jpg",
+      "bytes": 622122,
+      "sha256": "34e0bcb00a62704d85161d41e844e798d4f894e416e7769079d50a21d561d171"
+    },
+    {
+      "path": "candidatos/interiores/painted_wooden_cabinet/textures/painted_wooden_cabinet_diff_1k.jpg",
+      "bytes": 688654,
+      "sha256": "2dbed9f9ec8e49fc2e87de8cd86e2029a80e9001b5102b4e47c7dfa913f34d89"
+    },
+    {
+      "path": "candidatos/interiores/painted_wooden_cabinet/textures/painted_wooden_cabinet_nor_gl_1k.jpg",
+      "bytes": 463678,
+      "sha256": "e94edf68faeaf68016c28da9b9f299bb38c57463acd94130ecf98dcaef790016"
+    },
+    {
+      "path": "candidatos/interiores/pilots/old_bed_frame-pilot.glb",
+      "bytes": 2787712,
+      "sha256": "920c1e76f854adb28663b69ec3f61021bdff673eecf76e5bf12be46c8b0f4b49"
+    },
+    {
+      "path": "candidatos/interiores/pilots/old_bed_frame-pilot_old_bed_frame_arm_1k.jpg",
+      "bytes": 831931,
+      "sha256": "c1f265ff346ede024bd869f7aaab9421212ebc9bedd4e0478cf0c2bec9dd315e"
+    },
+    {
+      "path": "candidatos/interiores/pilots/old_bed_frame-pilot_old_bed_frame_diff_1k.jpg",
+      "bytes": 699001,
+      "sha256": "eb9929f07eb43f530562a6ba05d0653f937474ab76e0e5dccea40ec64744a6e0"
+    },
+    {
+      "path": "candidatos/interiores/pilots/old_bed_frame-pilot_old_bed_frame_nor_gl_1k.jpg",
+      "bytes": 642790,
+      "sha256": "4c3d5132ae537a70d30216bb6055273fd00735e13b6c9d5064e0e545227ecba1"
+    },
+    {
+      "path": "candidatos/interiores/pilots/vintage_radio_transceiver-pilot.glb",
+      "bytes": 5102240,
+      "sha256": "a12e38ea3f6da08e878a5786340fa215ecb57d68a97f517a72ff61ea2b985cac"
+    },
+    {
+      "path": "candidatos/interiores/pilots/vintage_radio_transceiver-pilot_vintage_radio_transceiver_accessories_arm_1k.jpg",
+      "bytes": 932225,
+      "sha256": "c3aa2b5f4bfe0fbc7409556b400b2159edb14d6b77cd14e501c6b875144db362"
+    },
+    {
+      "path": "candidatos/interiores/pilots/vintage_radio_transceiver-pilot_vintage_radio_transceiver_accessories_diff_1k.jpg",
+      "bytes": 739039,
+      "sha256": "54b544c6fd2e478ae75e1e5ac0361d95c423b6be393819e6df8965e119d53c3a"
+    },
+    {
+      "path": "candidatos/interiores/pilots/vintage_radio_transceiver-pilot_vintage_radio_transceiver_accessories_nor_gl_1k.jpg",
+      "bytes": 591038,
+      "sha256": "0d64ee0718c78f49ad5ef9a13c4eddb92afa9a9dd0f52da1c5bd5778e1367d6b"
+    },
+    {
+      "path": "candidatos/interiores/pilots/vintage_radio_transceiver-pilot_vintage_radio_transceiver_arm_1k.jpg",
+      "bytes": 943816,
+      "sha256": "86e404440f9ccea0d6d554810bb5d98d4d7c6052271a97c82180238f1d0b6450"
+    },
+    {
+      "path": "candidatos/interiores/pilots/vintage_radio_transceiver-pilot_vintage_radio_transceiver_diff_1k.jpg",
+      "bytes": 754292,
+      "sha256": "a730d1fa041bdead966ed04d501638de839ebde0163a64becac2132d9268bfe6"
+    },
+    {
+      "path": "candidatos/interiores/pilots/vintage_radio_transceiver-pilot_vintage_radio_transceiver_nor_gl_1k.jpg",
+      "bytes": 575198,
+      "sha256": "2f8136500d3a82cdab92efb12f6871656b4f6f920aa85f639156ba22c97b2ce4"
+    },
+    {
+      "path": "candidatos/interiores/pilots/wheelchair_01-pilot.glb",
+      "bytes": 1045432,
+      "sha256": "589d8c77cb696572b49025239b7a23ecddfc5f6bdb91cd23c47c579b7a0e2935"
+    },
+    {
+      "path": "candidatos/interiores/pilots/wheelchair_01-pilot_wheelchair_01_arm_1k.jpg",
+      "bytes": 225508,
+      "sha256": "29f5b9aab6d63ca1a218f8e34d03a78e9c92e8d643a8728978882223139c9192"
+    },
+    {
+      "path": "candidatos/interiores/pilots/wheelchair_01-pilot_wheelchair_01_diff_1k.jpg",
+      "bytes": 126137,
+      "sha256": "15be1e2a5bd86a4c20f99157e8337016f873d4e4f2d3effc656729430214ac00"
+    },
+    {
+      "path": "candidatos/interiores/pilots/wheelchair_01-pilot_wheelchair_01_nor_gl_1k.jpg",
+      "bytes": 210295,
+      "sha256": "534469bf7bb00549fb383f533b7fcc0a7b4256fe59f42ec7495d1f121700f392"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/textures/vintage_radio_transceiver_accessories_arm_1k.jpg",
+      "bytes": 932225,
+      "sha256": "c3aa2b5f4bfe0fbc7409556b400b2159edb14d6b77cd14e501c6b875144db362"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/textures/vintage_radio_transceiver_accessories_diff_1k.jpg",
+      "bytes": 739039,
+      "sha256": "54b544c6fd2e478ae75e1e5ac0361d95c423b6be393819e6df8965e119d53c3a"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/textures/vintage_radio_transceiver_accessories_nor_gl_1k.jpg",
+      "bytes": 591038,
+      "sha256": "0d64ee0718c78f49ad5ef9a13c4eddb92afa9a9dd0f52da1c5bd5778e1367d6b"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/textures/vintage_radio_transceiver_arm_1k.jpg",
+      "bytes": 943816,
+      "sha256": "86e404440f9ccea0d6d554810bb5d98d4d7c6052271a97c82180238f1d0b6450"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/textures/vintage_radio_transceiver_diff_1k.jpg",
+      "bytes": 754292,
+      "sha256": "a730d1fa041bdead966ed04d501638de839ebde0163a64becac2132d9268bfe6"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/textures/vintage_radio_transceiver_nor_gl_1k.jpg",
+      "bytes": 575198,
+      "sha256": "2f8136500d3a82cdab92efb12f6871656b4f6f920aa85f639156ba22c97b2ce4"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/vintage_radio_transceiver.bin",
+      "bytes": 1740024,
+      "sha256": "392976de8f78517141a42c8a4685463c8db508d3ce4ac04e7235d6a5374c0de1"
+    },
+    {
+      "path": "candidatos/interiores/vintage_radio_transceiver/vintage_radio_transceiver_1k.gltf",
+      "bytes": 25848,
+      "sha256": "556b668305968576b00d9f809070cb6b193b62d30c39e46b8c05cc34911757c3"
+    },
+    {
+      "path": "candidatos/interiores/wheelchair_01/textures/wheelchair_01_arm_1k.jpg",
+      "bytes": 225508,
+      "sha256": "29f5b9aab6d63ca1a218f8e34d03a78e9c92e8d643a8728978882223139c9192"
+    },
+    {
+      "path": "candidatos/interiores/wheelchair_01/textures/wheelchair_01_diff_1k.jpg",
+      "bytes": 126137,
+      "sha256": "15be1e2a5bd86a4c20f99157e8337016f873d4e4f2d3effc656729430214ac00"
+    },
+    {
+      "path": "candidatos/interiores/wheelchair_01/textures/wheelchair_01_nor_gl_1k.jpg",
+      "bytes": 210295,
+      "sha256": "534469bf7bb00549fb383f533b7fcc0a7b4256fe59f42ec7495d1f121700f392"
+    },
+    {
+      "path": "candidatos/interiores/wheelchair_01/wheelchair_01.bin",
+      "bytes": 1183752,
+      "sha256": "66c7c1779171228f1a4691ec572a0346a258f65a88ca71ecc72b81b3bc765996"
+    },
+    {
+      "path": "candidatos/interiores/wheelchair_01/wheelchair_01_1k.gltf",
+      "bytes": 2702,
+      "sha256": "6a59d638ceb35e46fe543f4b8b5e94b00fe2c6f15045c1d3cd7d9f46de34f645"
+    },
+    {
+      "path": "candidatos/personagens/Business_Female_01.glb",
+      "bytes": 7530592,
+      "sha256": "24d080870b82d6eb4a2a4e2f8a93b050f7888674aac8c0b9145a4da34a925c8e"
+    },
+    {
+      "path": "candidatos/personagens/Infectado_Civil.glb",
+      "bytes": 6688552,
+      "sha256": "7c2480555ee6f497635e8429da8bf477dd38dfc5c73f351633c1c091e22d6940"
+    },
+    {
+      "path": "candidatos/personagens/Infectado_Medico.glb",
+      "bytes": 6976736,
+      "sha256": "afa0021f1ebe501ecaa81d35d527944e6b406fa456869e7be4d09ef9e9b16ed1"
+    },
+    {
+      "path": "candidatos/personagens/Infectado_Policial.glb",
+      "bytes": 9609760,
+      "sha256": "7c07b0943c8b70a4aa66bd4c54f2efd4369aac2ab88448fcdbd6d9fa48a3d065"
+    },
+    {
+      "path": "candidatos/personagens/Male_Adult_02.glb",
+      "bytes": 6756700,
+      "sha256": "8f070a7ca4103f17163a47abe655f1376edff22a94b8ea07730f2d2e16418783"
+    },
+    {
+      "path": "candidatos/personagens/Medical_Male_01.glb",
+      "bytes": 7100772,
+      "sha256": "cadff0b8b7906c656db8e0f692e6b36b430416fffa3079bf2b0b3098d1569177"
+    },
+    {
+      "path": "candidatos/personagens/Police_Female_01.glb",
+      "bytes": 10483684,
+      "sha256": "ef4473da5f46a9dbe93495c525e9a991ab58a6a0a35f45f9e20089febfd24572"
+    },
+    {
+      "path": "candidatos/personagens/Police_Male_02.glb",
+      "bytes": 9365052,
+      "sha256": "5541dbb1b31dba5d9e136d51a8962fa897ef4fe7b3a69e83d94f754801d3a31d"
+    },
+    {
+      "path": "candidatos/personagens/Security_Female_01.glb",
+      "bytes": 6466464,
+      "sha256": "66bf3550f45d2f59ce85dc2b97dc4b813e72ecb6f9804426269738cf5d6b8696"
+    },
+    {
+      "path": "referencias_nao_integrar/zombie_cop.glb",
+      "bytes": 4951440,
+      "sha256": "69cae47bd168b6d9e76bbe209de5bca2287e39b45df973a2e5beb85dd053440a"
+    }
+  ]
+}
