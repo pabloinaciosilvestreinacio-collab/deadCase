@@ -1,0 +1,15 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+22 walk (0.0, 0.0, 28.2) mira false
+46 run (0.0, 0.0, 26.23832) mira false
+72 crouch (0.0, 0.0, 24.5761) mira false
+108 idle (0.0, 0.0, 24.4261) mira true
+Desvio da palma 0.00202043890022
+111 idle (0.0, 0.0, 24.4261) mira true
+114 idle (0.0, 0.0, 24.4261) mira true
+Desvio da palma 0.00000009313226
+128 idle (0.0, 0.0, 24.4261) mira false
+Pares 32 deslocamento médio antes/depois (m) 0.10196092182014 / 0.09137700006249

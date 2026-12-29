@@ -1,0 +1,221 @@
+extends SceneTree
+
+# Entrada de laboratório. Não muda a cena exportada nem os controles.
+const MODEL := "res://docs/evidencias/rocketbox/ual/patrulha.glb"
+var pilot: Node3D
+var motion: AnimationPlayer
+var player: CharacterBody3D
+var hands: Grip
+var base_parts: Array[Node] = []
+var using_base := false
+
+class Grip extends SkeletonModifier3D:
+	var actor: CharacterBody3D
+	var weight := 0.0
+	var palm := Vector3.ZERO
+
+	func turn(rig: Skeleton3D, joint: String, tip: String, direction: Vector3) -> void:
+		var index := rig.find_bone(joint)
+		var pose := rig.get_bone_global_pose(index)
+		var axis := rig.get_bone_global_pose(rig.find_bone(tip)).origin-pose.origin
+		var wanted := rig.global_basis.inverse()*actor.global_basis*direction
+		var delta := Quaternion(axis.normalized(),wanted.normalized())
+		pose.basis = Basis(Quaternion.IDENTITY.slerp(delta,weight))*pose.basis
+		rig.set_bone_global_pose(index,pose)
+
+	var anchors := {}
+	var last := {}
+	var pairs := 0
+	var drift_before := 0.0
+	var drift_after := 0.0
+	var measure := false
+
+	func plant(rig: Skeleton3D,side: String) -> void:
+		var prefix := "Bip01 "+side+" "
+		var hip := rig.find_bone(prefix+"Thigh")
+		var knee := rig.find_bone(prefix+"Calf")
+		var foot := rig.find_bone(prefix+"Foot")
+		var toe := rig.find_bone(prefix+"Toe0")
+		var marker := rig.to_global(rig.get_bone_global_pose(toe).origin)
+		var gap := marker.y-actor.global_position.y
+		if not actor.is_on_floor() or gap>.055 or actor.velocity.length()<.25:
+			anchors.erase(side)
+			return
+		if not anchors.has(side):
+			if gap>.025:
+				return
+			anchors[side]=marker
+		var drift: Vector3 = anchors[side]-marker
+		drift.y=0
+		var shift := drift.limit_length(.105)*(1.0-smoothstep(.026,.055,gap))
+		var a := rig.get_bone_global_pose(hip)
+		var b := rig.get_bone_global_pose(knee)
+		var c := rig.get_bone_global_pose(foot)
+		var thigh := b.origin-a.origin
+		var shin := c.origin-b.origin
+		var reach := c.origin-a.origin+rig.global_basis.inverse()*shift
+		var axis := reach.normalized()
+		var span := minf(reach.length(),thigh.length()+shin.length()-.0001)
+		var along := (span*span+thigh.length_squared()-shin.length_squared())/(2*maxf(.001,span))
+		var bend := (rig.global_basis.inverse()*-actor.global_basis.z).slide(axis)
+		if bend.length_squared()<.00001:
+			return
+		var upper := axis*along+bend.normalized()*sqrt(maxf(0,thigh.length_squared()-along*along))
+		a.basis = Basis(Quaternion(thigh.normalized(),upper.normalized()))*a.basis
+		b.origin = a.origin+upper
+		b.basis = Basis(Quaternion(shin.normalized(),(axis*span-upper).normalized()))*b.basis
+		c.origin = a.origin+axis*span
+		rig.set_bone_global_pose(hip,a)
+		rig.set_bone_global_pose(knee,b)
+		rig.set_bone_global_pose(foot,c)
+
+	func _process_modification() -> void:
+		var rig := get_skeleton()
+		for side in ["L","R"]:
+			var toe := rig.find_bone("Bip01 "+side+" Toe0")
+			var raw := rig.to_global(rig.get_bone_global_pose(toe).origin)
+			plant(rig,side)
+			var adjusted := rig.to_global(rig.get_bone_global_pose(toe).origin)
+			if measure and raw.y-actor.global_position.y<.04:
+				if last.has(side):
+					var prior: Array = last[side]
+					drift_before += (raw-Vector3(prior[0])).slide(Vector3.UP).length()
+					drift_after += (adjusted-Vector3(prior[1])).slide(Vector3.UP).length()
+					pairs+=1
+				last[side]=[raw,adjusted]
+			else:
+				last.erase(side)
+		if weight>0:
+			for side in ["R","L"]:
+				var prefix: String = "Bip01 "+side+" "
+				var sign_x := 1.0 if side=="R" else -1.0
+				turn(rig,prefix+"UpperArm",prefix+"Forearm",Vector3(.08*sign_x,-.56 if side=="L" else -.25,-1))
+				turn(rig,prefix+"Forearm",prefix+"Hand",Vector3(-.60*sign_x,.81 if side=="L" else .48,-1))
+				turn(rig,prefix+"Hand",prefix+"Finger2",Vector3(-.07*sign_x,.30 if side=="L" else -.3,-1))
+				for digit in range(1,5):
+					var finger := prefix+"Finger"+str(digit)
+					var bent := .32 if digit==1 and side=="R" else 1.0
+					turn(rig,finger,finger+"1",Vector3(-sign_x*.52,-bent,-.32))
+					turn(rig,finger+"1",finger+"2",Vector3(-sign_x*.58,-.45,bent*.46))
+		var wrist := rig.get_bone_global_pose(rig.find_bone("Bip01 R Hand")).origin
+		var knuckle := rig.get_bone_global_pose(rig.find_bone("Bip01 R Finger2")).origin
+		palm = rig.to_global(wrist.lerp(knuckle,.94))
+		var forward := (rig.global_basis*(knuckle-wrist)).normalized()
+		var look: Vector3 = -actor.camera.global_basis.z
+		var direction := forward.slerp(look,weight).normalized()
+		var up := actor.global_basis.x if absf(direction.y)>.97 else Vector3.UP
+		if not rig.is_visible_in_tree():
+			return
+		actor.weapon_visual.global_transform = Transform3D(Basis.looking_at(direction,up),palm)
+
+func _initialize():
+	scene_changed.connect(attach)
+	call_deferred("change_scene_to_file","res://scenes/Main.tscn")
+
+func attach():
+	player = current_scene.get_node("Player")
+	var args := OS.get_cmdline_user_args()
+	if not args.has("base"):
+		var state := GLTFState.new()
+		var loader := GLTFDocument.new()
+		if loader.append_from_file(MODEL,state)!=OK:
+			quit(1)
+			return
+		pilot = loader.generate_scene(state)
+		player.add_child(pilot)
+		pilot.rotation.y = PI
+		motion = pilot.find_children("*","AnimationPlayer")[0]
+		for clip in motion.get_animation_list():
+			motion.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+		motion.play("idle")
+		var original = player.human_visual.find_child("Skeleton3D",true,false)
+		original.skeleton_updated.disconnect(player._align_weapon_visual)
+		original.skeleton_updated.connect(func():
+			if using_base:
+				player._align_weapon_visual(original,original.find_bone("wrist.R")))
+		var rig = pilot.find_children("*","Skeleton3D")[0]
+		hands = Grip.new()
+		hands.actor = player
+		rig.add_child(hands)
+		base_parts.clear()
+		using_base = false
+		for mesh in player.human_visual.find_children("*","MeshInstance3D",true,false):
+			if mesh.visible:
+				base_parts.append(mesh)
+				mesh.hide()
+		if not physics_frame.is_connected(sync):
+			physics_frame.connect(sync)
+	if args.has("qa"):
+		call_deferred("prove",args[0])
+
+func sync():
+	if not is_instance_valid(player) or paused:
+		return
+	var fallback = player.dead or player.dodge_timer>0 or player.hit_reaction_timer>0 or player.melee_timer>0 or player.interaction_pose_timer>0
+	pilot.visible = player.visual.visible and not fallback
+	if fallback != using_base:
+		using_base = fallback
+		for part in base_parts:
+			part.visible = using_base
+	var speed := Vector2(player.velocity.x,player.velocity.z).length()
+	var clip := "crouch" if player.crouching else ("idle" if speed<.25 else ("run" if speed>4.3 else "walk"))
+	if motion.current_animation!=clip:
+		motion.play(clip,.16)
+	motion.speed_scale = 1.0 if clip=="idle" else clampf(speed/{"walk":2.1,"run":3.6,"crouch":1.25}[clip],0,1.65)
+	hands.weight = move_toward(hands.weight,1.0 if player.aiming else 0.0,6.0/Engine.physics_ticks_per_second)
+
+
+func prove(folder: String):
+	RenderingServer.render_loop_enabled=false
+	var ui = current_scene.get_node("GameUI")
+	ui._begin_mission()
+	ui.hide()
+	var state = root.get_node("GameState")
+	var lens := Camera3D.new()
+	current_scene.add_child(lens)
+	var start := player.position
+	var ok := true
+	for tick in 129:
+		match tick:
+			4: Input.action_press("move_forward")
+			32: Input.action_press("run")
+			52:
+				Input.action_release("run")
+				Input.action_press("crouch")
+			76:
+				Input.action_release("crouch")
+				Input.action_release("move_forward")
+			88:
+				state.has_weapon=true
+				state.inventory_changed.emit(state.inventory)
+				Input.action_press("aim")
+			116: Input.action_release("aim")
+		await physics_frame
+		if hands:
+			hands.measure = tick<76
+		if tick not in [22,46,72,108,111,114,128]:
+			continue
+		if tick in [111,114]:
+			lens.global_position=player.global_position+Vector3(-.82 if tick==111 else .92,1.52,-1.08)
+			lens.look_at(player.global_position+Vector3(0,1.39,-.28))
+			lens.current=true
+		else:
+			player.camera.current=true
+		paused=true
+		if DisplayServer.get_name()!="headless":
+			RenderingServer.render_loop_enabled=true
+			await RenderingServer.frame_post_draw
+			var file := ("piloto" if pilot else "base")+str(tick)+".jpg"
+			ok = ok and root.get_texture().get_image().save_jpg(folder.path_join(file),.95)==OK
+			RenderingServer.render_loop_enabled=false
+		print(tick," ",motion.current_animation if pilot else player.human_anim.current_animation," ",player.position," mira ",player.aiming)
+		if tick==108 or tick==114:
+			ok = ok and player.aiming and player.weapon_visual.visible
+			if hands:
+				print("Desvio da palma ",hands.palm.distance_to(player.weapon_visual.global_position))
+				ok = ok and hands.weight>.98 and hands.palm.distance_to(player.weapon_visual.global_position)<.015
+		paused=false
+	if hands:
+		print("Pares ",hands.pairs," deslocamento médio antes/depois (m) ",hands.drift_before/maxi(1,hands.pairs)," / ",hands.drift_after/maxi(1,hands.pairs))
+		ok = ok and hands.pairs>0
+	quit(0 if ok and start.distance_to(player.position)>3 else 1)

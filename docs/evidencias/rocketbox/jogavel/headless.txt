@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+22 walk (0.0, 0.0, 28.2) mira false
+46 run (0.0, 0.0, 26.17166) mira false
+72 crouch (0.0, 0.0, 24.40444) mira false
+108 idle (0.0, 0.0, 24.2211) mira true
+Desvio da palma 0.00000195449979
+111 idle (0.0, 0.0, 24.2211) mira true
+114 idle (0.0, 0.0, 24.2211) mira true
+Desvio da palma 0.00000005215406
+128 idle (0.0, 0.0, 24.2211) mira false
+Pares 34 deslocamento médio antes/depois (m) 0.10085400482914 / 0.08777194938568

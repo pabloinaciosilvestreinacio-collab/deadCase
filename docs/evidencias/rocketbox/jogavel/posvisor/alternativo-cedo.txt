@@ -1,0 +1,30 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Door_Reception em (0.0, 0.189132, 21.84225) vida 100
+Employee em (0.0, 0.000265, 18.73974) vida 100
+ReceptionRadioDistraction em (0.0, 0.000265, 18.73974) vida 100
+Document_D01 em (-1.787891, 0.000265, 18.04927) vida 100
+Document_D04 em (3.501139, 0.000265, 14.83558) vida 100
+Door_Storage em (18.16854, 0.000941, 7.497191) vida 100
+PistolPickup em (18.00513, 0.000941, 0.86577) vida 100
+PistolPickup em (18.00513, 0.000941, 0.86577) vida 100
+BandagePickup em (17.0413, 0.000941, 0.971716) vida 100
+BandagePickup em (17.0413, 0.000941, 0.971716) vida 100
+MedkitPickup em (16.00802, 0.000941, 0.987624) vida 100
+MedkitPickup em (16.00802, 0.000941, 0.987624) vida 100
+AmmoPickup em (19.37472, 0.000941, 0.989865) vida 100
+AmmoPickup em (19.37472, 0.000941, 0.989865) vida 100
+FusePickup em (20.40805, 0.000941, 0.989984) vida 100
+FusePickup em (20.40805, 0.000941, 0.989984) vida 100
+Service07 em (-20.16487, 0.000941, -7.304457) vida 100
+Door_Cabana07 em (-20.01635, 0.000941, 3.511931) vida 72
+Door_Infirmary em (20.12664, 0.000841, -11.76802) vida 72
+Document_D03 em (22.83344, 0.000841, -16.51367) vida 72
+InjuredSurvivor em (18.90755, 0.000841, -17.95168) vida 72
+Document_D05 em (18.60038, 0.000942, -22.20823) vida 72
+ArchitectureFixes/Door_GeneratorRoom em (-0.114766, 0.000942, -21.90437) vida 72
+Document_D06 em (5.243618, 0.020943, -28.209) vida 72
+GeneratorInteractable em (2.160675, 0.020047, -27.16838) vida 72
+GeneratorInteractable em (2.160675, 0.020047, -27.16838) vida 72
+ExtractionPoint em (-22.0688, 0.075089, -26.95584) vida 72
+Documentos 6 resgate false extração true
