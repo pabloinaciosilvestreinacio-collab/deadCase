@@ -1,0 +1,41 @@
+# Base de conhecimento — DEAD CASE Research
+
+## Índice de referências e decisão
+
+| Disciplina | Conhecimento acumulado | Consulta canônica |
+| --- | --- | --- |
+| Game design / narrativa | Loop exploração → pistas → dedução/puzzle → escolha/risco → consequência → retorno; A–G, múltiplas rotas, tensão/descanso, descobertas independentes. | [P0–P7/P3](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md), [guia §§ 1, 5, 8, 9](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md), Studio encerrado |
+| Arte / level | Ordem de qualidade piloto e propagação, geometria, volumetria, trilhas, placa/mapa turístico, arquitetura, interiores, gerador e extração, névoa/água, retorno alterado. | [Bíblia e imagem](../../BIBLIA_REFERENCIAS.md), [guia §§ 1, 4, 9](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md) |
+| Assets / rig | MakeHuman/MPFB, Polyy, UAL, KinemIQ, 100STYLE, candidatos de props Poly Haven; validar licença/redistribuição, rig/retarget, escala, rest pose, alvos de animação e material. | [guia §§ 3–4](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md), [créditos](../../ASSET_CREDITS.md) |
+| Programação / mecânicas | Godot 4.8, input/câmera, FSM/Navigation, AnimationTree, persistência e interações; compatibilidade, evitar duplicação, testes de regressão. | [guia §§ 2, 7, 9](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md), [matriz](../../MATRIZ_RASTREABILIDADE.md), [bugs](../../BUGS.md), HEAD real |
+| UX / áudio | HUD contextual, menu/idiomas, onboarding ambiental, diário/legendas, remapeamento, clareza de som e ameaça, acessibilidade; não copiar UI. | [guia §§ 6, 9](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md), Bíblia iconografia/UI |
+| QA / performance / produção | Medição por setor, mediana/p95, memória, draw calls, captura real antes/depois, testes de save/rotas e playtest cego; build Windows, estágio piloto, QA overlay, CI opcional sem custo. | [guia §§ 7–9](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md), [P0/P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md), [teste manual](../../TESTE_MANUAL.md) |
+
+O [guia integral](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md) contém as fontes primárias, links específicos, recursos e critérios que fundamentam a tabela. Não substitua sua leitura por este índice. As seis skills de game dev devem ser combinadas conforme a pergunta. O perfil Codex segue o [formato oficial de subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+
+## Método de avaliação
+
+1. Identificar prioridade e problema observado com arquivo/commit ou feedback humano. Distinguir do que se deseja adicionar.
+2. Examinar o projeto: o que existe? quais contratos, estados, dependências e riscos? Não inferir progresso a partir de descrição.
+3. Consultar pesquisa existente e fonte primária atual. Em assets, confirmar termos no autor e licença exata da versão; em referências, extrair princípio de design; em APIs, versão compatível.
+4. Comparar opção de menor risco com alternativa plausível; avaliar impacto **no jogador**, custo de produção, desempenho, editabilidade, validade legal e regressões. P0 vence; não bloquear entrega por ideias de refinamento.
+5. Recomendar uma decisão concreta e pequena, com teste de aceite reproduzível (quando/onde/com qual evidência). Se falta dado essencial, indicar a menor validação necessária; não inventar.
+6. Enviar síntese à produção, preservar rastreabilidade; atualizar guia/histórico quando houver novo achado, sem reescrever histórico. Não implementar em paralelo ao Codex.
+
+### Formato do parecer ao chat principal
+
+- ID / prioridade / HEAD verificado:
+- Evidência (arquivo, fonte e data):
+- Problema percebido pelo jogador:
+- Ação recomendada e justificativa:
+- Alternativa rejeitada e motivo:
+- Riscos, dependências, custo, licença (se aplicável):
+- Teste de aceitação e prova exigida:
+- Grau de evidência: proposta / inspecionada / testada / testada no hardware.
+- Próximo passo, sem reiniciar planejamento:
+- Incertezas / decisão que cabe ao humano:
+
+### Exemplo de uso
+
+Antes de substituir protagonistas/infectados: abrir referência geométrica, conferir a malha atual e os clipes, comparar piloto refinado com candidato licenciado, testar na câmera TPS e olhar contato dos pés/mãos, silhueta e FPS. Não afirmar que o asset está aprovado só porque parece bom no catálogo. Depois, a produção integra a opção vencedora, verifica e propaga.
+

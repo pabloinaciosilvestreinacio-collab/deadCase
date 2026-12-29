@@ -1,0 +1,11 @@
+# Histórico — pesquisa
+
+## 2026-12-28 — Consolidação da pesquisa e criação do papel permanente
+
+- **Harness:** Dev Junior / coordenação, com pesquisas anteriores das seis disciplinas.
+- **Plano:** [P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md).
+- **Bíblia consultada:** [texto](../../BIBLIA_REFERENCIAS.md) e [preview](../../referencias/biblia-de-referencias-preview.jpg), iconografia/UI, mood, geometria, ambiência e época 2003.
+- **O que foi feito:** vinculada pesquisa integral publicada em `4bdd3a77` e aprofundada em `b6012ad`, com 12 experimentos, identificação de riscos do save e propostas por disciplina; criado perfil Codex nativo e memória portátil; AGENTS.md exige consulta antes de decisões relevantes.
+- **Resultado:** papel consultor registrado no repositório, sem código de jogo alterado, execução de runtime, download de asset ou nova frente de implementação. Configuração disponível em clientes Codex que suportam perfis customizados; fallback pela leitura dos documentos.
+- **Commit:** `docs(agentes): registrar consultor permanente de pesquisa do Dead Case`.
+- **Próximo passo:** consultar na retomada da produção; manter pesquisa e evidência atualizadas por demanda.

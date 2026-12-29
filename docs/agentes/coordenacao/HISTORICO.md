@@ -74,3 +74,8 @@
 - Bíblia e preview consultados nos quatro blocos (iconografia/UI, mood cores, geometria, ambiência e época 2003). Revisão independente das seis disciplinas de game dev confirmou lacuna de P0–P7 em AGENTS.md.
 - Versionado o [plano P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md) e vinculado ao AGENTS.md e índices. Inclui rejeição dos modelos, gerador/extração, investigações, critérios de decisão e aceite. Apenas documentação, sem alterar cenário, código ou branch de produção.
 - Próximo passo: a frente de produção lê/incorpora esta documentação com segurança ao retomar, preservando seu checkpoint e os testes.
+
+## 2026-12-28 — Agente de pesquisa permanente
+
+- Bíblia revisada no texto e preview (geometria, ambiência, paleta, iconografia e época 2003). Criado o papel [pesquisa](../pesquisa/HANDOFF.md) a pedido do humano, com perfil Codex, memória, histórico, índice de pesquisa e ligação obrigatória ao guia integral no AGENTS.md.
+- Consultor em leitura e recomendação; sem alterações ao jogo ou à frente cloud. Próximo passo: consultar na retomada e incorporar documentação sem descartar o checkpoint.

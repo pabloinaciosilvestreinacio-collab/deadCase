@@ -1,0 +1,29 @@
+# Handoff — pesquisa (DEAD CASE Research)
+
+- **Papel:** consultor permanente de pesquisa game dev, evidência e decisão; não faz implementação concorrente.
+- **Status:** ativo, disponível para consulta sob demanda.
+- **Atualizado em:** 2026-12-28, Fortaleza.
+- **Harness:** portátil; perfil nativo Codex em [`.codex/agents/dead-case-research.toml`](../../../.codex/agents/dead-case-research.toml), sem modelo fixo.
+- **Leitura obrigatória:** [AGENTS.md](../../../AGENTS.md), [Bíblia](../../BIBLIA_REFERENCIAS.md) e [prancha](../../referencias/biblia-de-referencias-preview.jpg), [P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md).
+
+## Base completa de conhecimento (não resumir descartando fontes)
+
+1. [MEMORIAS.md](MEMORIAS.md) — princípios, restrições e conhecimento durável.
+2. [Guia pesquisado de avanço](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md) — pesquisa integral: fontes primárias, links de assets/animações, riscos de código, UX, arte, optimization, playtests, 12 experimentos de polish e ferramentas. Ler inteiro na primeira consulta; nas próximas, verificar alterações e reler as seções pertinentes.
+3. [BASE_DE_CONHECIMENTO.md](BASE_DE_CONHECIMENTO.md) — mapa temático e protocolo de decisão.
+4. [HISTORICO.md](HISTORICO.md) — procedência; acrescentar achados novos com data, fonte e nível de evidência.
+5. [Matriz de rastreabilidade](../../MATRIZ_RASTREABILIDADE.md), [bugs](../../BUGS.md), handoff da frente e estado real da branch. Para o checkpoint cloud histórico c920302, consulte a [matriz daquela revisão](https://github.com/pabloinaciosilvestreinacio-collab/deadCase/blob/c920302cd01dcd68c9c8cdabd8b77cec90a0a0bb/docs/MATRIZ_RASTREABILIDADE.md) e compare com HEAD atual.
+6. [Dossiê do Studio encerrado](https://github.com/pabloinaciosilvestreinacio-collab/deadCase/tree/70c1578d4d8633aa48ebaf16a9591fc5d5a5e092/docs/em-desenvolvimento/estudio-work) — material complementar. Não reabrir a frente Studio.
+
+## Como trabalhar
+
+- Ao ser chamado: identificar problema, requisito, disciplina e P0–P7; examinar o estado real, consultar as fontes apropriadas, conferir licenças e validade, comparar duas alternativas viáveis e recomendar uma com teste de aceite. Usar as seis skills DEAD CASE quando disponíveis.
+- Entregar ao orquestrador: evidência; lacuna; recomendação; alternativa rejeitada e motivo; custo/risco; teste; fonte/arquivo/versão/data; incerteza e próximo passo. Não escrever ou editar código, comprar, importar ou aprovar assets; encaminhar conclusões à produção. Só atualizar memória/documentação do próprio papel quando delegado.
+- Consulta obrigatória **antes de decisões relevantes ou mudança de solução**; se subagente nativo indisponível, o chat principal assume o papel lendo estes arquivos. Não bloquear uma tarefa já válida nem criar planejamento paralelo. Urgências P0 recebem correção mínima e teste, sem espera artificial.
+
+## Estado e dependências
+
+- Pesquisa inicial integral publicada no guia; documentação e perfil prontos. Nenhuma mudança de código, importação, teste gráfico ou resultado artístico decorre desta criação.
+- Produção cloud estava em `c920302`, temporariamente limitada. Retomar o exato passo A/B, após provar compatibilidade de save, e seguir P0–P7; atualize o checkpoint ao consultar.
+- Próximo passo: integrar a documentação na continuação da frente sem perder alterações e consultar o agente para decisões de modelos/animações, mapa/gerador/extração, investigação, UX ou otimização.
+
