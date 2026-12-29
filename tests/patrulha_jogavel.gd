@@ -6,6 +6,8 @@ var pilot: Node3D
 var motion: AnimationPlayer
 var player: CharacterBody3D
 var hands: Grip
+var drawer_count := -1
+var taking := false
 var previous_clip := ""
 
 class Grip extends SkeletonModifier3D:
@@ -146,6 +148,12 @@ func sync():
 	if not is_instance_valid(player) or paused:
 		return
 	pilot.visible = player.visual.visible
+	var count: int = root.get_node("GameState").collected_drawers.size()
+	if player.interaction_pose_timer<=0:
+		taking = false
+	elif drawer_count>=0 and count>drawer_count:
+		taking = true
+	drawer_count = count
 	var speed := player.get_real_velocity().slide(Vector3.UP).length()
 	var clip := "idle"
 	var duration := 0.0
@@ -164,7 +172,7 @@ func sync():
 		clip = "reload"
 		duration = .75
 	elif player.interaction_pose_timer>0:
-		clip = "interact"
+		clip = "pickup" if taking else "interact"
 		duration = .85
 	elif player.crouching:
 		clip = "low_idle" if speed<.25 else "crouch"
@@ -179,6 +187,7 @@ func sync():
 		previous_clip = clip
 		motion.play(clip,.075 if duration>0 else .12)
 	motion.speed_scale = rate
+	player.weapon_visual.visible = root.get_node("GameState").has_weapon and clip not in ["interact","pickup","death","roll"]
 	var sight: bool = player.aiming and duration==0 and not player.dead
 	hands.weight = move_toward(hands.weight,1.0 if sight else 0.0,8.0/Engine.physics_ticks_per_second)
 
@@ -193,7 +202,7 @@ func prove(folder: String):
 	current_scene.add_child(lens)
 	var start := player.position
 	var ok := true
-	for tick in 243:
+	for tick in 307:
 		match tick:
 			4: Input.action_press("move_forward")
 			32: Input.action_press("run")
@@ -211,16 +220,30 @@ func prove(folder: String):
 			130:
 				player.magazine = 3
 				state.add_item("ammo_9mm","Munição","ammo",9)
-				player._reload()
-			186: player.interaction_pose_timer=.85
+				var event := InputEventAction.new()
+				event.action="reload"
+				event.pressed=true
+				Input.parse_input_event(event)
+				var release := event.duplicate()
+				release.pressed=false
+				Input.parse_input_event(release)
+			174:
+				player.position=Vector3(20.24,.02,.99)
+				player.velocity=Vector3.ZERO
+				player.camera_pivot.global_rotation=Vector3.ZERO
+			186,248: Input.action_press("interact")
+			188,250: Input.action_release("interact")
 		await physics_frame
 		if hands:
 			hands.measure = tick<76
-		if tick not in [22,46,72,108,111,114,128,150,205,242]:
+		if tick not in [22,46,72,108,111,114,128,150,216,242,272,306]:
 			continue
-		if tick in [111,114,150,205]:
+		if tick in [111,114,150,216,272]:
 			lens.global_position=player.global_position+Vector3(-.82 if tick==111 else .92,1.52,-1.08)
 			lens.look_at(player.global_position+Vector3(0,1.39,-.28))
+			if tick>=205:
+				lens.global_position=player.global_position+Vector3(-.92,1.68,.35)
+				lens.look_at(player.global_position+Vector3(0,1.12,-.48))
 			lens.current=true
 		else:
 			player.camera.current=true
@@ -232,9 +255,15 @@ func prove(folder: String):
 			ok = ok and root.get_texture().get_image().save_jpg(folder.path_join(file),.95)==OK
 			RenderingServer.render_loop_enabled=false
 		print(tick," ",motion.current_animation if pilot else player.human_anim.current_animation," ",player.position," mira ",player.aiming)
+		if tick==72:
+			ok = ok and start.distance_to(player.position)>3
 		if tick==150:
 			ok = ok and player.reload_timer>0 and player.magazine==player.magazine_size and (not pilot or motion.current_animation=="reload")
-		if tick==205:
+		if tick==272:
+			print("Fusível ",state.has_item("fuse"))
+			ok = ok and state.has_item("fuse") and (not pilot or motion.current_animation=="pickup")
+		if tick==216:
+			ok = ok and current_scene.get_node("Cabana07/FusePickup")._opened and not state.has_item("fuse")
 			ok = ok and (not pilot or motion.current_animation=="interact")
 		if tick==108 or tick==114:
 			ok = ok and player.aiming and player.weapon_visual.visible
@@ -245,4 +274,4 @@ func prove(folder: String):
 	if hands:
 		print("Pares ",hands.pairs," deslocamento médio antes/depois (m) ",hands.drift_before/maxi(1,hands.pairs)," / ",hands.drift_after/maxi(1,hands.pairs))
 		ok = ok and hands.pairs>0
-	quit(0 if ok and start.distance_to(player.position)>3 else 1)
+	quit(0 if ok else 1)

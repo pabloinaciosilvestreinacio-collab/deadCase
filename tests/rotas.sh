@@ -37,3 +37,5 @@ run elenco elenco_ual
 run paciente pose_paciente
 run trilha trilha
 run menu menu
+run piloto patrulha_jogavel "$out" qa piloto
+run base patrulha_jogavel "$out" qa base

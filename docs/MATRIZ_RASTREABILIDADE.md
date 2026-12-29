@@ -192,3 +192,6 @@ Lab04 reproduzido com Blender 4.3.2 por tools/ambiente/rochas_lago.py. A cena us
 
 ### P2/P3/P5 • Curva norte
 [Quatro marcas](evidencias/trilha-norte/trilha.jpg) em um MultiMesh original na curva entre o gerador e a extração. Examinar com E adiciona P-03 ao mapa e ao [diário](evidencias/trilha-norte/diario.jpg). Pista opcional, sem autoria, data ou equivalência comprovada com o ruído de 01h06. F ainda exige D-04 e D-06. Teste gráfico tests/trilha.gd na Main com IA parada e câmera de inspeção. [18 execuções headless](evidencias/trilha-norte/rotas.txt), quatro percursos, restauração P-03 e leitura de slot sem os novos campos. F ainda carece da reconstrução espacial completa.
+
+### P1 • Recarga e gaveta na Main
+[Quatro comparações](evidencias/rocketbox/coleta/README.md) com recarga por evento e coleta do fusível por duas entradas de interação. [20 execuções](evidencias/rocketbox/coleta/rotas.txt) sem erros detectados pelo script. Aproximação ao puxador, apoio dos pés e transição para o coldre pendentes.

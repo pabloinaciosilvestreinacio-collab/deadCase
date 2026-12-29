@@ -58,3 +58,5 @@
 P1 • Piloto de seis rigs em tests/elenco_ual.gd. Retarget e ensaio em Main, sem troca de atores.
 
 P-03 • Pista da trilha norte recuperável no diário, minimapa e checkpoint v1. Testes em tests/rotas.sh incluem elenco, trilha, paciente e menu.
+
+P1 • Teste de recarga e coleta real no depósito com piloto e base integrado às 20 execuções. Ver docs/evidencias/rocketbox/coleta.
