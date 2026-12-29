@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+const MINIMAP_SECTOR_SOURCE = preload("res://scripts/minimap.gd")
+
 signal health_changed(current: int, maximum: int)
 signal ammunition_changed(magazine: int, reserve: int)
 signal died
@@ -621,20 +623,15 @@ func _update_sector_banner(delta: float, is_running: bool) -> void:
 	if _sector_timer < 0.35:
 		return
 	_sector_timer = 0.0
-	var p := global_position
+	var p := Vector2(global_position.x, global_position.z)
 	var sector := ""
-	if Vector2(p.x, p.z).distance_to(Vector2(0, 14)) < 9.0:
-		sector = "RECEPÇÃO"
-	elif Vector2(p.x, p.z).distance_to(Vector2(-20, 0)) < 7.5:
-		sector = "CABANA 07"
-	elif Vector2(p.x, p.z).distance_to(Vector2(18, 0)) < 7.5:
-		sector = "DEPÓSITO"
-	elif Vector2(p.x, p.z).distance_to(Vector2(20, -20)) < 9.0:
-		sector = "ENFERMARIA"
-	elif Vector2(p.x, p.z).distance_to(Vector2(0, -30)) < 8.0:
+	# Única fonte de verdade: os mesmos retângulos usados pelo minimapa.
+	for label in MINIMAP_SECTOR_SOURCE.SECTORS:
+		if (MINIMAP_SECTOR_SOURCE.SECTORS[label] as Rect2).has_point(p):
+			sector = label
+			break
+	if sector == "GERADOR":
 		sector = "SALA DO GERADOR"
-	elif Vector2(p.x, p.z).distance_to(Vector2(-22, -31)) < 8.0:
-		sector = "EXTRAÇÃO"
 	if sector != "" and sector != _last_sector:
 		_last_sector = sector
 		if ui.has_method("show_sector_banner"):
