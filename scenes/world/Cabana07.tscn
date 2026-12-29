@@ -1,5 +1,8 @@
-[gd_scene load_steps=183 format=3]
+[gd_scene load_steps=186 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/environment/baliza.glb" id="baliza"]
+[ext_resource type="PackedScene" path="res://assets/environment/quadro_aux.glb" id="quadro_aux"]
+[ext_resource type="PackedScene" path="res://assets/environment/resgate.glb" id="resgate"]
 [ext_resource type="PackedScene" path="res://scenes/world/MapaVisitante.tscn" id="tourist"]
 [ext_resource type="PackedScene" path="res://assets/characters/brute/brute.glb" id="model_brute"]
 [ext_resource type="PackedScene" path="res://assets/characters/stalker/stalker.glb" id="model_stalker"]
@@ -1434,10 +1437,10 @@ cast_shadow = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.200, 1.600, -29.000)
 interaction_type = "generator"
 display_name = "painel do gerador"
-visual_mesh = SubResource("Mesh_Item")
-visual_material = SubResource("Mat_Yellow")
+[node name="Instrumentos" parent="GeneratorInteractable" instance=ExtResource("quadro_aux")]
 
 [node name="EmergencyRadioInteractable" parent="." instance=ExtResource("1_interactable")]
+
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.200, 1.900, -29.700)
 interaction_type = "radio"
 display_name = "rádio de emergência"
@@ -1469,44 +1472,31 @@ shape = SubResource("BS_76_Extraction_Clearance")
 collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.950, -32.000)
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RescueVehicle_Body"]
-mesh = SubResource("BM_77_RescueVehicle_Body")
-material_override = SubResource("Mat_Metal")
+[node name="Utilitario" parent="RescueVehicle_Body" instance=ExtResource("resgate")]
+position = Vector3(0,-0.95,0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RescueVehicle_Body"]
 shape = SubResource("BS_77_RescueVehicle_Body")
 
-[node name="RescueVehicle_Hood" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.000, 1.350, -32.000)
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RescueVehicle_Hood"]
-mesh = SubResource("BM_78_RescueVehicle_Hood")
-material_override = SubResource("Mat_Red")
+[node name="BalizaOeste" parent="." instance=ExtResource("baliza")]
+position = Vector3(-26,0,-28)
 
-[node name="RescueVehicle_Cabin" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.900, 1.950, -32.000)
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RescueVehicle_Cabin"]
-mesh = SubResource("BM_79_RescueVehicle_Cabin")
-material_override = SubResource("Mat_Glass")
-
-[node name="Extraction_LightLeft" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.000, 2.200, -28.000)
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_LightLeft"]
-mesh = SubResource("BM_80_Extraction_LightLeft")
-material_override = SubResource("Mat_Red")
-cast_shadow = 0
-
-[node name="Extraction_LightRight" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.000, 2.200, -28.000)
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_LightRight"]
-mesh = SubResource("BM_81_Extraction_LightRight")
-material_override = SubResource("Mat_Red")
-cast_shadow = 0
+[node name="BalizaLeste" parent="." instance=ExtResource("baliza")]
+position = Vector3(-18,0,-28)
 
 [node name="ExtractionPoint" parent="." instance=ExtResource("1_interactable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.900, -27.500)
 interaction_type = "extraction"
 display_name = "ponto de extração"
-visual_mesh = SubResource("Mesh_Extraction")
-visual_material = SubResource("Mat_Yellow")
+[node name="Sinal" parent="ExtractionPoint" instance=ExtResource("baliza")]
+position = Vector3(0,-0.9,0)
+
+[node name="Luz" type="OmniLight3D" parent="ExtractionPoint"]
+position = Vector3(0,0.1,0)
+light_color = Color(1,0.52,0.19,1)
+light_energy = 1.6
+omni_range = 3.5
+
 
 [node name="PineTree_01" parent="." instance=ExtResource("5_tree")]
 transform = Transform3D(0.82, 0.0, 0.0, 0.0, 0.82, 0.0, 0.0, 0.0, 0.82, -52.0, 0.0, -42.0)

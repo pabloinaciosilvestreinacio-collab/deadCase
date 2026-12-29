@@ -106,3 +106,6 @@ Variantes originais do gerador com as fontes MakeHuman, short01, short04, olhos,
 Prancha, suporte, folhagem e árvores de autoria do projeto. Mapa renderizado com DejaVu Sans pelo Inkscape a partir das coordenadas do próprio jogo. Nenhum arquivo de fonte é distribuído.
 
 Abertura em assets/interface/janela.jpg renderizada com tests/janela.gd, madeira Poly Haven já creditada e câmera exclusiva de captura sobre o lago do projeto.
+
+### Clareira e painel
+Utilitário, baliza e quadro auxiliar em assets/environment (resgate, baliza e quadro_aux). Modelagem original desta frente em Blender 4.3.2, reproduzível por tools/ambiente/resgate.py. Identidade fictícia de Pinewood. Nenhum modelo externo incorporado nesses três GLBs.

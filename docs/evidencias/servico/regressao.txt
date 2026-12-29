@@ -1,0 +1,42 @@
+energia 0
+armario 0
+gavetas 0
+mapa_visitante 0
+hud 0
+integracao_cabana 0
+QA RESULTADO 34 verificações, 0 falhas []
+checkpoint:gravar 0
+Gravação true
+checkpoint 0
+Retomada true posição (0.75, 0.0, 29.0) energia true casos { "A": ["D-01", "P-01"], "F": ["D-06", "D-04"], "G": ["D-02", "D-05", "D-01"], "C": ["D-03", "D-02"] }
+Retorno após morte true
+entrada 0
+dupla 0
+trilhas 0
+contato 0
+pose_paciente 0
+verificar_personagem 0
+recepcao 0
+menu 0
+normal
+Door_Cabana07 em (-20.16787, 0.000942, 7.296341) vida 100
+FusePickup em (20.40531, 0.000942, 0.989989) vida 100
+FusePickup em (20.40531, 0.000942, 0.989989) vida 100
+Documentos 6 resgate true extração true
+cedo
+FusePickup em (20.40805, 0.000942, 0.989984) vida 100
+FusePickup em (20.40805, 0.000942, 0.989984) vida 100
+Door_Cabana07 em (-20.16726, 0.000942, 7.296291) vida 100
+Documentos 6 resgate true extração true
+alternativo
+Service07 em (-20.16488, 0.000941, -7.30442) vida 100
+Door_Cabana07 em (-20.02109, 0.000936, 3.471071) vida 100
+FusePickup em (20.40539, 0.000942, 0.989989) vida 100
+FusePickup em (20.40539, 0.000942, 0.989989) vida 100
+Documentos 6 resgate false extração true
+alternativo cedo
+FusePickup em (20.40805, 0.000941, 0.989984) vida 100
+FusePickup em (20.40805, 0.000941, 0.989984) vida 100
+Service07 em (-20.16487, 0.000941, -7.304457) vida 100
+Door_Cabana07 em (-20.01632, 0.000941, 3.512204) vida 72
+Documentos 6 resgate false extração true

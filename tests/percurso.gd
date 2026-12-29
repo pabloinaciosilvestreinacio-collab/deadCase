@@ -12,8 +12,10 @@ var prefix := ""
 func capture(label: String) -> void:
 	if prefix.is_empty() or failed:
 		return
+	paused = true
 	RenderingServer.render_loop_enabled = true
 	await RenderingServer.frame_post_draw
+	paused = false
 	if root.get_texture().get_image().save_png(prefix+label+".png") != OK:
 		fail("captura "+label)
 	RenderingServer.render_loop_enabled = false
@@ -43,6 +45,17 @@ func walk(x: float, z: float) -> void:
 			reached = true
 			break
 		pivot.global_rotation = Vector3(0,atan2(-diff.x,-diff.y),0)
+		if i % 18 == 12:
+			for j in player.get_slide_collision_count():
+				if player.get_slide_collision(j).get_collider() is CharacterBody3D:
+					var hit := InputEventAction.new()
+					hit.action = "melee"
+					hit.pressed = true
+					Input.parse_input_event(hit)
+					var release := hit.duplicate()
+					release.pressed = false
+					Input.parse_input_event(release)
+					break
 		await physics_frame
 	Input.action_release("move_forward")
 	if not reached:
@@ -106,6 +119,20 @@ func check_cabin() -> void:
 	ui.call("_close_modal")
 
 
+func storage() -> void:
+	await walk(18,7.5)
+	await use("Door_Storage")
+	await walk(18,1.02)
+	for item in [["Pistol",18.2],["Bandage",17.18],["Medkit",16.16],["Ammo",19.22],["Fuse",20.24]]:
+		await walk(item[1],.99)
+		await use(item[0]+"Pickup")
+		await use(item[0]+"Pickup")
+		if item[0] == "Bandage":
+			player.call("_use_medical_item")
+	await capture("deposito")
+	await walk(18,.99)
+	await walk(18,7.65)
+
 func _run() -> void:
 	var scene := load("res://scenes/Main.tscn").instantiate() as Node3D
 	root.add_child(scene)
@@ -151,6 +178,13 @@ func _run() -> void:
 	await walk(3.4,18)
 	await walk(0,18.8)
 	await walk(0,24)
+	var early := OS.get_cmdline_user_args().has("cedo")
+	if early:
+		await walk(13,24)
+		await walk(13,7.55)
+		await storage()
+		await walk(13,7.55)
+		await walk(13,24)
 	await walk(-12.6,24)
 	await walk(-12.6,7.3)
 	if alternate:
@@ -184,18 +218,8 @@ func _run() -> void:
 	await walk(12,5.8)
 	await walk(14,7.55)
 	Input.action_release("run")
-	await walk(18,7.5)
-	await use("Door_Storage")
-	await walk(18,1.02)
-	for item in [["Pistol",18.2],["Bandage",17.18],["Medkit",16.16],["Ammo",19.22],["Fuse",20.24]]:
-		await walk(item[1],.99)
-		await use(item[0]+"Pickup")
-		await use(item[0]+"Pickup")
-		if item[0] == "Bandage":
-			player.call("_use_medical_item")
-	await capture("deposito")
-	await walk(18,.99)
-	await walk(18,7.65)
+	if not early:
+		await storage()
 	await walk(11.9,7.65)
 	await walk(11.9,5.5)
 	await walk(10,-10)
@@ -230,6 +254,18 @@ func _run() -> void:
 			fail("gerador após erro")
 	await use("GeneratorInteractable","aux_main")
 	await capture("gerador")
+	if not prefix.is_empty() and not failed:
+		var tps := root.get_camera_3d()
+		var panel := Camera3D.new()
+		world.add_child(panel)
+		panel.global_position = Vector3(.2,1.6,-26.6)
+		panel.look_at(Vector3(.5,1.2,-29.5))
+		panel.current = true
+		ui.hide()
+		await capture("maquinas")
+		ui.show()
+		tps.current = true
+		panel.queue_free()
 	if alternate:
 		await walk(4.2,-27.2)
 		await walk(4.2,-28.2)
@@ -248,6 +284,19 @@ func _run() -> void:
 	await walk(0,-21.5)
 	await walk(-11,-21.5)
 	await walk(-22,-27)
+	if not prefix.is_empty() and not failed:
+		var previous := root.get_camera_3d()
+		var lens := Camera3D.new()
+		world.add_child(lens)
+		lens.current = true
+		ui.hide()
+		for view in [["clareira",Vector3(-17,2.1,-23)],["veiculo",Vector3(-27,1.65,-29)],["sinal",Vector3(-20,1.5,-26)]]:
+			lens.global_position = view[1]
+			lens.look_at(Vector3(-22,.65,-27.5) if view[0]=="sinal" else Vector3(-22,1,-30))
+			await capture(view[0])
+		previous.current = true
+		ui.show()
+		lens.queue_free()
 	await use("ExtractionPoint")
 	await capture("extracao")
 	if not failed:

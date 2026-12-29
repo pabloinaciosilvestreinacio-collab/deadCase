@@ -46,6 +46,8 @@ func _ready() -> void:
             _build_drawer()
     elif visual_mesh == null:
         visual.visible = false
+    if interaction_type == "extraction":
+        return  # A baliza sinaliza o local. O HUD já exibe a ação em foco.
     _label = Label3D.new()
     _label.name = "WorldPromptLabel"
     _label.text = _short_label() if not _drawer else "GAVETA"
