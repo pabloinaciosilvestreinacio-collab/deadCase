@@ -164,6 +164,9 @@ func _initialize():
 func attach():
 	player = current_scene.get_node("Player")
 	var args := OS.get_cmdline_user_args()
+	if args.has("elenco") and not preload("res://tests/elenco_main.gd").install(current_scene):
+		quit(1)
+		return
 	if not args.has("base"):
 		var state := GLTFState.new()
 		var loader := GLTFDocument.new()

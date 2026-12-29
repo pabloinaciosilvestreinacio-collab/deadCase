@@ -12,7 +12,12 @@ func photo(name):
 		return
 	RenderingServer.render_loop_enabled = true
 	await RenderingServer.frame_post_draw
-	if root.get_texture().get_image().save_png("res://docs/evidencias/elenco/"+name+".png") != OK:
+	var args := OS.get_cmdline_user_args()
+	if args.has("elenco") and (args.is_empty() or not args[0].is_absolute_path()):
+		quit(1)
+		return
+	var folder := args[0] if args.has("elenco") else "res://docs/evidencias/elenco/"
+	if root.get_texture().get_image().save_png(folder.path_join(name+".png")) != OK:
 		quit(1)
 	RenderingServer.render_loop_enabled = false
 
@@ -22,6 +27,9 @@ func run():
 	current_scene = scene
 	var ui = scene.get_node("GameUI")
 	ui._begin_mission()
+	if OS.get_cmdline_user_args().has("elenco") and not preload("res://tests/elenco_main.gd").install(scene):
+		quit(1)
+		return
 	ui.hide()
 	var player = scene.get_node("Player")
 	player.set_physics_process(false)
@@ -40,6 +48,10 @@ func run():
 		actor.global_position = origin + Vector3(0,0,-1.18)
 		await ticks(4)
 		ok = ok and actor.contact_delay > 0 and hp == player.health
+		if OS.get_cmdline_user_args().has("elenco"):
+			var mirror = actor.get_node("Visual/Candidato").find_children("*","AnimationPlayer",true,false)[0]
+			print(actor.variant," gesto ",mirror.assigned_animation)
+			ok = ok and mirror.assigned_animation=="jab" and not actor.human.visible
 		await photo(actor.variant)
 		cam.global_position = origin + Vector3(.84,1.45,.78)
 		cam.look_at(actor.global_position + Vector3(0,1.24,0))

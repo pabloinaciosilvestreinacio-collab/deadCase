@@ -198,3 +198,6 @@ Lab04 reproduzido com Blender 4.3.2 por tools/ambiente/rochas_lago.py. A cena us
 
 ### P1 • Apoio e alça
 Piloto isolado com preservação de fase entre passadas, preparação do primeiro quadro e ajuste do tronco e braço esquerdo. [Main gráfica](evidencias/rocketbox/apoio/piloto.txt), 30 pares perto do piso, deslocamento horizontal médio de 94,3 para 24,3 mm com correção no mesmo ensaio. A amostragem mudou em relação ao lote anterior. [Alça](evidencias/rocketbox/apoio/piloto216.jpg) com erro da palma abaixo de 1 mm no quadro 216 após inclinação e IK. Contato inicial e dedos ainda em análise.
+
+### P1 • Elenco opcional na Main
+Rodar godot --script tests/patrulha_jogavel.gd -- elenco para o conjunto e abrir a Main normalmente para a versão de produção. Mirror acompanha os clipes dos atores originais, inclusive a velocidade de ataque. O controlador oculto mantém o relógio do dano. Seis modelos e sete instâncias, duas de common. [Comparação TPS](evidencias/rocketbox/apoio/contato.jpg) e [contato e esquiva](evidencias/rocketbox/apoio/contato.txt). O teste posiciona sucessivamente os três infectados na entrada. O uniforme escuro ainda confunde o brute e o parceiro. O golpe usa jab genérico, sem validação de sincronia no quadro de impacto. Custo de dois rigs por ator inviabiliza promover este modo sem otimização.
