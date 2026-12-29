@@ -47,7 +47,7 @@ func walk(x: float, z: float) -> void:
 		pivot.global_rotation = Vector3(0,atan2(-diff.x,-diff.y),0)
 		if i % 18 == 12:
 			for j in player.get_slide_collision_count():
-				if player.get_slide_collision(j).get_collider() is CharacterBody3D:
+				if player.get_slide_collision(j).get_collider().is_in_group("infected"):
 					var hit := InputEventAction.new()
 					hit.action = "melee"
 					hit.pressed = true
