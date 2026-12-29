@@ -1634,3 +1634,15 @@ health = 120
 [node name="MapaVisitante" parent="." instance=ExtResource("tourist")]
 position = Vector3(5.5,1.51,27)
 rotation = Vector3(0,-0.68,0)
+
+[node name="ClinicalDrawer" parent="." instance=ExtResource("1_interactable")]
+position = Vector3(26.3, 1.08, -18.36)
+rotation = Vector3(0, 3.1415927, 0)
+compartment = "CLINIC   /   GAUZE"
+required_case = "C"
+interaction_type = "item"
+display_name = "Atadura"
+item_id = "bandage"
+item_kind = "medical"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Paper")

@@ -129,3 +129,6 @@ tests/custo_entrada.gd em Main pausada, sem UI, Godot 4.8 Compatibility llvmpipe
 Item 8 parcial. [Opção na pausa](evidencias/percurso/pausa.png). Padrão preservado em 60 m, dois intervalos. Opcional ortogonal a 23 m. tests/preferencias.gd gravou em processo headless com -- gravar e reabriu em processo gráfico com XDG_DATA_HOME=/tmp/deadcase-qa. HUD e sombra restaurados.
 
 tests/custo_entrada.gd -- sombras com o cenário completo a 960×540, llvmpipe. Padrão 295,05 e 360,54 ms, 1.024 chamadas e 368.578 primitivas. Econômico 247,64 e 269,52 ms, 600 chamadas e 270.197 primitivas. Mesmas janelas curtas da medição de outono. Não mede 720p, memória total ou desempenho de hardware real.
+
+### Caso C após ed1856d
+[Armário](evidencias/percurso/armario.png), [aberto](evidencias/percurso/armario-aberto.png), [coleta](evidencias/percurso/armario-vazio.png). tests/armario.gd posiciona a policial na enfermaria e congela IA. E sem pistas, D-03 antes do D-02, erro, acerto, abertura, coleta de uma atadura, estrutura preservada e aviso encerrado. Headless e gráfico passaram. A ficha física é cenográfica. Texto acessível pelo D-03. A gaveta é opcional. Ambas as rotas headless mantêm os seis documentos.

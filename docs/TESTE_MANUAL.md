@@ -27,3 +27,6 @@ Consulte os resultados da nuvem na matriz de rastreabilidade. A execução no PC
 
 ### Cruzamento opcional no diário
 Recolha D-01 e D-04 em qualquer ordem. Abra o diário e selecione “Cruzar hóspedes e chaves”. Cancele, reabra, escolha a retirada da chave e confira a dica. Selecione o acesso sem registro. Reabra o diário após D-06 e compare a chamada com o controle de chaves. Tente 14 e depois 4 minutos. Confira o resumo ao reabrir e o desaparecimento dele numa nova partida. Verifique também a extração sem investigar.
+
+### Armário clínico
+Na face norte do armário à direita da enfermaria, confira a indicação de fichas com E. Reúna D-02 e D-03. Confira as etiquetas, tente uma associação incorreta e depois confirme a observação comum aos registros de V-07. Reabra com E, retire a atadura e veja se o aviso desaparece. Repita com inventário cheio e depois de usar o diário para sustentar a conclusão.

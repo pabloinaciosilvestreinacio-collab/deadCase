@@ -730,6 +730,12 @@ func _interact() -> void:
 	if target.has_method("interact"):
 		interaction_pose_timer = 0.85
 		target.call("interact", self)
+	if is_instance_valid(target) and target.is_queued_for_deletion():
+		current_interactable = null
+		var hud := get_tree().get_first_node_in_group("game_ui")
+		if hud:
+			hud.call("hide_interaction_prompt")
+		return
 	if target.is_in_group("doors") and is_instance_valid(target):
 		var ui := get_tree().get_first_node_in_group("game_ui")
 		if ui != null:

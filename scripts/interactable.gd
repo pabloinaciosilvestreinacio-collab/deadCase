@@ -14,6 +14,7 @@ extends Area3D
 @onready var visual: MeshInstance3D = $Visual
 var _label: Label3D
 @export var compartment := ""
+@export var required_case := ""
 var _drawer: AnimatableBody3D
 var _opened := false
 var _opening := false
@@ -78,6 +79,9 @@ func _build_drawer() -> void:
     _drawer.add_child(collision)
     var oak := _make_material(Color(.56,.39,.25),0,.82)
     oak.albedo_texture = preload("res://assets/textures/polyhaven/weathered_planks_diff_1k.jpg")
+    if required_case == "C":
+        oak = _make_material(Color(.52,.64,.61),.24,.66)
+        _clinic_details(oak)
     var brass := _make_material(Color(.52,.36,.19),.58,.48)
     _add_box(_drawer,"Frente",Vector3.ZERO,Vector3(.98,.34,.056),oak)
     _add_box(_drawer,"Fundo",Vector3(0,-.146,-.28),Vector3(.94,.035,.54),oak)
@@ -109,6 +113,38 @@ func _build_drawer() -> void:
         "fuse":
             model.rotation.y = PI/2
             model.position.y = .052
+
+func _clinic_details(enamel: Material) -> void:
+    var frame := Node3D.new()
+    frame.name = "ArmarioClinico"
+    add_child(frame)
+    var steel := _make_material(Color(.19,.24,.23),.54,.38)
+    var paper := _make_material(Color(.78,.7,.49),0,.92)
+    var glass := _make_material(Color(.34,.13,.044),.25,.29)
+    var cap := _make_material(Color(.68,.65,.55),.52,.44)
+    for y in [-.49,.81]:
+        _add_box(frame,"Painel",Vector3(0,y,0),Vector3(.94,.6,.035),enamel)
+        _add_box(frame,"Alça",Vector3(.32,y,.04),Vector3(.034,.24,.055),steel)
+        for i in 3:
+            _add_box(frame,"Respiro",Vector3(-.12,y+.13-.04*i,.021),Vector3(.38,.012,.012),steel)
+    _add_box(frame,"Prateleira",Vector3(0,.2,.045),Vector3(.98,.035,.2),steel)
+    for i in 4:
+        var x := -.31+.16*i
+        _cylinder(frame,"Frasco",.052,.16,Vector3(x,.298,.052),glass)
+        _cylinder(frame,"Etiqueta",.053,.071,Vector3(x,.29,.052),paper)
+        _cylinder(frame,"Tampa",.04,.024,Vector3(x,.389,.052),cap)
+        var code := Label3D.new()
+        code.text = "V-07" if i < 2 else "V-03"
+        code.font_size = 32
+        code.pixel_size = .00082
+        code.modulate = Color(.08,.08,.07)
+        code.outline_size = 0
+        code.position = Vector3(x,.29,.106)
+        frame.add_child(code)
+    _add_box(_drawer,"Ficha",Vector3(.254,-.121,-.27),Vector3(.25,.009,.32),paper)
+    for line in 6:
+        _add_box(_drawer,"Linha",Vector3(.254,-.115,-.38+.035*line),Vector3(.18,.002,.005),steel)
+
 
 func _open_drawer(player: Node) -> void:
     if _opening:
@@ -268,6 +304,8 @@ func _signal_radio() -> void:
 
 func get_interaction_prompt() -> String:
     if _drawer and not _opened:
+        if required_case != "" and not GameState.conclusions.has(required_case):
+            return "E — CONFERIR FICHAS CLÍNICAS"
         return "E — ABRIR GAVETA"
     match interaction_type:
         "distraction": return "E — SINTONIZAR RÁDIO"
@@ -286,12 +324,19 @@ func interact(_player: Node = null) -> void:
             _signal_radio()
         "item":
             if _drawer and not _opened:
+                if required_case != "" and not GameState.conclusions.has(required_case):
+                    GameState.review_case(required_case)
+                    if not GameState.modal_open:
+                        GameState.notify("Compare a ficha da Cabana 07 com o registro do posto médico.")
+                    return
                 _open_drawer(_player)
                 return
             if GameState.add_item(item_id, display_name, item_kind, quantity):
                 if _drawer:
                     visual.visible = false
                     _drawer.reparent(get_parent())
+                    if has_node("ArmarioClinico"):
+                        $ArmarioClinico.reparent(get_parent())
                     visual.queue_free()
                 _collected = true
                 queue_free()
