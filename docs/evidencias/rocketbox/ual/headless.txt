@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+["crouch", "idle", "run", "walk"]
+idle duração 2.53333330154419 marcadores inferiores 0.00323992967606 a 0.00324356555939
+walk duração 1.36666667461395 marcadores inferiores 0.00120133161545 a 0.03298038244247
+run duração 0.96666663885117 marcadores inferiores 0.00417131185532 a 0.19410109519958
+crouch duração 2.03333330154419 marcadores inferiores 0.00147759914398 a 0.05112856626511
+tick 1 ual_walk (0.0, 0.0, 28.98667)
+tick 30 ual_run (0.0, 0.0, 27.39554)
+tick 48 ual_crouch_walk (0.0, 0.0, 25.62277)
+tick 76 ual_walk (0.0, 0.0, 24.21999)
+tick 80 ual_idle (0.0, 0.0, 24.16444)
+Distância 4.83556365966797

@@ -19,3 +19,15 @@ Copiar piloto.glb a uma pasta temporária, por exemplo /tmp/ensaio. O teste grav
 blender -b -t 2 -P tools/personagem/piloto_rocketbox.py -- /tmp/ensaio
 godot --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --script tests/piloto_rocketbox.gd -- /tmp/ensaio
 ```
+
+## Segundo ensaio • uniforme e movimento
+[Comparação de poses](ual/poses.jpg) com a base à esquerda e o piloto à direita, em repouso, marcha, corrida e agachamento. [Sequência TPS](ual/trajeto.jpg) em Main, com entradas reais simuladas a cada passo físico. São capturas espaçadas, sem áudio. [Log gráfico](ual/grafico.txt) e [headless](ual/headless.txt).
+
+O piloto usa a UV da jaqueta para tecido marinho e identificações policiais. Os movimentos UAL de Quaternius foram transferidos por rotação global e alinhamento de segmentos, com altura ajustada pelo vértice mais baixo a cada quadro no Blender. A corrida preserva fase aérea. A menor altura de marcador de pé/dedo durante a marcha passou de −10,5 mm a +1,2 mm nas 24 amostras. O marcador é uma articulação. A sola ainda exige avaliação em declives. Houve transição de 140 ms, mãos abertas e breves poses intermediárias, inclusive caminhada durante a parada. A pausa de captura reduz a distância percorrida na execução gráfica. Sem validação de deslizamento horizontal, IK, mira ou de equipamento. O piloto continua separado da produção.
+
+Usar a mesma pasta de fontes do primeiro teste. Para apenas executar o teste, copiar ual/patrulha.glb para /tmp/ensaio. Executar da raiz.
+
+```
+blender -b -t 2 -P tools/personagem/ual_rocketbox.py -- /tmp/ensaio
+godot --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --script tests/locomocao.gd -- /tmp/ensaio
+```

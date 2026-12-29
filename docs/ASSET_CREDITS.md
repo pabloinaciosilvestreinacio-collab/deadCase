@@ -112,3 +112,5 @@ Utilitário, baliza e quadro auxiliar em assets/environment (resgate, baliza e q
 
 ### Ensaio isolado de personagem
 Microsoft Research / Rocketbox, Security_Female_01, Copyright (c) 2020 Microsoft. [Origem](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01) e [licença MIT integral](evidencias/rocketbox/LICENSE.md). Conversão FBX para GLB, materiais, redução de texturas e animação de flexão original. Uso apenas no ensaio documentado.
+
+O piloto patrulha.glb em docs/evidencias/rocketbox/ual deriva da mesma Security_Female_01 MIT. Alterações de uniforme e retarget de Idle_Loop, Walk_Loop, Jog_Fwd_Loop e Crouch_Fwd_Loop da [Universal Animation Library de Quaternius](https://quaternius.com/packs/universalanimationlibrary.html), [CC0](evidencias/rocketbox/ual/UAL.txt).

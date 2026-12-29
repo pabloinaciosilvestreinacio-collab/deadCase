@@ -154,3 +154,5 @@ P7 • Repetição final das quatro rotas após acabamento do gerador e restriç
 
 ### P1 • Comparação em Main
 [12 capturas, licença, hashes e reprodução](evidencias/rocketbox/README.md). Candidata Security_Female_01 em laboratório, preservando personagem ativa. Corrigida sobreposição na flexão, sem aprovação estética. Próximo teste com retarget de locomoção, mãos e pés, antes de adaptar uniforme ou replicar.
+
+P1 • [Uniforme e quatro movimentos em Main](evidencias/rocketbox/README.md). Candidata isolada, sem mudança na personagem ativa. Piso corrigido por malha, contato horizontal, mãos, material e equipamento pendentes. P7 sem medição de FPS por captura pausada.
