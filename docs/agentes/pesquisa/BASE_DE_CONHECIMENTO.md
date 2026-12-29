@@ -51,3 +51,8 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 ## Expansão narrativa V3 (28/12, 22h52)
 
 [História expandida V3](../../em-desenvolvimento/2026-12-28-historia-expandida-v3.md) aprofunda prólogo de Amy, arcos de Sam/July/Yuna/enfermeira, investigação, caso antigo opcional, conflito AMSC e desfechos. A autora original mantém autoridade criativa; Pablo é coautor. Alvo sugerido 7–8h principal e 9–10h explorador, não verificado; manter V2 e suas fontes como base de continuidade. Proposta editorial para revisão humana, não iniciar expansão de fases ou mudar os documentos canônicos por conta própria.
+
+
+## Tratamento cinematográfico V4 (28/12, 23h09)
+
+[DEAD CASE — A Noite Sem Nomes](../../em-desenvolvimento/2026-12-28-tratamento-cinematografico-v4.md): 30 cenas em sete capítulos, diálogos originais, arcos, três reviravoltas plantadas, integração dos casos A–O, estados de finais, fotografia, montagem, som, princípios de direção e onze fontes com links. Meta proposta 8–9h (10–11h com opcionais), não testada. Autoridade da autora original e Pablo coautor. V4 é revisão editorial pendente, preserva V2/V3 e não autoriza mudar cânone ou escopo P0–P7; consultar antes de decisões de campanha, sem reabrir o Studio ou interromper Cabana 07. D-06 00h14 administração, 00h28 chamada anônima, D-04 00h32. Sam não é V-07.

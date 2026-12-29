@@ -14,3 +14,9 @@
 
 - Bíblia consultada nos blocos de iconografia/UI, mood, ambiência e época; skill dead-case-ux aplicada. Inspeção estática do game_ui.gd em c920302, fontes oficiais Capcom, PlayStation, Xbox, Godot e catálogo/licenças dos autores.
 - [Pesquisa dedicada](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md) inclui direção artística, recursos com licença, atlas, fluxos, opções, ensino ambiental e testes. Nenhuma alteração de código nem asset importado. Vinculada ao plano P6 e ao guia; próximo passo: produção aplicar o lote elegível sem perder saves ou desviar do andamento.
+
+
+## 2026-12-28 — Tratamento cinematográfico V4
+
+- Bíblia textual e preview consultados (mood, geometrias, ambiência e 2003); AGENTS, P0–P7, matriz, bugs, V2/V3 e registros D-01–D-06 em c920302 consultados. Pesquisa em fontes BAFTA/BFI, Naughty Dog, GDC, Remedy, Capcom, Frictional e Supermassive.
+- [Tratamento V4](../../em-desenvolvimento/2026-12-28-tratamento-cinematografico-v4.md) entregue em livro/PDF à coautoria: 30 cenas, sete capítulos, diálogos, viradas, desenvolvimento e critérios de QA. Evidência: proposta editorial, nenhuma implementação ou playtest. Não alterar a frente atual ou cânone sem revisão dos autores.
