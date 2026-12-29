@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 const MINIMAP_SECTOR_SOURCE = preload("res://scripts/minimap.gd")
+const HUMAN_GAIT_CLIPS := ["ual_walk", "ual_run", "ual_crouch_walk"]
 
 signal health_changed(current: int, maximum: int)
 signal ammunition_changed(magazine: int, reserve: int)
@@ -492,12 +493,21 @@ func _animate_player(delta: float, horiz_speed: float, is_running: bool) -> void
 		elif horiz_speed > 0.35:
 			clip = "ual_run" if is_running else "ual_walk"
 		if human_anim.has_animation(clip) and human_anim.current_animation != clip:
+			# Mantém a fase do passo ao trocar marcha/postura, evitando reinício
+			# visível do ciclo ao alternar walk/run/crouch_walk.
+			var phase := -1.0
+			if human_anim.current_animation in HUMAN_GAIT_CLIPS and clip in HUMAN_GAIT_CLIPS:
+				var previous := human_anim.get_animation(human_anim.current_animation)
+				if previous != null and previous.length > 0.0:
+					phase = fmod(human_anim.current_animation_position, previous.length) / previous.length
 			human_anim.speed_scale = 1.0
 			if melee_timer > 0.0:
 				human_anim.speed_scale = human_anim.get_animation(clip).length / maxf(melee_timer, 0.12)
 			elif dodge_timer > 0.0:
 				human_anim.speed_scale = human_anim.get_animation(clip).length / maxf(dodge_timer, 0.12)
 			human_anim.play(clip, 0.14)
+			if phase >= 0.0:
+				human_anim.seek(phase * human_anim.current_animation_length)
 	if melee_timer > 0.0 or dodge_timer > 0.0:
 		return
 	var desired_anim: String = "idle"
