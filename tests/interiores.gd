@@ -40,6 +40,17 @@ func run():
 	main.add_child(camera)
 	for enemy in get_nodes_in_group("infected"):
 		enemy.set_physics_process(false)
+	player.position=Vector3(-18.4,.05,3.72)
+	player.camera_pivot.global_rotation=Vector3.ZERO
+	await ticks(12)
+	await press()
+	var data=root.get_node("GameState")
+	print("P-04 ",data.luggage_seen," alvo ",player.current_interactable)
+	if not data.luggage_seen or not data.modal_open or data.notebook_seen or data.conclusions.has("G"):
+		quit(1)
+		return
+	ui._close_modal()
+	ui.hide()
 	player.position=Vector3(-24.6,.05,.22)
 	player.camera_pivot.global_rotation=Vector3.ZERO
 	await ticks(12)

@@ -1,0 +1,38 @@
+Documentos 6 resgate true extração true
+OK chave
+Documentos 6 resgate true extração true
+OK chave-cedo
+Documentos 6 resgate false extração true
+OK servico
+Documentos 6 resgate false extração true
+OK servico-cedo
+OK gravar
+OK continuar
+OK energia
+OK radio
+OK integracao
+OK interiores
+OK gavetas
+OK armario
+OK registros
+OK dossie
+OK elenco
+OK paciente
+OK trilha
+OK menu
+OK piloto
+OK base
+OK esquiva
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+P-04 true alvo LuggageTag:<Area3D#113346875115>
+Foco Notebook07:<Area3D#113111994077> posição (-24.6, 0.000391, 0.22)
+Caderno true modal true
+P-02 no diário com 0 documentos
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Gravação true
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Retomada true posição (0.75, 0.0, 29.0) energia true casos { "A": ["D-01", "P-01"], "F": ["D-06", "D-04"], "G": ["D-02", "D-05", "D-01"], "C": ["D-03", "D-02"] }
+Retorno após morte true

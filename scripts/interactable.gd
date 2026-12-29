@@ -407,6 +407,10 @@ func interact(_player: Node = null) -> void:
         "radio":
             GameState.use_radio()
         "search":
+            if item_id == "luggage_tag":
+                GameState.luggage_seen = true
+                GameState.open_journal_document(document_id)
+                return
             if item_id == "trace_north":
                 GameState.trail_seen = true
                 GameState.open_journal_document(document_id)

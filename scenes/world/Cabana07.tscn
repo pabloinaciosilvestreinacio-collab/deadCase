@@ -1801,3 +1801,10 @@ interaction_type = "search"
 display_name = "Marcas no barro"
 item_id = "trace_north"
 document_id = "P-03"
+
+[node name="LuggageTag" parent="Cabin_Backpack" instance=ExtResource("1_interactable") groups=["field_evidence"]]
+position = Vector3(0,0.11,0.175)
+interaction_type = "search"
+display_name = "Etiqueta da bagagem"
+item_id = "luggage_tag"
+document_id = "P-04"

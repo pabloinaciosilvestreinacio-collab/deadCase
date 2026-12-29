@@ -148,6 +148,9 @@ func open_document(title: String, content: String) -> void:
 
 
 func open_journal_document(document_id: String) -> void:
+	if document_id == "P-04" and luggage_seen:
+		open_document(TAG_TITLE,TAG_TEXT)
+		return
 	if document_id == "P-03" and trail_seen:
 		open_document(TRACE_TITLE, TRACE_TEXT)
 		return
@@ -173,6 +176,10 @@ func start_dialogue(actor_id: String, title: String, body: String, choices: Arra
 const Dossier = preload("res://scripts/dossie.gd")
 var conclusions := {}
 var reservation_seen := false
+var luggage_seen := false
+const TAG_TITLE := "P-04 • Etiqueta da bagagem"
+const TAG_TEXT := "Cabana 07 • Uma mala com a inscrição FIELD TRIP. Não há nome legível. A etiqueta indica o tipo de viagem, sem identificar o passageiro."
+
 var trail_seen := false
 var route_step := 0
 const NORTH_ROUTE := ["sign","tracks","clearing"]
@@ -189,7 +196,7 @@ const TRACE_TITLE := "P-03 • Marcas no barro"
 const TRACE_TEXT := "Na curva da trilha norte, sulcos de sola seguem para noroeste. Perco o rastro onde o chão endurece. Não consigo datar as marcas nem identificar quem passou.\n\nConferir os horários da central antes de associar o rastro a qualquer ruído."
 var notebook_seen := false
 const NOTEBOOK_TITLE := "P-02 • Caderno de excursão"
-const NOTEBOOK_TEXT := "Pinewood • Excursão escolar\n\nA etiqueta de identificação está em branco. A capa repete a inscrição da bagagem.\n\nA presença de material escolar na Cabana 07 é compatível com a reserva. Não permite identificar o dono do caderno."
+const NOTEBOOK_TEXT := "Pinewood • Excursão escolar\n\nA etiqueta de identificação está em branco. Na capa, a inscrição FIELD TRIP.\n\nA presença de material escolar na Cabana 07 é compatível com a reserva. Não permite identificar o dono do caderno."
 const RESERVATION_TITLE := "P-01 • Escaninho de reservas"
 const RESERVATION_TEXT := "A etiqueta associa a excursão à ala das cabanas. Confira o tamanho do grupo e a acomodação especial no registro de hóspedes do balcão."
 
@@ -445,6 +452,7 @@ func reset_for_new_run() -> void:
 	collected_drawers.clear()
 	notebook_seen = false
 	trail_seen = false
+	luggage_seen = false
 	route_step = 0
 	reservation_seen = false
 	radio_step = 0

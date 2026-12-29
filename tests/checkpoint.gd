@@ -39,6 +39,8 @@ func run():
 		await ticks(40)
 		world.get_node("Notebook07").interact(player)
 		ui._close_modal()
+		world.get_node("Cabin_Backpack/LuggageTag").interact(player)
+		ui._close_modal()
 		world.get_node("NorthTrace").interact(player)
 		ui._close_modal()
 		world.get_node("FusePickup").interact(player)
@@ -98,6 +100,7 @@ func run():
 			slot.state.erase("notebook_seen")
 			slot.state.erase("trail_seen")
 			slot.state.erase("route_step")
+			slot.state.erase("luggage_seen")
 			damaged = FileAccess.open(bad, FileAccess.WRITE)
 			damaged.store_var(slot)
 			damaged.close()
@@ -123,7 +126,7 @@ func run():
 	ok = ok and world.get_node("EmergencyRadioInteractable/Canal").visible
 	ok = ok and world.get_node("Door_Reception").is_open and not world.has_node("Infected_Trail")
 	ui.journal_map._discover()
-	ok = ok and ui.journal_map._field.has_all(["BookingDesk","Notebook07","NorthTrace"])
+	ok = ok and ui.journal_map._field.has_all(["BookingDesk","Notebook07","NorthTrace","LuggageTag"])
 	ok = ok and state.route_step==2 and not state.trace_route("dock") and state.trace_route("clearing") and state.route_step==3
 	ok = ok and state.trail_seen and state.notebook_seen and world.get_node("Notebook07")._opened
 	ok = ok and not world.has_node("FusePickup") and world.get_node("BandagePickup")._opened

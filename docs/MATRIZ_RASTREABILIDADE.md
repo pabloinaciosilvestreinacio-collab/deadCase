@@ -207,3 +207,6 @@ O mapa desenha a passagem a partir da descoberta da porta Service07 e marca as o
 
 ### P3 • Reconstrução F
 [Traçar rota](evidencias/trilha-norte/rota.jpg) aparece em Casos após cruzar D-04 e D-06 e encontrar P-03, em qualquer ordem. A escolha errada conserva o traçado. O teste de checkpoint aciona a interface, salva após a curva, restaura e completa a hipótese até a clareira. Campo route_step opcional nos slots v1 anteriores. Sem bloqueio de extração nem autoria atribuída.
+
+### P3/P5 • Etiqueta P-04
+A [mala existente](evidencias/interiores/bagagem.jpg) permite ler a etiqueta pela interação normal. G compara FIELD TRIP com a capa apenas quando as duas peças foram inspecionadas. A evidência continua opcional, sem vínculo entre proprietário, Sam ou V-07. [Regressão F/G](evidencias/trilha-norte/regressao-fg.txt) nas duas ordens, restauração de quatro marcadores, rota parcial, morte e quatro percursos completos.

@@ -41,7 +41,7 @@ func _discover() -> void:
 	_known_clues.clear()
 	_field.clear()
 	# A mesa continua presente após a retirada da chave.
-	var visible_notes := {"BookingDesk":GameState.reservation_seen,"Notebook07":GameState.notebook_seen,"NorthTrace":GameState.trail_seen}
+	var visible_notes := {"LuggageTag":GameState.luggage_seen,"BookingDesk":GameState.reservation_seen,"Notebook07":GameState.notebook_seen,"NorthTrace":GameState.trail_seen}
 	for place in get_tree().get_nodes_in_group("field_evidence"):
 		if visible_notes.get(String(place.name),false):
 			_field[String(place.name)] = _world_to_map(place.global_position)
