@@ -158,6 +158,7 @@ static func restore(scene: Node, data: Dictionary) -> void:
 			if enemy.health <= 0:
 				enemy.queue_free()
 	GameState.generator_changed.emit(GameState.generator_restored)
+	GameState.refresh_objective()
 	GameState.inventory_changed.emit(GameState.inventory)
 	GameState.journal_changed.emit(GameState.documents)
 	GameState.objective_changed.emit(GameState.objective_text)

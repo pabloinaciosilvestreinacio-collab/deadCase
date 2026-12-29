@@ -113,12 +113,12 @@ func _on_dialogue_choice(selected_actor: String, choice_id: String) -> void:
 			GameState.employee_spoken = true
 			GameState.add_trust(actor_id, 10)
 			GameState.notify("Funcionário: 'Houve gritos perto da Cabana 07. A enfermeira levou alguns alunos para lá.'")
-			GameState.set_objective("Investigue a Cabana 07 e encontre o prontuário D-02.")
+			GameState.refresh_objective()
 		elif choice_id == "students":
 			GameState.employee_spoken = true
 			GameState.add_trust(actor_id, 10)
 			GameState.notify("Funcionário: 'A enfermaria fica ao leste. No depósito você pode achar uma pistola e o fusível.'")
-			GameState.set_objective("Investigue a Cabana 07 e encontre o prontuário D-02.")
+			GameState.refresh_objective()
 	else:
 		if choice_id == "help":
 			var healing: int = GameState.use_medical_item()

@@ -42,3 +42,7 @@ run base patrulha_jogavel "$out" qa base
 run esquiva contato "$out" elenco
 run plantao plantao
 run hud hud
+
+run lago-p0 p0_fis
+run setores-p0 p0_setores
+run estado-p0 p0_est

@@ -116,6 +116,7 @@ func _run() -> void:
 	state.call("activate_generator")
 	state.call("choose_dialogue", "aux_main")
 	check(bool(state.get("generator_restored")), "ordem correta restaura gerador")
+	state.call("use_radio")
 	state.call("finish_mission")
 	check(bool(state.get("mission_complete")), "extração conclui após gerador")
 	state.call("reset_for_new_run")

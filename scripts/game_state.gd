@@ -44,8 +44,35 @@ func _ready() -> void:
 
 
 func set_objective(value: String) -> void:
+	# Objectives are state, not events: repeated interactions/load restores must not
+	# create duplicate HUD banners or advance a route twice.
+	if objective_text == value:
+		return
 	objective_text = value
 	objective_changed.emit(objective_text)
+
+
+func refresh_objective() -> void:
+	# Derive the next actionable objective from persistent flags. This is safe to
+	# call after documents, NPC decisions, reloads, or equipment arrive out of order.
+	if mission_complete:
+		return
+	if generator_restored and rescue_called:
+		set_objective("Vá até a clareira de extração e sinalize a equipe de resgate.")
+	elif generator_restored:
+		set_objective("Use o rádio energizado para solicitar o resgate.")
+	elif generator_fuse_installed:
+		set_objective("Reative o gerador no anexo técnico e depois use o rádio.")
+	elif has_item("fuse"):
+		set_objective("Leve o fusível ao anexo técnico e restaure o gerador.")
+	elif survivor_decided:
+		set_objective("Encontre o fusível no depósito e restaure o gerador.")
+	elif has_weapon:
+		set_objective("Reúna suprimentos médicos e o fusível no depósito; depois vá à enfermaria.")
+	elif cabin_file_found:
+		set_objective("Vasculhe o depósito para encontrar o fusível; depois verifique a enfermaria.")
+	elif employee_spoken:
+		set_objective("Investigue a Cabana 07 e encontre o prontuário D-02.")
 
 
 func notify(value: String) -> void:
@@ -70,9 +97,10 @@ func add_item(item_id: String, item_name: String, item_kind: String, quantity: i
 	inventory.append({"id": item_id, "name": item_name, "kind": item_kind, "quantity": quantity})
 	if item_id == "pistol":
 		has_weapon = true
-		set_objective("Pistola encontrada. Reúna suprimentos médicos e o fusível no depósito; depois vá à enfermaria.")
+		refresh_objective()
 	elif item_id == "fuse":
 		notify("Fusível obtido. Instale-o no painel da sala do gerador depois de verificar a enfermaria.")
+		refresh_objective()
 	inventory_changed.emit(inventory)
 	notify("Coletado: %s" % item_name)
 	return true
@@ -138,7 +166,7 @@ func add_document(document_id: String, title: String, content: String) -> bool:
 	notify("Evidência registrada no diário: %s" % title)
 	if document_id == "D-02":
 		cabin_file_found = true
-		set_objective("Vasculhe o depósito (lado leste) para encontrar uma pistola, suprimentos e o fusível. Depois vá à enfermaria.")
+		refresh_objective()
 	return true
 
 
@@ -259,7 +287,7 @@ func use_radio() -> void:
 		return
 	if not rescue_called:
 		rescue_called = true
-		set_objective("Siga até a clareira de extração e sinalize sua posição.")
+		refresh_objective()
 		notify("Pedido de resgate transmitido.")
 	if Dossier.sources("E", documents).size() < 2:
 		notify("Pedido transmitido. Compare o controle de chaves com o registro de comunicações.")
@@ -363,7 +391,7 @@ func choose_dialogue(choice_id: String) -> void:
 		if choice_id == "aux_main":
 			generator_restored = true
 			generator_changed.emit(true)
-			set_objective("Vá até a clareira de extração e sinalize a equipe de resgate.")
+			refresh_objective()
 			notify("Gerador restaurado. Rádio de emergência energizado.")
 		elif choice_id != "cancel":
 			notify("O disjuntor principal desarmou. Confira a ordem no painel.")
@@ -400,11 +428,11 @@ func resolve_survivor(helped: bool) -> void:
 	survivor_abandoned = not helped
 	if helped:
 		add_trust("injured_survivor", 40)
-		set_objective("Encontre um fusível na sala de armazenamento e restaure o gerador.")
+		refresh_objective()
 		notify("Sobrevivente estabilizado (+Confiança). Ele será levado na extração.")
 	else:
 		add_trust("injured_survivor", -50)
-		set_objective("Encontre um fusível na sala de armazenamento e restaure o gerador.")
+		refresh_objective()
 		notify("Você deixou o sobrevivente para trás (-Confiança).")
 
 
@@ -418,6 +446,7 @@ func activate_generator() -> bool:
 			return false
 		consume_item("fuse", 1)
 		generator_fuse_installed = true
+		refresh_objective()
 	start_dialogue("generator_panel", "PAINEL DO GERADOR",
 		"Fusível instalado. A placa indica que o circuito auxiliar deve estabilizar antes do principal.",
 		[
@@ -431,8 +460,12 @@ func finish_mission() -> void:
 	if not generator_restored:
 		notify("A extração ainda não pode ser solicitada. Restaure o gerador.")
 		return
+	if not rescue_called:
+		notify("Use o rádio energizado antes de sinalizar a extração.")
+		return
+	if mission_complete:
+		return
 	# A clareira mantém a solicitação de extração da missão original.
-	rescue_called = true
 	mission_complete = true
 	modal_open = true
 	var result := "Extração concluída."

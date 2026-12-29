@@ -266,20 +266,19 @@ func _run() -> void:
 		ui.show()
 		tps.current = true
 		panel.queue_free()
-	if alternate:
-		await walk(4.2,-27.2)
-		await walk(4.2,-28.2)
-		pivot.global_rotation = Vector3.ZERO
-		await ticks(5)
-		Input.action_press("interact")
-		await ticks(2)
-		Input.action_release("interact")
-		await ticks(2)
-		if not state.get("rescue_called") or state.get("current_dialogue_actor") != "radio_log":
-			fail("rádio por E após gerador")
-			return
-		state.call("choose_dialogue","cancel")
-		await walk(4.2,-27.2)
+	await walk(4.2,-27.2)
+	await walk(4.2,-28.2)
+	pivot.global_rotation = Vector3.ZERO
+	await ticks(5)
+	Input.action_press("interact")
+	await ticks(2)
+	Input.action_release("interact")
+	await ticks(2)
+	if not state.get("rescue_called") or state.get("current_dialogue_actor") != "radio_log":
+		fail("rádio por E após gerador")
+		return
+	state.call("choose_dialogue","cancel")
+	await walk(4.2,-27.2)
 	await walk(0,-27)
 	await walk(0,-21.5)
 	await walk(-11,-21.5)
