@@ -39,3 +39,7 @@ O [guia integral](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md) c
 
 Antes de substituir protagonistas/infectados: abrir referência geométrica, conferir a malha atual e os clipes, comparar piloto refinado com candidato licenciado, testar na câmera TPS e olhar contato dos pés/mãos, silhueta e FPS. Não afirmar que o asset está aprovado só porque parece bom no catálogo. Depois, a produção integra a opção vencedora, verifica e propaga.
 
+
+## Aprofundamento de UX (28/12, 22h12)
+
+[Pesquisa de UI, menu e iconografia](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md): auditoria do game_ui.gd, direção Arquivo Pinewood, fluxo Novo/Continuar/Carregar, configurações reais, três famílias de ícones e fontes/licenças, tutorial ambiental e critérios QA. Leitura obrigatória antes de decidir em P6. As sugestões não autorizam ampliar a fase nem atrasar P0–P2.

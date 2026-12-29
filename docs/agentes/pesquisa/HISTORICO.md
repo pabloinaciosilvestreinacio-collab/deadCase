@@ -9,3 +9,8 @@
 - **Resultado:** papel consultor registrado no repositório, sem código de jogo alterado, execução de runtime, download de asset ou nova frente de implementação. Configuração disponível em clientes Codex que suportam perfis customizados; fallback pela leitura dos documentos.
 - **Commit:** `docs(agentes): registrar consultor permanente de pesquisa do Dead Case`.
 - **Próximo passo:** consultar na retomada da produção; manter pesquisa e evidência atualizadas por demanda.
+
+## 2026-12-28 — Aprofundamento UI, menus e iconografia
+
+- Bíblia consultada nos blocos de iconografia/UI, mood, ambiência e época; skill dead-case-ux aplicada. Inspeção estática do game_ui.gd em c920302, fontes oficiais Capcom, PlayStation, Xbox, Godot e catálogo/licenças dos autores.
+- [Pesquisa dedicada](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md) inclui direção artística, recursos com licença, atlas, fluxos, opções, ensino ambiental e testes. Nenhuma alteração de código nem asset importado. Vinculada ao plano P6 e ao guia; próximo passo: produção aplicar o lote elegível sem perder saves ou desviar do andamento.

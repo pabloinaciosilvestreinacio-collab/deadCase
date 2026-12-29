@@ -22,6 +22,10 @@ Este é o mapa de decisão, não uma fila rigidamente serial. P0 protege o prot�
 | P6 | **UX e interface** — menu inicial, idioma/região PT-BR/EN, resumo da história, configurações, HUD contextual, diário, mapa, leitor e debriefing; tutorial ambiental, legendas, brilho, áudio, remapeamento e acessibilidade. | Primeiro acesso, pausa, retomada, foco/teclado, persistência de preferências, leitura e alternativas de informação sem poluição visual. |
 | P7 | **Otimização e QA contínuos** — medir e corrigir regressões desde P0, registrar dificuldades reais, playtest sem guia e evidências. | Alvo 720p/30 fps (33,3ms) no i3-7100/HD630/4 GB, não garantia; registrar mediana/p95, memória, draw calls e hardware. Meta primeira exploração cega 65–75 minutos ativos, ao menos uma hora, sem espera artificial. Registrar vídeos das animações, prints limpos por setor, cenários de morte, save, escolhas e rotas completas. |
 
+## Refinamento P6 aprovado pelo humano (28/12, 22h12)
+
+Melhorar substancialmente menus, iconografia e HUD (hoje visualmente pobres), com fluxo de início, Novo Jogo, Continuar/Carregar, alternância de abas, configurações de brilho e interface, tutorial ambiental. A [pesquisa UI/menu/iconografia](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md) é leitura obrigatória para a frente P6 e para o consultor de pesquisa antes de decisões de UI. Preservar save v1, controles, layout legível e contratos; aplicar temas e glyphs coerentes, provas reais; evitar placeholders ou opções sem efeito. Não adiar P0/P1/P2 e não reiniciar estágio de planejamento.
+
 ## Estado de referência e retomada
 
 - `main` em `dda5e03` era a integração; a produção avançou em `frente/cloud-qualidade-visual` até `c920302cd01dcd68c9c8cdabd8b77cec90a0a0bb`. Verifique o HEAD atual de cada frente antes de agir; não tratar o SHA histórico como mais recente automaticamente.

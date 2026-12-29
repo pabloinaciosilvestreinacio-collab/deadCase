@@ -97,3 +97,7 @@ Princípio: cada caso tem pergunta, duas fontes realmente independentes, ação 
 - [GitHub Actions: cobrança e uso](https://docs.github.com/en/actions/concepts/billing-and-usage) explica runners padrão de repositórios públicos e limites; verificar configurações antes de habilitar. Nenhuma automação de CI criada nesta pesquisa.
 
 **Decisão de escopo:** essas propostas aperfeiçoam os sistemas existentes; não são autorização para criar uma lista ilimitada de features. Não inserir multiplayer, mundo aberto, dezenas de armas, árvores de habilidades, mapas procedurais, cinemáticas caras ou grandes frameworks só por parecerem avançados. Entregar a Operação Cabana 07 de ponta a ponta, completa e convincente.
+
+## 10. UI, menu e iconografia — pesquisa dedicada
+
+Pedido humano às 22h12: reforçar UI pobre, iconografia e menus com novo jogo, alternância, brilho, HUD e tutorial. A [pesquisa aprofundada](2026-12-28-pesquisa-ui-menu-iconografia.md) traz auditoria de código, direção Arquivo Pinewood, fontes Lucide/Kenney/Game-icons e Barlow, fluxos de primeiro acesso/novo jogo/carregar/pausa, configurações reais, inventário, tutorial ambiental, acessibilidade, licenças e testes. Consultar antes de toda decisão P6 e executar sem interromper P0–P2. Sem mudança de código nesta pesquisa.

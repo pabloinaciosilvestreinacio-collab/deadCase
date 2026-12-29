@@ -27,3 +27,7 @@
 - Produção cloud estava em `c920302`, temporariamente limitada. Retomar o exato passo A/B, após provar compatibilidade de save, e seguir P0–P7; atualize o checkpoint ao consultar.
 - Próximo passo: integrar a documentação na continuação da frente sem perder alterações e consultar o agente para decisões de modelos/animações, mapa/gerador/extração, investigação, UX ou otimização.
 
+
+## Atualização 22h12 — P6
+
+Nova [pesquisa dedicada de UI, menu e iconografia](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md): ler ao orientar a frente P6 conforme feedback do humano. Auditar o HEAD atual e recomendar integração por lotes (Theme + ícones, fluxo de jogo + preferências, HUD/tutoriais). Sem alteração de código.
