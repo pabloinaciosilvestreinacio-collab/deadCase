@@ -56,3 +56,8 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 ## Tratamento cinematográfico V4 (28/12, 23h09)
 
 [DEAD CASE — A Noite Sem Nomes](../../em-desenvolvimento/2026-12-28-tratamento-cinematografico-v4.md): 30 cenas em sete capítulos, diálogos originais, arcos, três reviravoltas plantadas, integração dos casos A–O, estados de finais, fotografia, montagem, som, princípios de direção e onze fontes com links. Meta proposta 8–9h (10–11h com opcionais), não testada. Autoridade da autora original e Pablo coautor. V4 é revisão editorial pendente, preserva V2/V3 e não autoriza mudar cânone ou escopo P0–P7; consultar antes de decisões de campanha, sem reabrir o Studio ou interromper Cabana 07. D-06 00h14 administração, 00h28 chamada anônima, D-04 00h32. Sam não é V-07.
+
+
+## Pipeline narrativo de estúdio (28/12, 23h18)
+
+[Manual de produção narrativa de estúdio](../../em-desenvolvimento/2026-12-28-pipeline-narrativo-estudio.md): fonte de pesquisa sobre Naughty Dog, Remedy, Capcom, Campo Santo, inkle, Telltale, Eidos-Montréal, BioWare e cinema. Nove etapas de sala de roteiro a QA, distinção entre tratamento e roteiro implementável, ficha e shot list da recepção S08, banco de falas PT-BR/EN, caso E e testes. Recomendação: roteiro + gameplay iterados em paralelo, dados leves e ações condicionadas aos fatos, previz antes de gravação/arte final. Aplicar quando pertinente, preservando P0–P7 e contratos existentes; V4 segue proposta não canônica. Não introduzir novo framework, compras, frentes ou mudanças de escopo por causa do estudo.

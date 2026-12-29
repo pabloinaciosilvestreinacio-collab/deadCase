@@ -20,3 +20,9 @@
 
 - Bíblia textual e preview consultados (mood, geometrias, ambiência e 2003); AGENTS, P0–P7, matriz, bugs, V2/V3 e registros D-01–D-06 em c920302 consultados. Pesquisa em fontes BAFTA/BFI, Naughty Dog, GDC, Remedy, Capcom, Frictional e Supermassive.
 - [Tratamento V4](../../em-desenvolvimento/2026-12-28-tratamento-cinematografico-v4.md) entregue em livro/PDF à coautoria: 30 cenas, sete capítulos, diálogos, viradas, desenvolvimento e critérios de QA. Evidência: proposta editorial, nenhuma implementação ou playtest. Não alterar a frente atual ou cânone sem revisão dos autores.
+
+
+## 2026-12-28 — Pesquisa de pipeline narrativo profissional
+
+- Consultadas Bíblia textual/preview (mood, ambientação, geometria e época), AGENTS, P0–P7, mapa de pistas, V4 e game_state.gd/dossie.gd/checkpoint.gd em c920302. Fontes de equipes e documentação primária listadas no [manual de produção narrativa](../../em-desenvolvimento/2026-12-28-pipeline-narrativo-estudio.md).
+- Resultado: roteiro em 9 etapas, ficha aplicada à recepção e ao rádio, exemplos de linhas e estados, shot list e matriz QA; nenhuma implantação, novo asset, gravação ou alteração de cânone. A produção retoma o A/B e prioridades atuais, aplicando o método quando relevante.
