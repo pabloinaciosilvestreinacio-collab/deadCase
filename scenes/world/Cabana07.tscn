@@ -1,5 +1,6 @@
 [gd_scene load_steps=186 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/environment/posto_radio.glb" id="posto"]
 [ext_resource type="PackedScene" path="res://assets/environment/baliza.glb" id="baliza"]
 [ext_resource type="PackedScene" path="res://assets/environment/quadro_aux.glb" id="quadro_aux"]
 [ext_resource type="PackedScene" path="res://assets/environment/resgate.glb" id="resgate"]
@@ -1437,10 +1438,7 @@ shape = SubResource("BS_74_Generator_LogTable")
 
 [node name="EmergencyRadio" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.200, 1.500, -30.300)
-[node name="MeshInstance3D" type="MeshInstance3D" parent="EmergencyRadio"]
-mesh = SubResource("BM_75_EmergencyRadio")
-material_override = SubResource("Mat_Red")
-cast_shadow = 0
+[node name="Posto" parent="EmergencyRadio" instance=ExtResource("posto")]
 
 [node name="GeneratorInteractable" parent="." instance=ExtResource("1_interactable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.200, 1.600, -29.000)
@@ -1453,8 +1451,14 @@ display_name = "painel do gerador"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.200, 1.900, -29.700)
 interaction_type = "radio"
 display_name = "rádio de emergência"
-visual_mesh = SubResource("Mesh_Item")
-visual_material = SubResource("Mat_Red")
+[node name="Canal" type="Label3D" parent="EmergencyRadioInteractable"]
+position = Vector3(-0.03,-0.455,-0.318)
+text = "CH 07"
+modulate = Color(0.6,1,0.62,1)
+font_size = 44
+outline_size = 0
+pixel_size = 0.0011
+visible = false
 
 [node name="Document_D06" parent="." instance=ExtResource("1_interactable")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.100, 1.160, -30.400)

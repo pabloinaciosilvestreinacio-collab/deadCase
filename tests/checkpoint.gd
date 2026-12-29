@@ -94,6 +94,7 @@ func run():
 	player = current_scene.get_node("Player")
 	var ok = ui.mission_started and not paused and state.generator_restored and state.conclusions.has("C")
 	ok = ok and state.documents.size()==6 and state.reservation_seen and state.conclusions.has_all(["A","F","G"]) and state.has_item("medkit") and not state.has_item("fuse")
+	ok = ok and world.get_node("EmergencyRadioInteractable/Canal").visible
 	ok = ok and world.get_node("Door_Reception").is_open and not world.has_node("Infected_Trail")
 	ok = ok and not world.has_node("FusePickup") and world.get_node("BandagePickup")._opened
 	ok = ok and player.health == 62 and abs(player.position.x-.75)<.05
@@ -106,5 +107,6 @@ func run():
 	ui.death_panel.find_child("Retomar",true,false).pressed.emit()
 	await ticks(12)
 	ok = ok and current_scene.get_node("Player").health == 62 and not state.has_item("bandage") and state.conclusions.has_all(["A","F","G"])
+	ok = ok and current_scene.get_node("Cabana07/EmergencyRadioInteractable/Canal").visible
 	print("Retorno após morte ",ok)
 	quit(0 if ok else 1)

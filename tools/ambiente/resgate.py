@@ -129,3 +129,40 @@ lettering("PINEWOOD    /    STANDBY   03",-2.6,-.12,-.105,.115,"enamel")
 for x in [-3.7,-1.51]:
     part("steel",x,-.16,-.095,.065,.24,.06)
 export('quadro_aux')
+
+# Mesa do posto de rádio. Origem no nodo EmergencyRadio, superfícies 1,25 e 1,08 m.
+part('olive',0,-.09,0,.79,.31,.49,.037)
+part('ink',0,-.08,.248,.746,.252,.025)
+for i in range(9):
+    part('steel',-.244,-.16+i*.019,.264,.17,.007,.01,.002)
+for x in [.15,.287]:
+    part('steel',x,-.096,.29,.058,.08,0,.01,0,'z')
+    part('ink',x,-.096,.335,.047,.035,0,.007,0,'z')
+    part('enamel',x,-.073,.356,.005,.03,.008,0)
+part('glass',-.03,-.055,.269,.19,.09,.01)
+for i in range(4):
+    part('red' if not i else 'olive',-.099+i*.049,-.154,.28,.035,.034,.028,.004)
+lettering('PINEWOOD',-.24,.017,.27,.033,'enamel')
+part('ink',-.46,-.17,.14,.117,.153,.088,.032)
+for i in range(4):
+    part('steel',-.46,-.195+i*.017,.186,.075,.006,.01,.002)
+for x in [-.51,.51]:
+    part('steel',x,-.85,.414,.041,1.11,.037)
+for y in [-.5,-.82,-1.14]:
+    part('olive',0,y,.424,.953,.285,.054,.029)
+    part('steel',0,y+.051,.47,.25,.038,.052)
+part('steel',0,-.253,0,1.334,.044,.84)
+part('olive',1.9,-.44,-.1,2.06,.079,1.136)
+for x in [1.235,1.9,2.565]:
+    part('olive',x,-.98,.466,.635,.91,.047,.029)
+    part('ink',x,-.766,.496,.123,.037,.036)
+    for i in range(4):
+        part('ink',x,-1.32+i*.041,.495,.348,.012,.016,.003)
+for i in range(4):
+    part('red' if i==0 else 'olive',1.206+i*.079,-.217,-.415,.074,.364,.249)
+    part('enamel',1.206+i*.079,-.183,-.286,.056,.11,.016,.003)
+part('ink',2.6,-.29,-.28,.32,.21,.39,.025)
+for y in [-.27,-.18]:
+    part('steel',2.6,y,-.28,.323,.019,.411,.004)
+part('brass',2.6,-.244,-.078,.061,.072,.024)
+export('posto_radio')

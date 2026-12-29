@@ -19,6 +19,10 @@ func _run() -> void:
 	camera.make_current()
 	var graphical := DisplayServer.get_name() != "headless"
 	var initial := lamp.light_energy
+	var channel := scene.get_node("Cabana07/EmergencyRadioInteractable/Canal") as Label3D
+	if OS.get_cmdline_user_args().has("posto"):
+		camera.position = Vector3(4.63,1.78,-28.21)
+		camera.look_at(Vector3(4.95,1.24,-30.25))
 	for stage in ["reserva", "rede"]:
 		if stage == "rede":
 			state.call("add_item", "fuse", "Fusível", "quest")
@@ -35,6 +39,9 @@ func _run() -> void:
 			if not state.get("generator_restored") or lamp.light_energy < initial*2:
 				quit(1)
 				return
+		if channel.visible != (stage=="rede"):
+			quit(1)
+			return
 		print(stage," energia ",lamp.light_energy)
 		if graphical:
 			for warmup in range(3):
@@ -48,4 +55,4 @@ func _run() -> void:
 				quit(1)
 				return
 	state.call("reset_for_new_run")
-	quit(0 if is_equal_approx(initial,lamp.light_energy) else 1)
+	quit(0 if not channel.visible and is_equal_approx(initial,lamp.light_energy) else 1)

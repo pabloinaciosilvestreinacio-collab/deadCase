@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+reserva energia 0.74000000953674
+reserva ms/quadro 251.875 chamadas 320.0
+rede energia 3.20000004768372
+rede ms/quadro 254.875 chamadas 321.0
+RSS máximo KiB 935452
+checkpoint:gravar 0
+Gravação true
+checkpoint 0
+Retomada true posição (0.75, 0.0, 29.0) energia true casos { "A": ["D-01", "P-01"], "F": ["D-06", "D-04"], "G": ["D-02", "D-05", "D-01"], "C": ["D-03", "D-02"] }
+Retorno após morte true
+energia 0
+radio 0
+integracao_cabana 0
+QA RESULTADO 34 verificações, 0 falhas []
+normal
+Door_Cabana07 em (-20.16787, 0.000942, 7.296341) vida 100
+FusePickup em (20.40531, 0.000942, 0.989989) vida 100
+FusePickup em (20.40531, 0.000942, 0.989989) vida 100
+Documentos 6 resgate true extração true
+cedo
+FusePickup em (20.40805, 0.000942, 0.989984) vida 100
+FusePickup em (20.40805, 0.000942, 0.989984) vida 100
+Door_Cabana07 em (-20.16726, 0.000942, 7.296291) vida 100
+Documentos 6 resgate true extração true
+alternativo
+Service07 em (-20.16488, 0.000941, -7.30442) vida 100
+Door_Cabana07 em (-20.02109, 0.000936, 3.471071) vida 100
+FusePickup em (20.40539, 0.000942, 0.989989) vida 100
+FusePickup em (20.40539, 0.000942, 0.989989) vida 100
+Documentos 6 resgate false extração true
+alternativo cedo
+FusePickup em (20.40805, 0.000941, 0.989984) vida 100
+FusePickup em (20.40805, 0.000941, 0.989984) vida 100
+Service07 em (-20.16487, 0.000941, -7.304457) vida 100
+Door_Cabana07 em (-20.01635, 0.000941, 3.511931) vida 72
+Documentos 6 resgate false extração true

@@ -42,3 +42,5 @@
 - P1 cloud. Bíblia conferida em roupa e proporção. Quatro movimentos UAL em Rocketbox e deslocamento TPS registrados em docs/evidencias/rocketbox/ual. Manter piloto separado até avaliar mãos, velocidade e apoio.
 
 - Frente cloud. Bíblia consultada em ambiência e silhueta. Novas capturas da clareira 44d7515, correção do olhar na recepção e marcha do stalker em investigação. Ver docs/evidencias/elenco/movimento e matriz.
+
+- P2/P7 cloud. Bancada de comunicações modelada no Blender. Bíblia de época e luz consultada. Provas de energia e correção de conexão no checkpoint em docs/evidencias/servico/posto.txt.

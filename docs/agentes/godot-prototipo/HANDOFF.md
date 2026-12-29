@@ -48,3 +48,5 @@
 Na frente cloud-qualidade-visual, P0/P3 passou quatro combinações de percurso simulado e retomada A/C/F/G. P2 gerador e extração ainda em revisão. P1 piloto isolado em docs/evidencias/rocketbox, falta locomoção e contato. Ver matriz e preservar personagem ativa até avaliar o piloto em movimento.
 
 - Após ba86262 e 44d7515, piloto UAL com quatro movimentos, clareira arborizada e comportamento de olhar e marcha revisados. Quatro percursos passaram. Priorizar contato horizontal da passada e equipamento do piloto, comparação de NPCs e infectados, bancada do gerador. Sem troca de elenco.
+
+- Posto de rádio remodelado e testado. Manter sinal ligado diretamente a set_visible do visor, evitando referência inválida ao recriar Main. Evidências e medição em docs/evidencias/servico/posto.txt.

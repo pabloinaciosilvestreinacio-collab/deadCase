@@ -28,6 +28,10 @@ func _ready() -> void:
     collision_mask = 0
     monitoring = true
     monitorable = true
+    if interaction_type == "radio" and has_node("Canal"):
+        var channel := get_node("Canal") as Label3D
+        channel.visible = GameState.generator_restored
+        GameState.generator_changed.connect(channel.set_visible)
     if visual_mesh != null:
         visual.mesh = visual_mesh
     if visual_material != null:
