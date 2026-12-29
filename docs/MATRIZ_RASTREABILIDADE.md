@@ -195,3 +195,6 @@ Lab04 reproduzido com Blender 4.3.2 por tools/ambiente/rochas_lago.py. A cena us
 
 ### P1 • Recarga e gaveta na Main
 [Quatro comparações](evidencias/rocketbox/coleta/README.md) com recarga por evento e coleta do fusível por duas entradas de interação. [20 execuções](evidencias/rocketbox/coleta/rotas.txt) sem erros detectados pelo script. Aproximação ao puxador, apoio dos pés e transição para o coldre pendentes.
+
+### P1 • Apoio e alça
+Piloto isolado com preservação de fase entre passadas, preparação do primeiro quadro e ajuste do tronco e braço esquerdo. [Main gráfica](evidencias/rocketbox/apoio/piloto.txt), 30 pares perto do piso, deslocamento horizontal médio de 94,3 para 24,3 mm com correção no mesmo ensaio. A amostragem mudou em relação ao lote anterior. [Alça](evidencias/rocketbox/apoio/piloto216.jpg) com erro da palma abaixo de 1 mm no quadro 216 após inclinação e IK. Contato inicial e dedos ainda em análise.

@@ -39,16 +39,16 @@ class Grip extends SkeletonModifier3D:
 		var toe := rig.find_bone(prefix+"Toe0")
 		var marker := rig.to_global(rig.get_bone_global_pose(toe).origin)
 		var gap := marker.y-actor.global_position.y
-		if not actor.is_on_floor() or gap>.055 or actor.velocity.length()<.25:
+		if not actor.is_on_floor() or gap>.065 or actor.velocity.length()<.25:
 			anchors.erase(side)
 			return
 		if not anchors.has(side):
-			if gap>.025:
+			if gap>.04:
 				return
-			anchors[side]=marker+actor.get_real_velocity().slide(Vector3.UP)*.031
+			anchors[side]=marker
 		var drift: Vector3 = anchors[side]-marker
 		drift.y=0
-		var shift := drift.limit_length(.17)*(1.0-smoothstep(.026,.055,gap))
+		var shift := drift.limit_length(.32)*(1.0-smoothstep(.04,.065,gap))
 		var a := rig.get_bone_global_pose(hip)
 		var b := rig.get_bone_global_pose(knee)
 		var c := rig.get_bone_global_pose(foot)
@@ -70,6 +70,52 @@ class Grip extends SkeletonModifier3D:
 		rig.set_bone_global_pose(knee,b)
 		rig.set_bone_global_pose(foot,c)
 
+	var handle: Node3D
+	var error := INF
+	var raw_error := INF
+
+	func pull(rig: Skeleton3D) -> void:
+		var elapsed: float = .85-actor.interaction_pose_timer
+		var blend := smoothstep(.05,.29,elapsed)*(1.0-smoothstep(.49,.74,elapsed))
+		if blend<=0 or not is_instance_valid(handle):
+			return
+		var spine := rig.find_bone("Bip01 Spine")
+		var back := rig.get_bone_global_pose(spine)
+		var right := (rig.global_basis.inverse()*actor.global_basis.x).normalized()
+		back.basis = Basis(right,-.69*blend)*back.basis
+		rig.set_bone_global_pose(spine,back)
+		var upper := rig.find_bone("Bip01 L UpperArm")
+		var lower := rig.find_bone("Bip01 L Forearm")
+		var wrist := rig.find_bone("Bip01 L Hand")
+		var finger := rig.find_bone("Bip01 L Finger2")
+		var a := rig.get_bone_global_pose(upper)
+		var b := rig.get_bone_global_pose(lower)
+		var c := rig.get_bone_global_pose(wrist)
+		var palm_offset := (rig.get_bone_global_pose(finger).origin-c.origin)*.8
+		var goal := handle.to_global(Vector3(-.07,0,.016))
+		var reach := rig.to_local(goal)-palm_offset-a.origin
+		var arm := b.origin-a.origin
+		var fore := c.origin-b.origin
+		var axis := reach.normalized()
+		var pole := (rig.global_basis.inverse()*actor.global_basis*Vector3(-1,-1,.35)).slide(axis)
+		if pole.length_squared()<.00001 or reach.length()<.001:
+			return
+		var span := clampf(reach.length(),absf(arm.length()-fore.length())+.001,arm.length()+fore.length()-.001)
+		var along := (span*span+arm.length_squared()-fore.length_squared())/(2*span)
+		var elbow := axis*along+pole.normalized()*sqrt(maxf(0,arm.length_squared()-along*along))
+		var target := axis*span-elbow
+		var bend := Basis(Quaternion.IDENTITY.slerp(Quaternion(arm.normalized(),elbow.normalized()),blend))
+		var flex := Basis(Quaternion.IDENTITY.slerp(Quaternion(fore.normalized(),target.normalized()),blend))
+		raw_error = rig.to_global(c.origin+palm_offset).distance_to(goal)
+		a.basis = bend*a.basis
+		b.origin = a.origin+bend*arm
+		b.basis = flex*b.basis
+		c.origin = b.origin+flex*fore
+		rig.set_bone_global_pose(upper,a)
+		rig.set_bone_global_pose(lower,b)
+		rig.set_bone_global_pose(wrist,c)
+		error = rig.to_global(c.origin+palm_offset).distance_to(goal)
+
 	func _process_modification() -> void:
 		var rig := get_skeleton()
 		for side in ["L","R"]:
@@ -86,6 +132,7 @@ class Grip extends SkeletonModifier3D:
 				last[side]=[raw,adjusted]
 			else:
 				last.erase(side)
+		pull(rig)
 		if weight>0:
 			var pitch := clampf(asin(clampf(-actor.camera.global_basis.z.y,-1,1)),-.72,.72)
 			for side in ["R","L"]:
@@ -130,6 +177,7 @@ func attach():
 		for clip in motion.get_animation_list():
 			motion.get_animation(clip).loop_mode = Animation.LOOP_LINEAR if clip in ["idle","low_idle","walk","run","crouch","sprint"] else Animation.LOOP_NONE
 		motion.play("idle")
+		motion.advance(0)
 		var original = player.human_visual.find_child("Skeleton3D",true,false)
 		original.skeleton_updated.disconnect(player._align_weapon_visual)
 		var rig = pilot.find_children("*","Skeleton3D")[0]
@@ -178,14 +226,24 @@ func sync():
 		clip = "low_idle" if speed<.25 else "crouch"
 	elif speed>.25:
 		clip = "sprint" if speed>4.5 else ("run" if speed>3.0 else "walk")
+	if clip!="interact":
+		hands.handle=null
+	elif is_instance_valid(player.current_interactable) and player.current_interactable.get("_opening")==true:
+		hands.handle=player.current_interactable.get_node_or_null("Gaveta/Puxador")
 	var rate := 1.0
 	if duration>0:
 		rate = motion.get_animation(clip).length/duration
 	elif clip in ["walk","run","sprint","crouch"]:
 		rate = clampf(speed/{"walk":1.5,"run":2.65,"sprint":4.4,"crouch":1.05}[clip],.48,2.05)
 	if previous_clip!=clip:
+		var strides := ["walk","run","sprint","crouch"]
+		var phase := -1.0
+		if previous_clip in strides and clip in strides:
+			phase = motion.current_animation_position/motion.current_animation_length
 		previous_clip = clip
-		motion.play(clip,.075 if duration>0 else .12)
+		motion.play(clip,.075 if duration>0 else .16)
+		if phase>=0:
+			motion.seek(motion.current_animation_length*phase,false)
 	motion.speed_scale = rate
 	player.weapon_visual.visible = root.get_node("GameState").has_weapon and clip not in ["interact","pickup","death","roll"]
 	var sight: bool = player.aiming and duration==0 and not player.dead
@@ -263,6 +321,9 @@ func prove(folder: String):
 			print("Fusível ",state.has_item("fuse"))
 			ok = ok and state.has_item("fuse") and (not pilot or motion.current_animation=="pickup")
 		if tick==216:
+			if hands:
+				print("Erro da palma esquerda antes/depois (m) ",hands.raw_error," / ",hands.error)
+				ok = ok and hands.error<.025 and hands.error<hands.raw_error
 			ok = ok and current_scene.get_node("Cabana07/FusePickup")._opened and not state.has_item("fuse")
 			ok = ok and (not pilot or motion.current_animation=="interact")
 		if tick==108 or tick==114:
