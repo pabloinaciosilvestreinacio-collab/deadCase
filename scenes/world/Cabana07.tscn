@@ -1,5 +1,12 @@
 [gd_scene load_steps=186 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/environment/frente_07.glb" id="frente_07"]
+[ext_resource type="PackedScene" path="res://assets/environment/luz_clinica.glb" id="luz_clinica"]
+[ext_resource type="PackedScene" path="res://assets/environment/luz_registro.glb" id="luz_registro"]
+[ext_resource type="PackedScene" path="res://assets/environment/bagagem.glb" id="bagagem"]
+[ext_resource type="PackedScene" path="res://assets/environment/posto_clinico.glb" id="posto_clinico"]
+[ext_resource type="PackedScene" path="res://assets/environment/cabana_estudo.glb" id="cabana_estudo"]
+[ext_resource type="PackedScene" path="res://assets/environment/registro.glb" id="registro"]
 [ext_resource type="PackedScene" path="res://assets/environment/posto_radio.glb" id="posto"]
 [ext_resource type="PackedScene" path="res://assets/environment/baliza.glb" id="baliza"]
 [ext_resource type="PackedScene" path="res://assets/environment/quadro_aux.glb" id="quadro_aux"]
@@ -1114,10 +1121,6 @@ shape = SubResource("BS_50_Cabin_Desk")
 collision_layer = 1
 collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.400, 0.350, 2.500)
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabin_Backpack"]
-mesh = SubResource("BM_51_Cabin_Backpack")
-material_override = SubResource("Mat_Red")
-cast_shadow = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabin_Backpack"]
 shape = SubResource("BS_51_Cabin_Backpack")
 
@@ -1132,7 +1135,7 @@ material_override = SubResource("Mat_Metal")
 shape = SubResource("BS_52_Cabin_Locker")
 
 [node name="Document_D02" parent="." instance=ExtResource("1_interactable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.700, 1.250, 1.550)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.700, 1.219, 1.550)
 interaction_type = "document"
 display_name = "Prontuário do voluntário 07 D-02"
 document_id = "D-02"
@@ -1354,7 +1357,7 @@ actor_id = "injured_survivor"
 display_name = "Sobrevivente ferido"
 
 [node name="Document_D03" parent="." instance=ExtResource("1_interactable")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.800, 1.200, -16.500)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.800, 1.129, -16.500)
 interaction_type = "document"
 display_name = "Registro de administração D-03"
 document_id = "D-03"
@@ -1739,3 +1742,55 @@ material_override = SubResource("Mat_Wood")
 
 [node name="Body" type="CollisionShape3D" parent="BookingDesk"]
 shape = SubResource("BS_44_Reception_SideTable")
+
+[node name="registro" parent="BookingDesk" instance=ExtResource("registro")]
+position = Vector3(0,0.52,0)
+
+[node name="cabana_estudo" parent="Cabin_Desk" instance=ExtResource("cabana_estudo")]
+position = Vector3(0,0.55,0)
+
+[node name="posto_clinico" parent="Infirmary_Desk" instance=ExtResource("posto_clinico")]
+position = Vector3(0,0.525,0)
+
+[node name="bagagem" parent="Cabin_Backpack" instance=ExtResource("bagagem")]
+position = Vector3(0,0,0)
+
+[node name="ReadingLamp" type="OmniLight3D" parent="Cabin_Desk"]
+position = Vector3(0.78,1.02,-0.18)
+light_color = Color(1,0.63,0.32,1)
+light_energy = 0.82
+omni_range = 2.4
+
+[node name="Notebook07" parent="." instance=ExtResource("1_interactable")]
+position = Vector3(-24.6,1.02,-1.39)
+compartment = "PERSONAL EFFECTS"
+interaction_type = "search"
+display_name = "Caderno de excursão"
+item_id = "field_book"
+document_id = "P-02"
+
+
+[node name="luz_registro" parent="BookingDesk" instance=ExtResource("luz_registro")]
+position = Vector3(0,0.559,0)
+
+[node name="Foco" type="SpotLight3D" parent="BookingDesk/luz_registro"]
+position = Vector3(0.13,0.417,-0.28)
+rotation = Vector3(-1.19,0,0)
+light_color = Color(1,0.74,0.48,1)
+light_energy = 1.8
+spot_range = 1.45
+spot_angle = 67.0
+
+[node name="luz_clinica" parent="Infirmary_Desk" instance=ExtResource("luz_clinica")]
+position = Vector3(-0.5,0.534,0)
+
+[node name="Foco" type="SpotLight3D" parent="Infirmary_Desk/luz_clinica"]
+position = Vector3(0.13,0.417,-0.28)
+rotation = Vector3(-1.19,0,0)
+light_color = Color(0.8,0.94,1,1)
+light_energy = 1.8
+spot_range = 1.45
+spot_angle = 67.0
+
+[node name="frente_07" parent="Cabin_Locker" instance=ExtResource("frente_07")]
+position = Vector3(0,0,0)

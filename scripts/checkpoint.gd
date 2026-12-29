@@ -4,7 +4,7 @@ const FILE := "user://cabana07-v1.save"
 const FIELDS := ["inventory","documents","visited_sectors","discovered_doors","objective_text",
 	"has_weapon","generator_restored","generator_fuse_installed","employee_spoken","cabin_file_found",
 	"survivor_decided","survivor_rescued","survivor_abandoned","npc_trust","conclusions",
-	"access_verified","radio_verified","radio_step","rescue_called","collected_drawers","reservation_seen"]
+	"access_verified","radio_verified","radio_step","rescue_called","collected_drawers","reservation_seen","notebook_seen"]
 const PLAYER := ["position","health","stamina","magazine","rotation","flashlight_on","crouching"]
 
 
@@ -24,6 +24,8 @@ static func read_slot(path := FILE) -> Dictionary:
 	for key in ["player","state","doors","enemies","opened"]:
 		if not data.get(key) is Dictionary:
 			return {}
+	if not data.state.has("notebook_seen"):
+		data.state.notebook_seen = false
 	if not data.state.has("reservation_seen"):
 		data.state.reservation_seen = false
 	for key in FIELDS:

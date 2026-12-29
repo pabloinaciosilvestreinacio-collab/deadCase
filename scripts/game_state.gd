@@ -148,6 +148,12 @@ func open_document(title: String, content: String) -> void:
 
 
 func open_journal_document(document_id: String) -> void:
+	if document_id == "P-02" and notebook_seen:
+		open_document(NOTEBOOK_TITLE,NOTEBOOK_TEXT)
+		return
+	if document_id == "P-01" and reservation_seen:
+		open_document(RESERVATION_TITLE,RESERVATION_TEXT)
+		return
 	for entry in documents:
 		if String(entry.get("id", "")) == document_id:
 			open_document(String(entry.get("title", "Documento")), String(entry.get("content", "")))
@@ -164,12 +170,17 @@ func start_dialogue(actor_id: String, title: String, body: String, choices: Arra
 const Dossier = preload("res://scripts/dossie.gd")
 var conclusions := {}
 var reservation_seen := false
+var notebook_seen := false
+const NOTEBOOK_TITLE := "P-02 • Caderno de excursão"
+const NOTEBOOK_TEXT := "Pinewood • Excursão escolar\n\nA etiqueta de identificação está em branco. A capa repete a inscrição da bagagem.\n\nA presença de material escolar na Cabana 07 é compatível com a reserva. Não permite identificar o dono do caderno."
+const RESERVATION_TITLE := "P-01 • Escaninho de reservas"
+const RESERVATION_TEXT := "A etiqueta associa a excursão à ala das cabanas. Confira o tamanho do grupo e a acomodação especial no registro de hóspedes do balcão."
 
 
 func inspect_reservation() -> void:
 	reservation_seen = true
 	if not documents.any(func(doc): return doc.id == "D-01"):
-		open_document("P-01 • Escaninho de reservas", "A etiqueta associa a excursão à ala das cabanas. Confira o tamanho do grupo e a acomodação especial no registro de hóspedes do balcão.")
+		open_document(RESERVATION_TITLE,RESERVATION_TEXT)
 		return
 	start_dialogue("reservation", "P-01 • Reservas de 17 de outubro",
 		"Qual etiqueta combina o tamanho da excursão com a acomodação especial do D-01?", [
@@ -415,6 +426,7 @@ func finish_mission() -> void:
 func reset_for_new_run() -> void:
 	pending_checkpoint = {}
 	collected_drawers.clear()
+	notebook_seen = false
 	reservation_seen = false
 	radio_step = 0
 	rescue_called = false

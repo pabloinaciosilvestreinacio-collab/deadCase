@@ -44,7 +44,7 @@ func _ready() -> void:
         _radio_audio.volume_db = -5.0
         add_child(_radio_audio)
         return
-    if interaction_type == "item":
+    if interaction_type == "item" or item_id == "field_book":
         _build_pickup_model()
         if not compartment.is_empty():
             _build_drawer()
@@ -218,6 +218,21 @@ func _build_pickup_model() -> void:
     var paper := _make_material(Color(0.77, 0.73, 0.59), 0.0, 0.9)
     var green := _make_material(Color(0.16, 0.32, 0.19), 0.1, 0.75)
     match item_id:
+        "field_book":
+            _add_box(model,"Capa",Vector3(0,.022,0),Vector3(.36,.044,.48),green)
+            _add_box(model,"Páginas",Vector3(.008,.023,0),Vector3(.355,.028,.46),paper)
+            _add_box(model,"Etiqueta",Vector3(0,.046,-.05),Vector3(.27,.005,.127),paper)
+            var title := Label3D.new()
+            title.text = "FIELD TRIP"
+            title.font_size = 45
+            title.pixel_size = .00095
+            title.outline_size = 0
+            title.modulate = Color(.09,.11,.10)
+            title.position = Vector3(0,.051,-.05)
+            title.rotation.x = -PI/2
+            model.add_child(title)
+            for i in 8:
+                _add_box(model,"Espiral",Vector3(-.18,.025,-.193+i*.055),Vector3(.046,.05,.009),metal)
         "key_07":
             var gold := _make_material(Color(.74,.51,.22),.62,.38)
             _add_box(model,"Ficha",Vector3(.13,.01,0),Vector3(.37,.016,.47),paper)
@@ -390,4 +405,11 @@ func interact(_player: Node = null) -> void:
         "radio":
             GameState.use_radio()
         "search":
+            if item_id == "field_book":
+                if not _opened:
+                    _open_drawer(_player)
+                    return
+                GameState.notebook_seen = true
+                GameState.open_journal_document(document_id)
+                return
             GameState.notify("%s. Nada mais foi encontrado." % display_name)

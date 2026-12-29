@@ -453,7 +453,7 @@ func _build_ui() -> void:
 	var j_t := _label("DIÁRIO DE INVESTIGAÇÃO • AMSC / PINEWOOD", 20, Color(0.96, 0.94, 0.88))
 	j_t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	j_head.add_child(j_t)
-	journal_progress_label = _label("0 / 6 EVIDÊNCIAS", 13, Color(0.88, 0.60, 0.28))
+	journal_progress_label = _label("0 / 6 DOCUMENTOS", 13, Color(0.88, 0.60, 0.28))
 	j_head.add_child(journal_progress_label)
 	j_root.add_child(_divider())
 
@@ -465,7 +465,12 @@ func _build_ui() -> void:
 	journal_list = VBoxContainer.new()
 	journal_list.custom_minimum_size = Vector2(280, 0)
 	journal_list.add_theme_constant_override("separation", 6)
-	j_split.add_child(journal_list)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size.x = 300
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	j_split.add_child(scroll)
+	scroll.add_child(journal_list)
 
 	var jp := PanelContainer.new()
 	jp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -935,6 +940,8 @@ func _journal_page(index: int) -> void:
 		if key == "A" and GameState.reservation_seen:
 			ids.append("P-01")
 		var ready: bool = ids.size() >= data[1].size()
+		if key=="G" and GameState.notebook_seen:
+			ids.append("P-02")
 		var solved := GameState.conclusions.has(key)
 		var row := HBoxContainer.new()
 		case_list.add_child(row)
@@ -946,6 +953,9 @@ func _journal_page(index: int) -> void:
 		title.pressed.connect(func():
 			if key == "A" and not solved:
 				GameState.open_document(data[0],"Cruze o registro com as etiquetas da gaveta de reservas, à esquerda do balcão.")
+			elif key=="G" and GameState.notebook_seen and (solved or not ready):
+				var note := "P-02 • Caderno de excursão sem nome na Cabana 07. A etiqueta coincide com a da bagagem."
+				GameState.open_document(data[0],note+"\n\n"+(data[2] if solved else "Compare a lista de hóspedes, o prontuário e o diário."))
 			elif solved:
 				GameState.open_document(data[0],data[2])
 			elif ready and key in ["C","D","F","G"]:
@@ -1072,13 +1082,20 @@ func _on_inventory_changed(items: Array) -> void:
 func _on_journal_changed(entries: Array) -> void:
 	if journal_list == null:
 		return
-	journal_progress_label.text = "%d / %d EVIDÊNCIAS" % [entries.size(), ALL_DOCS.size()]
+	journal_progress_label.text = "%d / %d DOCUMENTOS" % [entries.size(), ALL_DOCS.size()]
 	for c in journal_list.get_children():
 		c.queue_free()
 	var found_map := {}
 	for e in entries:
 		found_map[String(e.get("id", ""))] = e
-	for doc in ALL_DOCS:
+	var catalog := ALL_DOCS.duplicate()
+	for source in [["P-01",GameState.reservation_seen,"Reservas",GameState.RESERVATION_TEXT],
+			["P-02",GameState.notebook_seen,"Caderno de excursão",GameState.NOTEBOOK_TEXT]]:
+		if source[1]:
+			var note := {"id":source[0],"title":source[2],"content":source[3]}
+			catalog.append(note)
+			found_map[source[0]]=note
+	for doc in catalog:
 		var did: String = doc["id"]
 		var is_found: bool = found_map.has(did)
 		var b := Button.new()
@@ -1145,7 +1162,7 @@ func _on_dialogue_closed() -> void:
 func _on_mission_finished(result: String) -> void:
 	var result_label := end_panel.find_child("ResultText", true, false) as Label
 	if result_label != null:
-		result_label.text = "%s\n\nEvidências coletadas: %d / 6\nConfiança (Funcionário): %d%%\nConfiança (Sobrevivente): %d%%" % [
+		result_label.text = "%s\n\nDocumentos coletados: %d / 6\nConfiança (Funcionário): %d%%\nConfiança (Sobrevivente): %d%%" % [
 			result, GameState.documents.size(),
 			GameState.get_trust("reception_employee"), GameState.get_trust("injured_survivor")
 		]

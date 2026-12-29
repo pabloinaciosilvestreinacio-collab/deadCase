@@ -166,3 +166,94 @@ for y in [-.27,-.18]:
     part('steel',2.6,y,-.28,.323,.019,.411,.004)
 part('brass',2.6,-.244,-.078,.061,.072,.024)
 export('posto_radio')
+
+# Interiores em escala de bancada, sem alterar colisores de cena.
+def binder(x,z,m,height):
+    part(m,x,height/2,z,.065,height,.23,.007)
+    part('enamel',x,height*.65,z+.116,.047,.085,.004,.001)
+    part('ink',x,height*.22,z+.12,.011,.005,0,.001,0,'z')
+
+def vial(x,z,r,h,m):
+    part(m,x,h/2,z,r,h,0,.009,0,'y')
+    part('enamel',x,h*.49,z,r+.001,h*.46,0,.002,0,'y')
+    part('steel',x,h+.009,z,r*.76,.018,0,.002,0,'y')
+
+# Registro de excursões no balcão de reservas.
+part('olive',0,.016,0,1.26,.04,.97)
+for i in range(5):
+    binder(-.48+i*.071,-.29,['glass','olive','red'][i%3],.34)
+part('ink',.24,.054,.07,.48,.042,.316)
+for x in [.13,.35]:
+    part('enamel',x,.079,.07,.212,.016,.294)
+    for i in range(9):
+        part('steel',x,.089,-.037+i*.026,.173,.001,.003,0)
+part('brass',-.22,.066,.19,.065,.06,0,.01,0,'y')
+part('steel',-.22,.102,.19,.019,.028,0,.005,0,'y')
+part('brass',-.22,.122,.19,.033,.013,0,.004,0,'y')
+for x in [-.55,.55]:
+    part('ink',x,-.51,.462,.067,1.01,.05)
+part('olive',0,-.679,.46,1.036,.53,.049)
+lettering('PINEWOOD',0,-.638,.49,.1,'enamel')
+export('registro')
+# O caderno fica na gaveta animada. A superfície mantém o prontuário ao centro.
+part('olive',0,-.019,0,2.44,.041,.938)
+for x in [-1.14,1.14]:
+    part('ink',x,-.61,.455,.092,1.19,.043)
+for x in [-.78,.78]:
+    part('olive',x,-.71,.46,.65,.79,.036)
+    part('brass',x,-.523,.49,.182,.042,.034)
+for i in range(3):
+    part(['glass','enamel','red'][i],-.81,.027+i*.048,-.14,.42,.047,.267)
+part('steel',.78,.014,-.18,.145,.027,0,.005,0,'y')
+part('brass',.78,.257,-.18,.019,.477,0,.003,0,'y')
+b.ops.mesh.primitive_cone_add(vertices=28,radius1=.194,radius2=.113,depth=.212,location=(.78,.18,.475))
+b.context.object.data.materials.append(palette['lamp'])
+vial(.66,.21,.045,.143,'glass')
+vial(.81,.18,.035,.106,'brass')
+export('cabana_estudo')
+# Posto clínico.
+part('steel',0,-.014,0,2.16,.04,.94)
+for x in [-.68,0,.68]:
+    part('olive',x,-.56,.46,.65,1.02,.031)
+    part('steel',x,-.212,.5,.19,.032,.048)
+part('steel',-.69,.024,.01,.529,.033,.44)
+for i in range(3):
+    for j in range(2):
+        vial(-.84+i*.141,-.09+j*.161,.047,.14+.04*j,'glass' if i==1 else 'brass')
+for i in range(6):
+    binder(.46+i*.075,-.25,'olive' if i!=2 else 'glass',.319)
+part('enamel',.653,.095,.183,.445,.184,.199,.025)
+for w,h in [(.072,.021),(.021,.072)]:
+    part('olive',.653,.095,.286,w,h,.008,.002)
+export('posto_clinico')
+# Bagagem com bolsos, vivos, alça, etiquetas e cursores de metal.
+part('glass',0,0,0,.602,.666,.285,.112)
+for s in [-1,1]:
+    part('olive',s*.224,-.022,.099,.084,.496,.091,.039)
+    part('brass',s*.224,.005,.146,.071,.079,.016,.009)
+    part('ink',s*.086,.35,0,.033,.108,.049)
+part('ink',0,.398,0,.201,.033,.05)
+part('ink',0,-.123,.14,.393,.261,.075,.037)
+part('olive',0,-.124,.157,.386,.247,.077,.03)
+part('steel',0,-.064,.195,.352,.011,.006)
+part('brass',-.14,-.081,.201,.022,.043,.006)
+part('enamel',0,.15,.148,.236,.104,.02)
+lettering('FIELD TRIP',0,.15,.16,.038,'ink')
+export('bagagem')
+# Luminárias de tarefa e frente do armário. Luz calculada na cena.
+for x,color in [(-4.8,'brass'),(24.8,'steel')]:
+    part(color,.47,.023,-.28,.095,.044,0,.008,0,'y')
+    part(color,.47,.302,-.28,.018,.565,0,.003,0,'y')
+    part(color,.303,.558,-.28,.37,.04,.04,.012)
+    part('olive',.13,.519,-.28,.36,.113,.185,.038)
+    part('lamp',.13,.463,-.28,.318,.026,.143,.009)
+    export('luz_registro' if x<0 else 'luz_clinica')
+part('olive',0,.422,.36,.752,.72,.036)
+part('olive',0,-.491,.36,.752,.614,.036)
+for i in range(5):
+    part('ink',0,.633+i*.052,.384,.482,.022,.013,.005)
+for h in [-.39,.32]:
+    part('steel',.246,h,.405,.037,.174,.043)
+part('ink',0,.465,.383,.421,.145,.016)
+lettering('07',0,.466,.395,.1,'enamel')
+export('frente_07')

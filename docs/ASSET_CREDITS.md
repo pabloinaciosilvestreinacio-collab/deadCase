@@ -116,3 +116,6 @@ Microsoft Research / Rocketbox, Security_Female_01, Copyright (c) 2020 Microsoft
 O piloto patrulha.glb em docs/evidencias/rocketbox/ual deriva da mesma Security_Female_01 MIT. Alterações de uniforme e retarget de Idle_Loop, Walk_Loop, Jog_Fwd_Loop e Crouch_Fwd_Loop da [Universal Animation Library de Quaternius](https://quaternius.com/packs/universalanimationlibrary.html), [CC0](evidencias/rocketbox/ual/UAL.txt).
 
 Posto de rádio e bancada de registros em assets/environment/posto_radio.glb. Criação original no Blender por tools/ambiente/resgate.py. Sem modelos ou marcas externas.
+
+### Interiores e efeitos pessoais
+Modelagem original desta frente em Blender 4.3.2. Os sete GLBs bagagem, cabana_estudo, frente_07, luz_clinica, luz_registro, posto_clinico e registro em assets/environment são gerados por tools/ambiente/resgate.py. Caderno e espiral em scripts/interactable.gd com a gaveta existente. Sem dependência de anúncios comerciais ou imagens de jogos.
