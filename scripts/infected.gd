@@ -12,7 +12,8 @@ enum AIState { IDLE, INVESTIGATE, PURSUE, ATTACK, SEARCH, STUNNED, DEAD }
 @export var attack_interval: float = 1.45
 
 @onready var visual: Node3D = $Visual
-@onready var human: Node3D = $Visual/HumanVisual
+@export var human_model: PackedScene
+var human: Node3D
 var human_anim: AnimationPlayer
 @onready var left_arm: Node3D = $Visual/LeftArm
 @onready var right_arm: Node3D = $Visual/RightArm
@@ -24,6 +25,7 @@ var human_anim: AnimationPlayer
 
 var animation_clock: float = 0.0
 var dead: bool = false
+var contact_delay := 0.0
 var attack_timer: float = 0.0
 var stun_timer: float = 0.0
 var state: AIState = AIState.IDLE
@@ -34,6 +36,10 @@ var knockback_velocity: Vector3 = Vector3.ZERO
 var _hit_flash_timer: float = 0.0
 
 func _ready() -> void:
+	human = human_model.instantiate() as Node3D
+	human.name = "HumanVisual"
+	human.rotation.y = PI
+	visual.add_child(human)
 	add_to_group("infected")
 	collision_layer = 1
 	collision_mask = 3
@@ -73,7 +79,7 @@ func _apply_variant_stats() -> void:
 			hearing_multiplier = 1.65
 			damage = 14
 			attack_interval = 1.05
-			visual.scale = Vector3(0.90, 0.98, 0.90)
+			visual.scale = Vector3(0.99, 0.98, 0.99)
 			if torso != null:
 				var m := StandardMaterial3D.new()
 				m.albedo_color = Color(0.24, 0.14, 0.12, 1)
@@ -94,7 +100,7 @@ func _apply_variant_stats() -> void:
 			hearing_multiplier = 0.85
 			damage = 28
 			attack_interval = 1.85
-			visual.scale = Vector3(1.22, 1.14, 1.22)
+			visual.scale = Vector3(1.07, 1.06, 1.07)
 			if torso != null:
 				var bm := StandardMaterial3D.new()
 				bm.albedo_color = Color(0.11, 0.11, 0.12, 1)
@@ -208,12 +214,20 @@ func _add_zombie_gait(anim: Animation, leg_amp: float, arm_amp: float) -> void:
 func _play_anim(name: String) -> void:
 	if anim_player != null and current_anim != name and anim_player.has_animation(name):
 		current_anim = name
+		anim_player.speed_scale = 1.0
 		anim_player.play(name, 0.16)
 		if human_anim:
-			var clip := {"idle": "infected_idle", "walk": "infected_run" if variant == "stalker" else "infected_walk", "attack": "infected_attack", "hit": "infected_hit", "death": "infected_idle"}.get(name, "infected_idle") as String
+			var clip := {"idle": "infected_idle", "walk": "infected_run" if variant == "stalker" else "infected_walk", "attack": "infected_attack", "hit": "infected_hit", "death": "death"}.get(name, "infected_idle") as String
 			if human_anim.has_animation(clip):
-				human_anim.speed_scale = 1.0
+				human_anim.speed_scale = _attack_rate() if name == "attack" else 1.0
 				human_anim.play(clip, 0.16)
+
+func _attack_rate() -> float:
+	match variant:
+		"brute": return 0.8
+		"stalker": return 1.25
+		_: return 1.0
+
 
 func hear_noise(noise_pos: Vector3, noise_radius: float) -> void:
 	if dead or state == AIState.PURSUE or state == AIState.ATTACK:
@@ -255,6 +269,15 @@ func _physics_process(delta: float) -> void:
 	var effective_detect: float = detection_distance * (0.65 if bool(player.get("crouching")) else 1.0)
 	var visible_to_player: bool = distance <= effective_detect and _can_see_player(player)
 
+	# A janela de contato segue o gesto. Perder alcance ou visão cancela o golpe.
+	if contact_delay > 0.0:
+		if stun_timer > 0.0 or not visible_to_player or distance > attack_distance:
+			contact_delay = 0.0
+		else:
+			contact_delay = maxf(0.0, contact_delay - delta)
+			if contact_delay == 0.0:
+				player.call("take_damage", damage)
+
 	if stun_timer > 0.0:
 		state = AIState.STUNNED
 		velocity.x = knockback_velocity.x
@@ -275,9 +298,12 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0.0, 10.0 * delta)
 		look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
 		if attack_timer <= 0.0:
-			player.call("take_damage", damage)
 			attack_timer = attack_interval
+			current_anim = ""
 			_play_anim("attack")
+			contact_delay = human_anim.get_animation("infected_attack").length * (12.0 / 21.0) / _attack_rate() if human_anim else 0.3
+		elif current_anim == "attack" and contact_delay == 0.0 and human_anim and not human_anim.is_playing():
+			_play_anim("idle")
 	elif state == AIState.PURSUE or state == AIState.INVESTIGATE or state == AIState.SEARCH:
 		search_timer = maxf(search_timer - delta, 0.0)
 		var to_last: Vector3 = last_known_pos - global_position
@@ -349,6 +375,7 @@ func apply_melee_hit(amount: int, push_dir: Vector3, knockback_force: float, stu
 		alert_label.modulate = Color(1.0, 0.35, 0.2, 1)
 	if health <= 0:
 		dead = true
+		contact_delay = 0.0
 		state = AIState.DEAD
 		collision_layer = 0
 		collision_mask = 0
@@ -375,6 +402,7 @@ func take_damage(amount: int) -> void:
 		alert_label.modulate = Color(1.0, 0.35, 0.2, 1)
 	if health <= 0:
 		dead = true
+		contact_delay = 0.0
 		state = AIState.DEAD
 		collision_layer = 0
 		collision_mask = 0

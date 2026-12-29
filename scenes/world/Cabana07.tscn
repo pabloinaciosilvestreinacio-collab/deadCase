@@ -1,5 +1,7 @@
-[gd_scene load_steps=180 format=3]
+[gd_scene load_steps=182 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/characters/brute/brute.glb" id="model_brute"]
+[ext_resource type="PackedScene" path="res://assets/characters/stalker/stalker.glb" id="model_stalker"]
 [ext_resource type="PackedScene" path="res://scenes/props/Interactable.tscn" id="1_interactable"]
 [ext_resource type="PackedScene" path="res://scenes/props/Door.tscn" id="2_door"]
 [ext_resource type="PackedScene" path="res://scenes/actors/Actor.tscn" id="3_actor"]
@@ -1116,6 +1118,8 @@ visual_material = SubResource("Mat_Paper")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.700, 0.000, 0.100)
 
 [node name="Infected_Cabin_Second" parent="." instance=ExtResource("4_infected")]
+variant = "stalker"
+human_model = ExtResource("model_stalker")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.000, -3.000)
 health = 75
 move_speed = 2.1
@@ -1620,6 +1624,8 @@ move_speed = 2.0
 health = 85
 
 [node name="Infected_Infirmary" parent="." instance=ExtResource("4_infected")]
+variant = "brute"
+human_model = ExtResource("model_brute")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.000, 0.000, -24.000)
 move_speed = 1.6
 health = 120

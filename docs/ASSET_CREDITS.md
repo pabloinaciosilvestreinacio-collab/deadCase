@@ -95,3 +95,6 @@ Gavetas, etiquetas, ferragens e modelos digitais de coleta são composições or
 
 ### R04 · Estudo de atendimento
 [Mint, Recepcionista](https://mint.gg/pt/modelos-3d-gratis/recepcionista) · [GLB específico](https://mint.gg/free-3d-models/download/receptionist-character.glb) · CC0, conforme página em 28/12/2026. Sem autor individual identificado. Malha e texturas de origem, 19.782 triângulos, sem skin nem clipes. Adaptação Blender em tools/personagem/recepcao.py com ficha sobre o aparelho, quatro ossos e animação vigilia. Uso em tests/recepcao.gd, separado do elenco ativo.
+
+### Vestuário dos infectados
+Do mesmo [pacote oficial MakeHuman](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) já registrado acima. Conferidos os cabeçalhos CC0 de male_casualsuit03, male_casualsuit05, short01 e short04, Data Collection AB, Joel Palmius e Jonas Hauquier. Malhas e mapas de pesos em tools/personagem/fonte/vestuario, tecido a 1024 e cabelo a 512. Adaptação de proporções, postura e movimento no gerador Blender existente, DEADCASE_VARIANT=stalker ou brute.
