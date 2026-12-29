@@ -109,3 +109,6 @@ Abertura em assets/interface/janela.jpg renderizada com tests/janela.gd, madeira
 
 ### Clareira e painel
 Utilitário, baliza e quadro auxiliar em assets/environment (resgate, baliza e quadro_aux). Modelagem original desta frente em Blender 4.3.2, reproduzível por tools/ambiente/resgate.py. Identidade fictícia de Pinewood. Nenhum modelo externo incorporado nesses três GLBs.
+
+### Ensaio isolado de personagem
+Microsoft Research / Rocketbox, Security_Female_01, Copyright (c) 2020 Microsoft. [Origem](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Avatars/Professions/Security_Female_01) e [licença MIT integral](evidencias/rocketbox/LICENSE.md). Conversão FBX para GLB, materiais, redução de texturas e animação de flexão original. Uso apenas no ensaio documentado.

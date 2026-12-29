@@ -43,3 +43,6 @@
 - **Plano-mestre:** [`docs/planos/em-execucao/2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
 - **Bugs e erros:** backlog único em [`docs/BUGS.md`](../../BUGS.md), dono `correcao-bugs`; pistas do BUG-002 (dano de arma em infectados) estão na entrada do bug. Não corrigir bug do jogo existente por conta própria sem combinar: registrar/avisar `correcao-bugs`.
 - **Contrato com outras frentes:** não editar `scripts/game_ui.gd`, `scripts/minimap.gd` e `scenes/ui/` (frentes `ui` e `interfaces-jogador`); mudanças em `player.gd`/`infected.gd`/`actor.gd` para rigging são compartilhadas com `personagem-rigging`; patches de `correcao-bugs` nesses arquivos chegam com aviso no handoff.
+
+### Adendo cloud 29/12
+Na frente cloud-qualidade-visual, P0/P3 passou quatro combinações de percurso simulado e retomada A/C/F/G. P2 gerador e extração ainda em revisão. P1 piloto isolado em docs/evidencias/rocketbox, falta locomoção e contato. Ver matriz e preservar personagem ativa até avaliar o piloto em movimento.

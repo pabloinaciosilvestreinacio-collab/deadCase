@@ -36,3 +36,5 @@
 - **Próximo passo:** rodar o Godot 4.8 gráfico no PC de referência, comparar com `c265ecd` (versão anterior a esta simplificação) e validar visualmente os pontos de risco (lanterna sem sombra, fade das árvores entre 70 e 80 m, sombra direcional limitada a 60 m).
 
 - Frente cloud, 29/12. Bíblia consultada em geometria e ambiência. 0ee9f16 ligou a reserva e o acesso de serviço ao fluxo e validou fontes de casos. Pesquisa consultada sobre bloqueio de cápsula e contrato de save. Remodelagem do resgate e painel com três vistas sem HUD em docs/evidencias/servico. Próxima revisão em P1, sem aprovação artística.
+
+- Frente cloud 29/12. P1 ensaiou Rocketbox MIT em Main conforme consulta de pesquisa. Bíblia conferida em silhueta e época. Duas poses e quatro câmeras em docs/evidencias/rocketbox. Uniforme de segurança e rig ainda não aceitos.
