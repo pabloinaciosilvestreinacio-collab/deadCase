@@ -58,3 +58,7 @@ Ler [catálogo V2](../../em-desenvolvimento/2026-12-29-catalogo-assets-laborator
 ## Conceitos visuais obrigatórios — 29/12, 15h03
 
 [Leitura por papel](../../../dead_caseConcepts/por-agente/pesquisa.md) e [catálogo](../../../dead_caseConcepts/README.md). Responsável por conferir crosswalk do catálogo com a Bíblia, P0–P7, contrato, decisões humanas/cânone e fonte/licença. Impedir interpretações erradas das pranchas e exigir prova. Consulte só IDs pertinentes no lote. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.
+
+## 15h47 — delegação econômica
+
+[Receitas de modelos leves](RECEITAS_MODELOS_LEVES.md) obrigatórias na próxima retomada: P0-FIS e P0-EST em escopos disjuntos, QA na integração, ANIM e IA com dependências, LOOP e posteriormente ARTE e UX. Perfis preferenciais GPT-5.6 Luna low, até dois ativos; consultor pesquisa pontual. Checkpoints internos em marcos e aproximadamente 5 min ativos no ponto seguro. Monitor externo limitado a 30 min. Não consumir cota antes de 19h01 nem criar novos chats de produção. Runtime ainda não iniciado.

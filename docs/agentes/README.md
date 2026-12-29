@@ -63,3 +63,7 @@ Para criar:
 ## Acervo de conceitos de 29/12
 
 [Índice completo e distribuição por papel](../../dead_caseConcepts/README.md). Cada handoff possui link direto ao próprio índice; o orquestrador e a pesquisa cobram os DC-C IDs relevantes e provas na matriz/handoff. O acervo não antecipa arte em relação a P0/P4/P1 funcional e não muda o cânone.
+
+## Trabalhadores leves (29/12 15h47)
+
+[Receitas e distribuição por ondas](pesquisa/RECEITAS_MODELOS_LEVES.md): oito perfis efêmeros especializados e consultor de pesquisa leve. Não são novos agentes permanentes nem processos já rodando; cada um recebe um lote isolado. Coordenação mantém responsabilidade pela integração, checkpoints e aceite.

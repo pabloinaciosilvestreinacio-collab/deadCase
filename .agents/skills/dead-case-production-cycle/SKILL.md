@@ -13,6 +13,9 @@ Use em retomadas, implementação e revisão de lotes do Dead Case. Não é auto
 - O plano de prioridades, a matriz e o handoff são a fonte de verdade. A campanha futura está adormecida. Não reabra estudos gerais ou labs.
 - Leia a última seção do handoff e o trecho da matriz relativo ao lote. Não carregue logs, imagens, cenas completas ou históricos antigos se um trecho, diff ou resumo já responde à pergunta.
 
+## Delegação leve
+Consulte `docs/agentes/pesquisa/RECEITAS_MODELOS_LEVES.md`; use GPT-5.6 Luna / low se disponível, máximo dois trabalhadores com escopos de arquivos disjuntos, QA e pesquisa por marco. Se não houver suporte, siga receitas serialmente no mesmo Codex. Checkpoints compactos ao iniciar, em marcos, bloqueio/conclusão e após ~5 min ativos no próximo ponto seguro; não chamar agente só por relógio. Confirme modelo real, não invente custo/status.
+
 ## Sequência
 P0 estabilidade e P7 QA/otimização contínuos. Conforme decisão humana de 29/12, P4 gameplay e P1 funcional (controle, animações, IA e interações) imediatamente após os bloqueios P0. Depois P3/P4 loop e investigações A–G com consequência, seguida das demais frentes elegíveis P1 visual, P2 mapa/arquitetura/interiores, P5 objetos/atmosfera e P6 menu/HUD/UX, sem cancelar itens. Siga a ordem mais recente no contrato e no plano; arte não deve desviar o lote de gameplay. Não marque um item concluído apenas porque um teste passou. Se um bloqueio de arte ou hardware exigir revisão humana, registre e prossiga nas tarefas independentes. Preserve todos os itens na matriz.
 

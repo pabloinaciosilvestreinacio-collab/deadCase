@@ -1,0 +1,5 @@
+# Configuração de projeto; suporte depende do cliente/harness. Sem alteração de permissões.
+[agents]
+max_concurrent_threads_per_session = 2
+default_subagent_model = "gpt-5.6-luna"
+default_subagent_reasoning_effort = "low"
