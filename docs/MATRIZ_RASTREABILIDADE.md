@@ -135,3 +135,6 @@ tests/custo_entrada.gd -- sombras com o cenário completo a 960×540, llvmpipe. 
 
 ### Caso E após fb22671
 [Reconstrução no rádio](evidencias/percurso/radio-painel.png) e [sequência](evidencias/percurso/radio-sequencia.png). tests/radio.gd em Main, headless e gráfico, posiciona a policial junto ao aparelho. E sem energia não transmite. Com energia, transmite mesmo sem as duas pistas. D-06 antes de D-04, erro, Esc, retomada, quatro associações e dedução da última chamada. O horário das 00h14 não substitui o das 00h32. Autoria desconhecida. O percurso alternativo também usa E no rádio, cancela e segue até a extração. A clareira conserva a solicitação de resgate da missão original. Sem trancar a saída por enigma opcional. Prólogo revisado sem afirmar desaparecimentos.
+
+### Menu após 3160f64
+[Abertura](evidencias/percurso/abertura.png), [configurações](evidencias/percurso/ajustes.png) e [créditos](evidencias/percurso/creditos.png). tests/janela.gd renderiza o lago de Main por uma janela própria em 1280×720. tests/menu.gd verifica limites da janela, créditos, Esc, início por Enter e configurações na pausa em headless e GL. Idioma, remapeamento, áudio e acessibilidade ampliada pendentes.

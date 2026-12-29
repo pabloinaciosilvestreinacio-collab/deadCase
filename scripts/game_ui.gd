@@ -76,6 +76,13 @@ var dialogue_buttons: VBoxContainer
 var pause_panel: PanelContainer
 var end_panel: PanelContainer
 var start_panel: PanelContainer
+var start_view: TextureRect
+var start_body: Label
+var start_options: VBoxContainer
+var menu_back: Button
+var shared_settings: VBoxContainer
+var settings_slot: VBoxContainer
+var pause_slot: VBoxContainer
 var death_panel: PanelContainer
 
 var current_modal: Control = null
@@ -151,7 +158,11 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 		if key_event.keycode == KEY_ESCAPE:
-			if current_modal == start_panel or current_modal == death_panel or current_modal == end_panel:
+			if current_modal == start_panel:
+				_start_page(0)
+				get_viewport().set_input_as_handled()
+				return
+			if current_modal == death_panel or current_modal == end_panel:
 				get_viewport().set_input_as_handled()
 				return
 			if current_modal != null:
@@ -568,7 +579,11 @@ func _build_ui() -> void:
 		if config.save("user://hud.cfg") != OK:
 			GameState.notify("Não foi possível salvar a preferência de interface.")
 	)
-	p_box.add_child(toggle)
+	pause_slot = VBoxContainer.new()
+	p_box.add_child(pause_slot)
+	shared_settings = VBoxContainer.new()
+	pause_slot.add_child(shared_settings)
+	shared_settings.add_child(toggle)
 	var shadows := CheckBox.new()
 	shadows.name = "SombrasEconomicas"
 	shadows.text = "Sombras econômicas (alcance de 23 m)"
@@ -580,7 +595,7 @@ func _build_ui() -> void:
 		if config.save("user://hud.cfg") != OK:
 			GameState.notify("Não foi possível salvar a preferência de sombras.")
 	)
-	p_box.add_child(shadows)
+	shared_settings.add_child(shadows)
 	var restart_p_btn := _styled_button("REINICIAR FASE", 300)
 	restart_p_btn.pressed.connect(_restart_game)
 	p_box.add_child(restart_p_btn)
@@ -611,25 +626,49 @@ func _build_ui() -> void:
 	e_quit.pressed.connect(func(): get_tree().quit())
 	e_btns.add_child(e_quit)
 
-	# --- TELA INICIAL CINEMATOGRÁFICA ---
-	start_panel = _make_center_panel(Vector2(720, 410))
+	# Arte pré-renderizada em Main. A câmera TPS permanece independente.
+	start_view = TextureRect.new()
+	start_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	start_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	start_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	start_view.texture = preload("res://assets/interface/janela.jpg")
+	root_control.add_child(start_view)
+	start_panel = _make_center_panel(Vector2(484, 548), Color(.021,.034,.04,.91),Color(.45,.38,.27,.46))
 	root_control.add_child(start_panel)
+	start_panel.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	start_panel.offset_left = 58
+	start_panel.offset_top = -274
+	start_panel.offset_right = 542
+	start_panel.offset_bottom = 274
 	var s_box := VBoxContainer.new()
-	s_box.add_theme_constant_override("separation", 12)
+	s_box.add_theme_constant_override("separation", 11)
 	start_panel.add_child(s_box)
-	s_box.add_child(_label("CANADÁ • OUTONO DE 2003 • ARQUIVO AMSC", 12, Color(0.88, 0.56, 0.24)))
-	s_box.add_child(_label("DEAD CASE", 44, Color(0.97, 0.95, 0.90)))
-	s_box.add_child(_label("OPERAÇÃO CABANA 07 — PRIMEIRO CONTATO", 18, Color(0.76, 0.80, 0.78)))
+	s_box.add_child(_label("P I N E W O O D     /     C A N A D Á     •     2 0 0 3", 13, Color("d9ab72")))
+	s_box.add_child(_label("DEAD CASE", 58, Color("f3ede0")))
+	s_box.add_child(_label("OPERAÇÃO CABANA 07", 19, Color("cedbd6")))
 	s_box.add_child(_divider())
-	var briefing := _label("Outubro de 2003. Uma excursão escolar chega ao Pinewood Eco Resort. Durante a noite, as comunicações são interrompidas.\n\nVocê e seu parceiro foram enviados para averiguar. A luz da recepção ainda está acesa.", 15, Color(0.86, 0.86, 0.82))
-	briefing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	briefing.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	s_box.add_child(briefing)
-	var start_button := _styled_button("INICIAR OPERAÇÃO", 320)
-	start_button.pressed.connect(_begin_mission)
-	s_box.add_child(start_button)
-	start_button.call_deferred("grab_focus")
-
+	start_body = _label("", 17, Color("dddcd4"))
+	start_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	start_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	s_box.add_child(start_body)
+	start_options = VBoxContainer.new()
+	start_options.add_theme_constant_override("separation", 8)
+	s_box.add_child(start_options)
+	for caption in ["NOVA OPERAÇÃO", "CONFIGURAÇÕES", "CRÉDITOS", "SAIR"]:
+		var action := _styled_button(caption, 320)
+		action.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		start_options.add_child(action)
+		match caption:
+			"NOVA OPERAÇÃO": action.pressed.connect(_begin_mission)
+			"CONFIGURAÇÕES": action.pressed.connect(_start_page.bind(1))
+			"CRÉDITOS": action.pressed.connect(_start_page.bind(2))
+			"SAIR": action.pressed.connect(func(): get_tree().quit())
+	settings_slot = VBoxContainer.new()
+	s_box.add_child(settings_slot)
+	menu_back = _styled_button("VOLTAR", 320)
+	menu_back.pressed.connect(_start_page.bind(0))
+	s_box.add_child(menu_back)
+	_start_page(0)
 	# --- MORTE ---
 	death_panel = _make_center_panel(Vector2(480, 270), Color(0.05, 0.02, 0.02, 0.96), Color(0.72, 0.16, 0.14, 1.0))
 	root_control.add_child(death_panel)
@@ -757,6 +796,24 @@ func _close_modal(restore_mouse: bool = true) -> void:
 	if restore_mouse and not GameState.mission_complete:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func _start_page(page: int) -> void:
+	start_options.visible = page == 0
+	menu_back.visible = page != 0
+	settings_slot.visible = page == 1
+	var slot := settings_slot if page == 1 else pause_slot
+	if shared_settings.get_parent() != slot:
+		shared_settings.reparent(slot, false)
+	match page:
+		0:
+			start_body.text = "Outubro de 2003. Uma excursão escolar chega ao Pinewood Eco Resort. Durante a noite, as comunicações são interrompidas.\n\nVocê e seu parceiro foram enviados para averiguar. A luz da recepção ainda está acesa."
+		1:
+			start_body.text = "INTERFACE E VÍDEO\n\nCom os indicadores ocultos, pressione J para consultar o objetivo e o mapa. As sombras econômicas reduzem o alcance da luz direcional projetada no terreno."
+		2:
+			start_body.text = "CRÉDITOS\n\nDead Case  •  Operação Cabana 07\nProdução em Godot 4.8\n\nPersonagens e movimentos\nMakeHuman Community e Quaternius\n\nAmbiente e materiais\nPoly Haven\n\nFontes e licenças completas no arquivo docs/ASSET_CREDITS.md."
+	var focus: Control = start_options.get_child(0) if page == 0 else menu_back
+	focus.call_deferred("grab_focus")
+
+
 func _show_start_screen() -> void:
 	_set_hud_visible(false)
 	prompt_panel.hide()
@@ -764,6 +821,7 @@ func _show_start_screen() -> void:
 
 func _begin_mission() -> void:
 	mission_started = true
+	start_view.hide()
 	_close_modal()
 	_set_hud_visible(true)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

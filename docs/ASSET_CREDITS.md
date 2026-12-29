@@ -104,3 +104,5 @@ Variantes originais do gerador com as fontes MakeHuman, short01, short04, olhos,
 
 ### Chegada de outono
 Prancha, suporte, folhagem e árvores de autoria do projeto. Mapa renderizado com DejaVu Sans pelo Inkscape a partir das coordenadas do próprio jogo. Nenhum arquivo de fonte é distribuído.
+
+Abertura em assets/interface/janela.jpg renderizada com tests/janela.gd, madeira Poly Haven já creditada e câmera exclusiva de captura sobre o lago do projeto.
