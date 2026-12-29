@@ -219,3 +219,6 @@ O modo elenco substitui as instâncias antigas durante a instalação na Main. U
 
 ### P2/P4/P5 • Plantão e resgate
 [Posto de D-06](evidencias/plantao/plantao.jpg) com prancheta, receptor e foco local de alcance curto. [Maca](evidencias/plantao/maca.jpg) com colisão a oeste do ponto de extração. [Chegada](evidencias/plantao/chegada.jpg), [clareira](evidencias/plantao/clareira.jpg) e [vista oeste](evidencias/plantao/resgate.jpg) antes de interagir, sem HUD, em tests/plantao.gd. [Mira](evidencias/plantao/mira.jpg) na base e no piloto com o mesmo acessório da gaveta. [Base](evidencias/plantao/base.txt) com alinhamento 1,0 e [piloto](evidencias/plantao/piloto.txt) com IK na palma de apoio em dois instantes. Essa medida não valida o contato dos dedos durante as transições. Godot 4.8 Compatibility 720p llvmpipe. Exportação Blender sem compressão Draco, indisponível no ambiente.
+
+### P0/P3/P6 • Regressão do lote
+[23 execuções](evidencias/plantao/rotas.txt) com as quatro rotas, os dois desfechos do sobrevivente, 34 verificações de integração, salvamento e retomada de F/G, morte, gavetas, HUD e diário. O teste de plantão em headless verifica a presença dos nós. As imagens são da execução gráfica separada.

@@ -64,3 +64,5 @@ P1 • Teste de recarga e coleta real no depósito com piloto e base integrado �
 P1 • A opção elenco do piloto combina os seis perfis com controladores da Main. Alça e apoio revistos. P2/P3/P6 • Marcadores de campo persistentes e descoberta do serviço, 21 execuções em tests/rotas.sh.
 
 F/G • Traçado opcional em Casos e inspeção da etiqueta da mala. Save v1 aceita ausência de route_step e luggage_seen. Os testes de interiores e checkpoint cobrem as duas ordens de descoberta.
+
+206267d e 2e2065c • Esqueleto único no piloto, clipes ligados à IA, mão de apoio, acessório, D-06 e maca. 23 testes em tests/rotas.sh. Provas em docs/evidencias/plantao.

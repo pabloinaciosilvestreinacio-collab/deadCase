@@ -40,3 +40,5 @@ run menu menu
 run piloto patrulha_jogavel "$out" qa piloto elenco
 run base patrulha_jogavel "$out" qa base
 run esquiva contato "$out" elenco
+run plantao plantao
+run hud hud
