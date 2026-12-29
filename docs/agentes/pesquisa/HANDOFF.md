@@ -41,3 +41,6 @@ Consulte [catálogo V1](../../em-desenvolvimento/2026-12-28-catalogo-assets-labo
 
 ### Laboratório 02 — aprovação visual
 Leia [controle visual V1](../../em-desenvolvimento/2026-12-28-lab02-controle-visual.md) antes de revisão P1/P2/P5. Compare piloto com capturas em câmera/estado iguais, marque critérios e anexe prova à ficha e matriz. Prioridade: anatomia humana/rig, distinção real dos infectados, gerador/extração e propagação às demais áreas. Não aprovar a extração com modal sobre a cena; manter teste original. Não interrompa A/B, P0 nem o ciclo de produção.
+
+### Laboratório 03 — playtest e performance
+[Protocolo](../../em-desenvolvimento/2026-12-28-lab03-protocolo-playtest.md) e painel observador local: usar após regressão P0 e build elegível. Separe cego sem ajuda, guiado e benchmark físico, 65–75 min ativos e meta mínima 60 (não medida), critérios de investigação e feedback, coleta anônima. Validar ferramenta no navegador disponível; dados sintéticos não contam. Não atrasar a retomada A/B nem fazer campanha futura.

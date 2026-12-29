@@ -1,0 +1,3 @@
+PASS: configuração, consentimento, relógio 70 min ativos / 75 min decorridos sintéticos, pausa, fricção, dica, morte, bug, JSON/CSV, proteção de fórmula, reset e recuperação. DOM/relógio simulados; layout de navegador não testado.
+PASS: resumo agregado de dados SINTÉTICOS — 70min ativos, 3min fricção, H2, P2 e nota4.
+NE: Chromium real indisponível; instalação bloqueada HTTP 403, portanto layout em navegador real não validado. Nenhuma sessão humana nem teste de desempenho executado.

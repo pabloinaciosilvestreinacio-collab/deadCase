@@ -71,3 +71,6 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 
 ## Laboratório 02 — Controle visual (28/12/2026)
 - [Padrão de aprovação visual V1](../../em-desenvolvimento/2026-12-28-lab02-controle-visual.md): quatro pranchas comparativas com capturas reais versionadas em c920302 e recortes da Bíblia, 17 critérios H01–H07/E01–E10, protocolo de câmera igual, ficha preenchível, estados de evidência e gates. Não confundir referência e antes/depois real. Consultar em P1/P2/P4/P5/P7, sem alterar a fila ou exigir planejamento paralelo. Nenhuma aprovação final de asset decorre dessa análise.
+
+## Laboratório 03 — Playtest e avaliação da experiência (28/12/2026)
+- [Protocolo e ferramentas](../../em-desenvolvimento/2026-12-28-lab03-protocolo-playtest.md): observador sem spoilers, modalidades cego/QA/benchmark, 9 marcos, A–G, 9 grupos de regressão, questionário, consentimento e preparação local anônima. Painel HTML com cronômetro ativo, eventos e JSON/CSV; script resumo por build e hardware. Lógica testada com dados sintéticos, Chromium real indisponível: não declarar validação de layout, gameplay, duração real ou HD630. P0/P7 continuam; usar depois da etapa elegível, sem reabrir Studio ou campanha.
