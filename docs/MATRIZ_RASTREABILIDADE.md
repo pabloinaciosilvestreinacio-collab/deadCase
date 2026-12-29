@@ -124,3 +124,8 @@ tests/dupla.gd em Main, headless e gráfico, e tests/pose_paciente.gd com duas p
 Itens 5, 8, 10 e 11 parciais. [Prancha no caminho](evidencias/percurso/prancha.png) e [consulta pelo diário](evidencias/percurso/mapas.png). tests/mapa_visitante.gd caminha desde a chegada e usa E. Planta gerada por tools/ambiente/mapa_visitante.py com Inkscape, a partir dos sete setores e das rotas do minimapa. A costa é aproximada. Placas de depósito unificadas em STORAGE. Reavaliar ao criar hotel e corredor. Árvores de outono, folhagem e folhas caídas em dois MultiMeshes, 15 troncos com colisão. Sem novas texturas de terceiros.
 
 tests/custo_entrada.gd em Main pausada, sem UI, Godot 4.8 Compatibility llvmpipe 960×540. Oito quadros após três de aquecimento por janela. Com os dois lotes, 287,78 e 262,92 ms por quadro, 1024 chamadas e 368.578 primitivas. Sem os lotes, 262,49 e 265,90 ms, 1022 chamadas e 304.978 primitivas. Pico do alocador estático do motor de 98,49 MiB, sem representar o processo inteiro. Amostra curta e variável, sem estimativa de FPS na HD630.
+
+### Sombras após cae1823
+Item 8 parcial. [Opção na pausa](evidencias/percurso/pausa.png). Padrão preservado em 60 m, dois intervalos. Opcional ortogonal a 23 m. tests/preferencias.gd gravou em processo headless com -- gravar e reabriu em processo gráfico com XDG_DATA_HOME=/tmp/deadcase-qa. HUD e sombra restaurados.
+
+tests/custo_entrada.gd -- sombras com o cenário completo a 960×540, llvmpipe. Padrão 295,05 e 360,54 ms, 1.024 chamadas e 368.578 primitivas. Econômico 247,64 e 269,52 ms, 600 chamadas e 270.197 primitivas. Mesmas janelas curtas da medição de outono. Não mede 720p, memória total ou desempenho de hardware real.

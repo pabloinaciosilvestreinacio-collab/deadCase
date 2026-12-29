@@ -532,7 +532,7 @@ func _build_ui() -> void:
 	dlg_box.add_child(dialogue_buttons)
 
 	# --- PAUSA ---
-	pause_panel = _make_center_panel(Vector2(480, 412))
+	pause_panel = _make_center_panel(Vector2(480, 458))
 	root_control.add_child(pause_panel)
 	var p_box := VBoxContainer.new()
 	p_box.add_theme_constant_override("separation", 12)
@@ -551,6 +551,7 @@ func _build_ui() -> void:
 	config.load("user://hud.cfg")
 	full_hud = config.get_value("interface", "permanente", false) == true
 	var toggle := CheckBox.new()
+	toggle.name = "HudPermanente"
 	toggle.text = "Manter mapa, objetivo e indicadores na tela"
 	toggle.button_pressed = full_hud
 	toggle.toggled.connect(func(enabled: bool):
@@ -560,6 +561,18 @@ func _build_ui() -> void:
 			GameState.notify("Não foi possível salvar a preferência de interface.")
 	)
 	p_box.add_child(toggle)
+	var shadows := CheckBox.new()
+	shadows.name = "SombrasEconomicas"
+	shadows.text = "Sombras econômicas (alcance de 23 m)"
+	shadows.button_pressed = config.get_value("video", "sombras_economicas", false) == true
+	_set_economical_shadows(shadows.button_pressed)
+	shadows.toggled.connect(func(enabled: bool):
+		_set_economical_shadows(enabled)
+		config.set_value("video", "sombras_economicas", enabled)
+		if config.save("user://hud.cfg") != OK:
+			GameState.notify("Não foi possível salvar a preferência de sombras.")
+	)
+	p_box.add_child(shadows)
 	var restart_p_btn := _styled_button("REINICIAR FASE", 300)
 	restart_p_btn.pressed.connect(_restart_game)
 	p_box.add_child(restart_p_btn)
@@ -693,6 +706,13 @@ func _label(value: String, font_size: int, color: Color = Color(0.92, 0.92, 0.88
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_color", color)
 	return l
+
+func _set_economical_shadows(enabled: bool) -> void:
+	var sun := get_parent().get_node_or_null("DirectionalLight3D") as DirectionalLight3D
+	if sun:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if enabled else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		sun.directional_shadow_max_distance = 23.0 if enabled else 60.0
+
 
 func _set_hud_visible(show_hud: bool) -> void:
 	objective_box.visible = show_hud
