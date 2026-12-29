@@ -235,3 +235,5 @@ O modo elenco substitui as instâncias antigas durante a instalação na Main. U
 | D05–D07/D09 | 03151fc. Objetivo recalculado pelas flags da operação, inclusive ao carregar v1. Fusível, decisões e documentos podem chegar em ordens distintas. A extração exige chamada do rádio energizado. [HUD na Main](evidencias/p0-supervisionado/radio-tps.jpg) e [log gráfico](evidencias/p0-supervisionado/estado-grafico.log). | Implementado, sem aceite humano. D01 e D04 não encerram A01–A03. |
 
 O lote integrado passou em 26 execuções no Godot 4.8, com quatro rotas completas, 34 verificações de integração, compatibilidade v1 e retomada após morte. [Regressão](evidencias/p0-supervisionado/rotas.log).
+
+A01 • Teste em Main com mira ativa junto à parede oeste da Cabana 07. A distância da câmera ao jogador mudou de 3,14 m para 1,78 m e voltou a 3,11 m. [Captura](evidencias/p0-supervisionado/camera-tps.jpg) e [medição](evidencias/p0-supervisionado/camera-grafico.log). Sem alteração no controlador de câmera neste lote. A02/A03 e outros ângulos permanecem abertos.
