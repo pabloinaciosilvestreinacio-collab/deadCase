@@ -4,7 +4,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/environment/lago_margem.obj" id="shore"]
 [ext_resource type="Shader" path="res://assets/environment/lago.gdshader" id="shader"]
 [ext_resource type="Texture2D" path="res://assets/textures/polyhaven/mud_forest_diff_1k.jpg" id="mud"]
-[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rock_moss_set_01/rock_moss_set_01_1k.gltf" id="rock"]
+[ext_resource type="PackedScene" path="res://assets/models/polyhaven/rock_moss_set_01/margem.gltf" id="rock"]
 
 [ext_resource type="Texture2D" path="res://assets/environment/ondas.png" id="waves"]
 

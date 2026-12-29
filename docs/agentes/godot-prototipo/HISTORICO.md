@@ -50,3 +50,5 @@
 - P2/P3 cloud. Bíblia consultada em interiores e luz. Mesas, bagagem, luminárias e gaveta de efeitos pessoais com P-02 persistente. Ver docs/evidencias/interiores. Não há identificação de estudante.
 
 - Cloud. P1 avançou retarget e transições sem trocar a malha ativa. Bíblia conferida em postura e leitura TPS. Comparação em docs/evidencias/rocketbox/acoes.
+
+- Cloud. P7 reproduziu Lab04 e comparou a margem em Main. Bíblia conferida em ambiência e geometria. Provas em docs/evidencias/lago.
