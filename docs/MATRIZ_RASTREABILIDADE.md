@@ -158,3 +158,8 @@ P7 • Repetição final das quatro rotas após acabamento do gerador e restriç
 P1 • [Uniforme e quatro movimentos em Main](evidencias/rocketbox/README.md). Candidata isolada, sem mudança na personagem ativa. Piso corrigido por malha, contato horizontal, mãos, material e equipamento pendentes. P7 sem medição de FPS por captura pausada.
 
 P2 • Segunda revisão da clareira. Pistas de rodagem, lama e transição de folhiço em shader Compatibility, onze abetos com colisão no perímetro. [Aberta](evidencias/servico/chuva-clareira.jpg), [veículo](evidencias/servico/chuva-veiculo.jpg), [baliza](evidencias/servico/chuva-sinal.jpg). Percurso gráfico de serviço com seis documentos e extração. Reavaliar brilho e custo em hardware real.
+
+### P1/P7 • Recepção e ameaça
+- Na recepção o funcionário [ficava de costas](evidencias/elenco/movimento/verso.jpg). Agora o esqueleto olha [à esquerda](evidencias/elenco/movimento/olhar-1.3.jpg), [à direita](evidencias/elenco/movimento/olhar1.3.jpg) e [retorna](evidencias/elenco/movimento/olhar5.0.jpg) sem oscilar o corpo inteiro. Ainda faltam expressão facial e uniforme próprio.
+- Stalker [investiga o som](evidencias/elenco/movimento/infected_walk.jpg) e [corre ao avistar](evidencias/elenco/movimento/infected_run.jpg). Ritmo conforme deslocamento físico. Testes de cena isolam estímulos reposicionando o jogador. Em Godot gráfico usar --fixed-fps 30 --script tests/olhar.gd -- /tmp/olhar ou tests/marcha.gd com pasta criada.
+- [Reteste](evidencias/elenco/movimento/testes.txt) com as quatro rotas em Main, 34 verificações, contato das três classes, paciente sentado e retomada entre processos e após morte. Pendente comparar novos modelos candidatos em movimento e verificar leitura na escuridão.

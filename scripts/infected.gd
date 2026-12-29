@@ -217,10 +217,13 @@ func _play_anim(name: String) -> void:
 		anim_player.speed_scale = 1.0
 		anim_player.play(name, 0.16)
 		if human_anim:
-			var clip := {"idle": "infected_idle", "walk": "infected_run" if variant == "stalker" else "infected_walk", "attack": "infected_attack", "hit": "infected_hit", "death": "death"}.get(name, "infected_idle") as String
+			var clip := {"idle": "infected_idle", "walk": "infected_run" if _rush() else "infected_walk", "attack": "infected_attack", "hit": "infected_hit", "death": "death"}.get(name, "infected_idle") as String
 			if human_anim.has_animation(clip):
 				human_anim.speed_scale = _attack_rate() if name == "attack" else 1.0
 				human_anim.play(clip, 0.16)
+
+func _rush() -> bool:
+	return variant == "stalker" and state == AIState.PURSUE
 
 func _attack_rate() -> float:
 	match variant:
@@ -335,11 +338,16 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	animation_clock += delta
-	var horiz_speed := Vector2(velocity.x, velocity.z).length()
+	var actual := get_real_velocity()
+	var horiz_speed := Vector2(actual.x,actual.z).length()
 	if state != AIState.ATTACK and state != AIState.STUNNED:
 		if horiz_speed > 0.25:
+			if current_anim == "walk" and human_anim and variant == "stalker":
+				var desired := "infected_run" if _rush() else "infected_walk"
+				if human_anim.current_animation != desired:
+					human_anim.play(desired,.16)
 			_play_anim("walk")
-			anim_player.speed_scale = clampf(horiz_speed / 1.8, 0.75, 1.85)
+			anim_player.speed_scale = clampf(horiz_speed / (3.35 if _rush() else 1.8), 0.75, 1.85)
 			if human_anim:
 				human_anim.speed_scale = anim_player.speed_scale
 		else:

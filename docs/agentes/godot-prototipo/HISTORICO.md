@@ -40,3 +40,5 @@
 - Frente cloud 29/12. P1 ensaiou Rocketbox MIT em Main conforme consulta de pesquisa. Bíblia conferida em silhueta e época. Duas poses e quatro câmeras em docs/evidencias/rocketbox. Uniforme de segurança e rig ainda não aceitos.
 
 - P1 cloud. Bíblia conferida em roupa e proporção. Quatro movimentos UAL em Rocketbox e deslocamento TPS registrados em docs/evidencias/rocketbox/ual. Manter piloto separado até avaliar mãos, velocidade e apoio.
+
+- Frente cloud. Bíblia consultada em ambiência e silhueta. Novas capturas da clareira 44d7515, correção do olhar na recepção e marcha do stalker em investigação. Ver docs/evidencias/elenco/movimento e matriz.

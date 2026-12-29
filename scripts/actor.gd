@@ -7,21 +7,29 @@ extends Area3D
 @onready var visual: Node3D = $Visual
 @export var employee_model: PackedScene
 var human: Node3D
-@onready var body_mesh: MeshInstance3D = $Visual/Body
-@onready var vest_mesh: MeshInstance3D = $Visual/Vest
-@onready var head_node: Node3D = $Visual/Head
-@onready var left_arm: Node3D = $Visual/LeftArm
-@onready var right_arm: Node3D = $Visual/RightArm
-@onready var left_leg: Node3D = $Visual/LeftLeg
-@onready var right_leg: Node3D = $Visual/RightLeg
+class Olhar extends SkeletonModifier3D:
+	var yaw := 0.0
+	var head := -1
 
-var animation_time: float = 0.0
+	func _process_modification() -> void:
+		var rig := get_skeleton()
+		if head < 0:
+			head = rig.find_bone("head")
+		if head < 0:
+			return
+		var pose := rig.get_bone_global_pose(head)
+		var axis := (rig.global_basis.inverse() * Vector3.UP).normalized()
+		pose.basis = Basis(axis,yaw) * pose.basis
+		rig.set_bone_global_pose(head,pose)
+
+var glance: Olhar
+var observer: Node3D
 
 func _ready() -> void:
 	var model := preload("res://assets/characters/paciente/paciente.glb") if actor_type == "injured_survivor" else employee_model
 	human = model.instantiate() as Node3D
 	human.name = "HumanVisual"
-	human.rotation.y = PI
+	human.rotation.y = PI if actor_type == "injured_survivor" else 0.0
 	visual.add_child(human)
 	add_to_group("interactables")
 	collision_layer = 4
@@ -41,15 +49,25 @@ func _ready() -> void:
 		ap.play(clip)
 	if actor_type == "injured_survivor":
 		visual.position = Vector3(0, -0.13, -0.56)
+	else:
+		var skeleton := human.find_child("Skeleton3D",true,false) as Skeleton3D
+		if skeleton:
+			glance = Olhar.new()
+			skeleton.add_child(glance)
 	GameState.dialogue_choice_made.connect(_on_dialogue_choice)
 
 func _process(delta: float) -> void:
-	animation_time += delta
-	if actor_type == "employee":
-		visual.position.y = sin(animation_time * 2.2) * 0.018
-		head_node.rotation.y = sin(animation_time * 0.85) * 0.18
-		left_arm.rotation.x = -0.15 + sin(animation_time * 1.9) * 0.06
-		right_arm.rotation.x = -0.15 - sin(animation_time * 1.9) * 0.06
+	if not glance:
+		return
+	if not is_instance_valid(observer):
+		observer = get_tree().get_first_node_in_group("player") as Node3D
+		if not observer:
+			return
+	var offset := to_local(observer.global_position)
+	var target := 0.0
+	if offset.z > .2 and offset.length_squared() < 12.25:
+		target = clampf(atan2(offset.x,offset.z),-.48,.48)
+	glance.yaw = move_toward(glance.yaw,target,delta*1.25)
 
 func get_interaction_prompt() -> String:
 	return "E — Falar com %s" % display_name
