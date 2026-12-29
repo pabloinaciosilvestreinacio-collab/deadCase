@@ -37,3 +37,9 @@
 - 29/12 00:14 — Lab04: análise real c920302, reprodução de seis rochas decimadas, inventário base/piloto + cinco rotinas headless, render comparativo e benchmark gráfico preparado. Não integrado nem medido em GPU; referência `docs/em-desenvolvimento/2026-12-29-lab04-desempenho.md`.
 
 - 29/12 00:27 — Lab V2: Bíblia consultada (geometria, ambiência, época), 33/33 instanciados em Godot 4.8 Compatibility headless, 95 clips com mudança de pose. Rocketbox MIT, Polyy CC0 (malhas descartadas, doador de movimentos), Poly Haven CC0. Corrigida escala FBX e preparado retarget de três infectados com ressalvas de foot-lock; 5 props e 3 pilotos, render antes/depois. [Catálogo](../../em-desenvolvimento/2026-12-29-catalogo-assets-laboratorio-v2.md). P0 e código de produção intocados.
+
+## 2026-12-29 — Contrato de aceite obrigatório
+
+- Revisão comparativa do playtest humano de aproximadamente 9min14s, frente `frente/cloud-qualidade-visual` em `a8f0c2a`, Bíblia/prancha visual (quatro blocos) e P0–P7 de 28/12.
+- [Contrato de aceite](CONTRATO_DE_ACEITE.md): tabela acordos/estado/correções, 122 pontos com IDs e critérios, sequência P0/P4/P1 funcional e barreira de aceite por evidência. Provas de piloto e automação não promovem entrega. Gravação privada não publicada.
+- Configuração do perfil, handoff, memória, índice, AGENTS.md, plano e skill de produção atualizados; não houve alteração de cenas/código do jogo, não houve merge e não consumiu quota Codex. Atualização é documental, não prova de correção.
