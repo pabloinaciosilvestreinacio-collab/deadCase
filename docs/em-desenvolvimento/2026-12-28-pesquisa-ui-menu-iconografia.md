@@ -114,3 +114,21 @@ Evitar “mina de caixas”: apenas informações úteis em cada contexto, hiera
 - [Lucide](https://lucide.dev/license), [Kenney](https://kenney-assets.itch.io/input-prompts), [Game-icons](https://game-icons.net/about.html), [Barlow](https://github.com/jpt/barlow): fontes candidatas pesquisadas; selecionar subset e registrar versão, licença e autoria; não afirmar download/integração realizados.
 
 **Estado da entrega:** auditoria estática e pesquisa de fontes primárias; proposta detalhada ligada ao agente. Sem modificação de menus/código, downloads, geração de imagem, runtime ou aprovação visual. A produção deve validar cada etapa.
+
+
+## 9. Revisão visual solicitada por Pablo (28/12, 22h28–22h30 BRT)
+
+Pablo gostou da direção inicial, mas apontou **dois problemas ao mesmo tempo**: a apresentação do menu de começo de jogo precisa de acabamento e alternância de telas comparáveis aos jogos Resident Evil, e os símbolos devem ser imediatamente legíveis. Saúde parecia uma fumaça, alerta de infectado era estranho e a pistola não era reconhecível o suficiente. A segunda versão foi apresentada como seis protótipos visuais não funcionais, baseada em capturas reais do mapa da Cabana 07 (checkpoint c920302), não em arte ilustrada substituindo a cena. Não houve aprovação final da V2 nem alteração de código.
+
+**Direção de interface V2 (prioridade de refinamento P6):**
+
+- Abertura cinematográfica separada do menu principal: logotipo próprio e convite para iniciar; fundo 3D Pinewood visto de uma câmera fixa, com névoa, iluminação e gradação da própria fase. Permitir uma captura 3D estática/otimizada como fallback para o i3/4 GB.
+- Menu principal: Continuar, Novo jogo, Carregar jogo, Configurações, Créditos, Sair. Tipografia limpa em branco/cinza, indicação de foco com faixa translúcida discreta, transição entre telas, descrição pequena embaixo, input correto de teclado/controle. Não transformar o menu em painel ou cartaz.
+- Novo jogo: página distinta de seleção de dificuldade com descrição curta de cada experiência; exemplos Assistido, Padrão, Sobrevivência são propostas, não modos implementados. Confirmar somente opções que realmente alteram o jogo. Separar o resumo de história e tutorial contextual. Não sobrescrever save existente sem confirmação.
+- Carregar jogo: menu lateral e lista de slots com miniatura da área real, localização/objetivo, data, duração, automático/manual, slot vazio/indisponível. Dados das maquetes eram fictícios; usar metadados reais e preservar migração v1. Foco navega entre lista e menu sem controlar o personagem.
+- HUD: cruz simples e barra de vida legível; sinal vermelho de exclamação circular para detecção, olho para percepção/suspeita, triângulo para perigo. Distinguir percepção de detecção por forma e texto, não só cor. Retículo apenas em mira, evitar ícones gigantes ou alerta permanente fora de contexto.
+- Pistola: silhueta reconhecível em perfil (não usar o desenho improvisado anterior). Candidate [Pistol gun de John Colburn, Game-icons.net](https://game-icons.net/1x1/john-colburn/pistol-gun.html), CC BY 3.0; original pesquisado para maquete, atribuir se integrado, ou gerar silhueta ortográfica do próprio modelo 3D aprovado, solução preferencial. Ícones de kit/bandagem/fusível são distintos; bandagem representa rolo, não comprimido. Miniaturas de inventário provenientes dos modelos reais, não ícones genéricos.
+- Testar todos os símbolos no tamanho final (24–32 px), em fundo claro/escuro e contraste ampliado; jogador novo deve identificar saúde, arma, munição, detecção e interações sem depender de rótulo. Gerar screenshots de validação durante jogo, não apenas mockups. Mostrar versão para aprovação visual antes de substituir o conjunto completo.
+- Referência visual e fluxo: [manual oficial RE4](https://game.capcom.com/manual/re4/en/ps5/page/1/1), [manual oficial Village em PT-BR](https://game.capcom.com/manual/village/pt-br/ps5/page/1/1), ambos com menus que deixam o cenário criar atmosfera. Não copiar logos, marca, texturas ou imagens do jogo comercial.
+
+A revisão detalha os requisitos já existentes de P6; não interrompe o checkpoint de produção A/B, prioridade P0, nem a remodelagem P1/P2. 
