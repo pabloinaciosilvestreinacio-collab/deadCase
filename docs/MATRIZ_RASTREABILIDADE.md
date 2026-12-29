@@ -213,3 +213,6 @@ A [mala existente](evidencias/interiores/bagagem.jpg) permite ler a etiqueta pel
 
 ### P7 • Memória do ensaio
 [Linux, Godot 4.8 headless, quatro processos em ordem ABBA](evidencias/rocketbox/apoio/memoria.txt). tests/memoria_piloto.py usa wait4 por processo. Média dos picos RSS da base 433,9 MiB e do piloto com elenco 513,7 MiB, acréscimo de 79,8 MiB incluindo os rigs originais mantidos. Sem renderização, VRAM ou inferência de FPS. O custo inclui carregamento e conversão dos GLBs.
+
+### P1/P7 • Esqueleto único no piloto
+O modo elenco substitui as instâncias antigas durante a instalação na Main. Um Skeleton3D por ator conferido em execução. A IA recebe os clipes adaptados à duração anterior. O bruto ganha postura assimétrica na marcha e tecido de alta visibilidade desgastado. [Comparação TPS](evidencias/plantao/elenco.jpg) e [ataque e esquiva](evidencias/plantao/ataque.txt) com tests/contato.gd. Em [quatro processos headless](evidencias/plantao/memoria.txt), média de picos RSS de 435,6 MiB na base e 494,3 MiB no piloto, anteriormente 513,7 MiB. Os originais ainda são instanciados durante o carregamento. Revisar o início dos golpes e o custo gráfico antes de adotar.

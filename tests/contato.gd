@@ -51,7 +51,7 @@ func run():
 		if OS.get_cmdline_user_args().has("elenco"):
 			var mirror = actor.get_node("Visual/Candidato").find_children("*","AnimationPlayer",true,false)[0]
 			print(actor.variant," gesto ",mirror.assigned_animation)
-			ok = ok and mirror.assigned_animation=="jab" and not actor.human.visible
+			ok = ok and mirror.assigned_animation=="infected_attack" and actor.human.visible and actor.human_anim==mirror
 		await photo(actor.variant)
 		cam.global_position = origin + Vector3(.84,1.45,.78)
 		cam.look_at(actor.global_position + Vector3(0,1.24,0))

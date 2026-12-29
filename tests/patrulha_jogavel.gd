@@ -84,6 +84,9 @@ class Grip extends SkeletonModifier3D:
 		var right := (rig.global_basis.inverse()*actor.global_basis.x).normalized()
 		back.basis = Basis(right,-.69*blend)*back.basis
 		rig.set_bone_global_pose(spine,back)
+		reach_left(rig,handle.to_global(Vector3(-.07,0,.016)),blend)
+
+	func reach_left(rig: Skeleton3D,goal: Vector3,blend: float) -> void:
 		var upper := rig.find_bone("Bip01 L UpperArm")
 		var lower := rig.find_bone("Bip01 L Forearm")
 		var wrist := rig.find_bone("Bip01 L Hand")
@@ -92,7 +95,6 @@ class Grip extends SkeletonModifier3D:
 		var b := rig.get_bone_global_pose(lower)
 		var c := rig.get_bone_global_pose(wrist)
 		var palm_offset := (rig.get_bone_global_pose(finger).origin-c.origin)*.8
-		var goal := handle.to_global(Vector3(-.07,0,.016))
 		var reach := rig.to_local(goal)-palm_offset-a.origin
 		var arm := b.origin-a.origin
 		var fore := c.origin-b.origin
@@ -156,6 +158,8 @@ class Grip extends SkeletonModifier3D:
 		if not rig.is_visible_in_tree():
 			return
 		actor.weapon_visual.global_transform = Transform3D(Basis.looking_at(direction,up),palm)
+		if weight>0 and actor.interaction_pose_timer<=0:
+			reach_left(rig,actor.weapon_visual.to_global(Vector3(-.035,-.038,-.017)),weight)
 
 func _initialize():
 	scene_changed.connect(attach)
@@ -188,8 +192,13 @@ func attach():
 		hands.actor = player
 		rig.add_child(hands)
 		previous_clip = ""
-		for mesh in player.human_visual.find_children("*","MeshInstance3D",true,false):
-			mesh.hide()
+		# O nó raiz vazio conserva os contratos de visibilidade e morte do jogador.
+		player.human_anim=null
+		for child in player.human_visual.get_children():
+			child.free()
+		if player.find_children("*","Skeleton3D",true,false).size()!=1:
+			quit(1)
+			return
 		if not physics_frame.is_connected(sync):
 			physics_frame.connect(sync)
 	if args.has("qa"):
@@ -332,7 +341,8 @@ func prove(folder: String):
 		if tick==108 or tick==114:
 			ok = ok and player.aiming and player.weapon_visual.visible
 			if hands:
-				print("Desvio da palma ",hands.palm.distance_to(player.weapon_visual.global_position))
+				print("Desvio da palma ",hands.palm.distance_to(player.weapon_visual.global_position)," apoio antes/depois ",hands.raw_error," / ",hands.error)
+				ok = ok and hands.error<.02 and hands.error<hands.raw_error
 				ok = ok and hands.weight>.98 and hands.palm.distance_to(player.weapon_visual.global_position)<.015
 		paused=false
 	if hands:
