@@ -113,8 +113,8 @@ func _build_drawer() -> void:
     match item_id:
         "pistol":
             model.rotation = Vector3(0,PI/2,PI/2)
-            model.scale = Vector3.ONE * .54
-            model.position.y = .045
+            model.scale = Vector3.ONE * 1.12
+            model.position.y = .031
         "ammo_9mm": model.position.y = .078
         "medkit": model.position.y = .094
         "bandage": model.position.y = .091
@@ -251,12 +251,9 @@ func _build_pickup_model() -> void:
             tag.position = Vector3(.13,.045,.06)
             model.add_child(tag)
         "pistol":
-            _add_box(model, "Slide", Vector3(0, 0.13, -0.03), Vector3(0.15, 0.13, 0.52), metal)
-            _add_box(model, "Grip", Vector3(0, -0.015, 0.15), Vector3(0.13, 0.27, 0.16), metal, Vector3(deg_to_rad(12), 0, 0))
-            _add_box(model, "Barrel", Vector3(0, 0.13, -0.31), Vector3(0.085, 0.075, 0.12), metal)
-            _add_box(model, "TriggerGuard", Vector3(0, 0.015, 0.055), Vector3(0.09, 0.035, 0.09), accent)
-            _add_box(model, "GripPanel", Vector3(0, -0.015, 0.17), Vector3(0.135, 0.20, 0.07), accent)
-            _add_box(model, "FrontSight", Vector3(0, 0.205, -0.23), Vector3(0.045, 0.025, 0.055), paper)
+            var prop := preload("res://assets/environment/acessorio_servico.glb").instantiate() as Node3D
+            prop.position.z = .062
+            model.add_child(prop)
         "ammo_9mm":
             _add_box(model, "AmmoBox", Vector3.ZERO, Vector3(0.42, 0.24, 0.34), green)
             _add_box(model, "AmmoLabel", Vector3(0, 0.126, 0), Vector3(0.25, 0.015, 0.17), paper)

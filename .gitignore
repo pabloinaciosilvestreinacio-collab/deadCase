@@ -29,3 +29,6 @@ Thumbs.db
 
 # Worktrees locais das frentes paralelas
 .worktrees/
+
+# Cache dos geradores locais do Blender
+__pycache__/

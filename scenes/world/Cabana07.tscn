@@ -1,5 +1,7 @@
-[gd_scene load_steps=186 format=3]
+[gd_scene load_steps=189 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/environment/controle_turno.glb" id="turno"]
+[ext_resource type="PackedScene" path="res://assets/environment/maca_resgate.glb" id="maca"]
 [ext_resource type="PackedScene" path="res://assets/environment/frente_07.glb" id="frente_07"]
 [ext_resource type="PackedScene" path="res://assets/environment/luz_clinica.glb" id="luz_clinica"]
 [ext_resource type="PackedScene" path="res://assets/environment/luz_registro.glb" id="luz_registro"]
@@ -522,6 +524,9 @@ size = Vector3(2.000, 1.000, 1.100)
 
 [sub_resource type="BoxMesh" id="BM_75_EmergencyRadio"]
 size = Vector3(0.850, 0.350, 0.550)
+
+[sub_resource type="BoxShape3D" id="MacaShape"]
+size = Vector3(0.73,0.93,2.07)
 
 [sub_resource type="BoxMesh" id="BM_76_Extraction_Clearance"]
 size = Vector3(16.000, 0.080, 13.000)
@@ -1808,3 +1813,30 @@ interaction_type = "search"
 display_name = "Etiqueta da bagagem"
 item_id = "luggage_tag"
 document_id = "P-04"
+
+[node name="Plantao" parent="Generator_LogTable" instance=ExtResource("turno")]
+position = Vector3(0,0.5,0)
+
+[node name="MacaResgate" type="StaticBody3D" parent="."]
+position = Vector3(-25.48,0.075,-30.52)
+rotation = Vector3(0,0.39,0)
+
+[node name="Equipamento" parent="MacaResgate" instance=ExtResource("maca")]
+
+[node name="Corpo" type="CollisionShape3D" parent="MacaResgate"]
+position = Vector3(0,0.465,0)
+shape = SubResource("MacaShape")
+
+[node name="Luminaria" parent="Generator_LogTable" instance=ExtResource("luz_clinica")]
+position = Vector3(-0.2,0.52,-0.08)
+
+[node name="Foco" type="SpotLight3D" parent="Generator_LogTable/Luminaria"]
+position = Vector3(0.13,0.417,-0.28)
+rotation = Vector3(-1.08,3.141593,0)
+light_color = Color(1,0.77,0.51,1)
+light_energy = 1.25
+spot_range = 1.5
+spot_angle = 65.0
+distance_fade_enabled = true
+distance_fade_begin = 6.0
+distance_fade_length = 3.0

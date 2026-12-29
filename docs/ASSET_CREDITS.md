@@ -132,3 +132,6 @@ Seis avatares Microsoft Rocketbox MIT e animações de Quaternius UAL1 CC0. [Ori
 P-03 • Vestígios de sola gerados para Dead Case em scripts/interactable.gd, sem textura externa.
 
 O modo opcional de elenco usa os derivados Rocketbox e UAL1 creditados no ensaio, com desgaste procedural próprio em tests/tecido.gdshader.
+
+### Plantão e resgate
+Modelagem original Dead Case, Blender 4.3.2. Os objetos de cena acessorio_servico.glb, controle_turno.glb e maca_resgate.glb são gerados por tools/ambiente/plantao.py com pinewood_parts.py. Acessório fictício sem mecanismo interno. A bancada reutiliza a luminária clínica original. Nenhuma fonte externa nova. O tratamento de tecido do bruto usa a base Rocketbox já creditada no ensaio de elenco.
