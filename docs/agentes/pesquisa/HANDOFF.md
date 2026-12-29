@@ -35,3 +35,6 @@ Nova [pesquisa dedicada de UI, menu e iconografia](../../em-desenvolvimento/2026
 ## Atualização 23h25 — acervo narrativo adormecido
 
 Pablo adiou campanha V2/V3/V4 e manual de produção narrativa. Preservar versões e fontes; não consultar compulsoriamente, revisar, expandir ou implementar as propostas enquanto adormecidas. Só reativar mediante pedido explícito. Pesquisa game dev para Cabana 07 permanece ativa; P0–P7 e passo A/B mantidos. Não reabrir Studio.
+
+### Preparação de assets (laboratório isolado)
+Consulte [catálogo V1](../../em-desenvolvimento/2026-12-28-catalogo-assets-laboratorio.md) e o lock junto a ele quando chegar à integração P1/P2/P4/P5. 11/11 passaram no Godot 4.8 Compatibility, mas os personagens definitivos e retarget ainda faltam. Dar preferência à anatomia humana crível e testes visuais, não trocar gameplay/skeleton em massa. Não alterar a ordem P0–P7; campanha adormecida permanece fora do escopo.

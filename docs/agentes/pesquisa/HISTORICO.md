@@ -30,3 +30,4 @@
 ## 2026-12-28 — Acervo narrativo adormecido (23h25)
 
 - Pablo adiou a campanha expandida e o processo narrativo de estúdio. Preservados V2, V3, V4 e manual com status explícito e regra no AGENTS, base, memória e handoff. Bíblia textual e preview consultados (ambiência, época, geometria e UI); P0–P7 preservados. Nenhuma alteração de jogo, cânone ou prioridade ativa. Reativar somente por pedido humano.
+- 28/12/2026 — Laboratório V1: 11/11 assets instanciados fora da Cabana 07. Prop médico piloto com redução moderada validada visualmente em render isolado; primeira decimação recusada. Catálogo, lock, script e laudo versionados em `docs/em-desenvolvimento/asset-lab/` e [catálogo](../../em-desenvolvimento/2026-12-28-catalogo-assets-laboratorio.md). Nenhum binário ou código de gameplay incorporado à main.
