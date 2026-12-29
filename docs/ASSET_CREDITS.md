@@ -125,3 +125,6 @@ Complemento do piloto Rocketbox (MIT) com movimentos da mesma Universal Animatio
 Margem do lago derivada de rock_moss_set_01 do Poly Haven (CC0) já creditado acima. Redução de geometria em tools/ambiente/rochas_lago.py. Material, texturas e glTF original preservados.
 
 Ícones SVG originais para o menu de operação, atadura, munição e equipamento em assets/ui/icons. Desenhados por caminhos vetoriais sem biblioteca externa.
+
+### Ensaio de elenco
+Seis avatares Microsoft Rocketbox MIT e animações de Quaternius UAL1 CC0. [Origem, licença, modificações, arquivos e reprodução](evidencias/rocketbox/elenco/README.md).

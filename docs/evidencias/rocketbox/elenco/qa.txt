@@ -1,0 +1,19 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+recepcao idle ossos 80 deslocamento da mão (m) 0.0335304774344
+recepcao interact ossos 80 deslocamento da mão (m) 0.03202752396464
+parceiro idle ossos 80 deslocamento da mão (m) 0.03749531134963
+parceiro walk ossos 80 deslocamento da mão (m) 0.36712700128555
+ferido seated ossos 80 deslocamento da mão (m) 0.00469035468996
+Coxa 72
+ferido seated ossos 80 deslocamento da mão (m) 0.01336307451129
+Coxa 72
+common walk ossos 80 deslocamento da mão (m) 0.1836169064045
+common jab ossos 80 deslocamento da mão (m) 0.206637352705
+stalker run ossos 80 deslocamento da mão (m) 0.570372402668
+stalker jab ossos 80 deslocamento da mão (m) 0.20044212043285
+brute walk ossos 80 deslocamento da mão (m) 0.18073971569538
+brute jab ossos 80 deslocamento da mão (m) 0.20801527798176

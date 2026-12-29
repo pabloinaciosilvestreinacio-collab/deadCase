@@ -186,3 +186,6 @@ Lab04 reproduzido com Blender 4.3.2 por tools/ambiente/rochas_lago.py. A cena us
 
 ### P6 • Arquivo Pinewood
 [Abertura](evidencias/menu-v2/abertura.png), [ajustes](evidencias/menu-v2/ajustes.png) e [créditos](evidencias/menu-v2/creditos.png). Gradiente sobre a janela original, hierarquia e foco por faixa âmbar com pictogramas próprios. Bandagem, munição, arma e chave 07 deixam de compartilhar ícone genérico. Godot 4.8 Compatibility 720p, tests/menu.gd com saída de imagem redirecionada e perfil separado. [Log](evidencias/menu-v2/final.txt) de Enter, Esc, páginas e retorno. Idiomas, remapeamento, áudio e navegação completa por controle seguem pendentes.
+
+### P1 • Elenco em prova
+[Seis candidatos em doze poses](evidencias/rocketbox/elenco/README.md) na Main com 80 ossos cada. Ajustada a posição de teste do paciente na maca. O traje escuro do brute ainda se confunde com o parceiro. Adoção bloqueada por arte, contatos e transições.

@@ -5,7 +5,10 @@ import sys
 from mathutils import Matrix, Vector
 root=Path(sys.argv[-1]).resolve()
 b.ops.wm.read_factory_settings(use_empty=True)
-b.ops.import_scene.fbx(filepath=str(root/'Security_Female_01.fbx'),use_anim=False)
+fbx=root/'Security_Female_01.fbx'
+if not fbx.exists():
+    fbx=root/(root.name+'.fbx')
+b.ops.import_scene.fbx(filepath=str(fbx),use_anim=False)
 rig=b.data.objects['Bip01']
 mesh=next(o for o in b.context.scene.objects if o.type=='MESH')
 for mat in mesh.data.materials:
@@ -17,9 +20,13 @@ for mat in mesh.data.materials:
     surface.inputs['Roughness'].default_value=.62
     link(surface.outputs[0],nodes.new('ShaderNodeOutputMaterial').inputs[0])
     for channel in ['color','normal']:
+        if channel=='normal' and not (root/(mat.name+'_normal.tga')).exists():
+            continue
         tex=nodes.new('ShaderNodeTexImage')
         tex.image=b.data.images.load(str(root/(mat.name+'_'+channel+'.tga')))
         side=1024 if mat.name.endswith(('head','body')) else 512
+        if fbx.stem!='Security_Female_01':
+            side=512
         if channel=='normal':
             tex.image.colorspace_settings.name='Non-Color'
             tex.image.scale(side,side)
@@ -30,6 +37,9 @@ for mat in mesh.data.materials:
         else:
             tex.image.scale(side,side)
             link(tex.outputs[0],surface.inputs['Base Color'])
+            if mat.name.endswith('opacity'):
+                mat.surface_render_method='DITHERED'
+                link(tex.outputs['Alpha'],surface.inputs['Alpha'])
 if __name__=="__main__":
     # Teste de flexão bilateral. Preserva o repouso original do esqueleto.
     for frame,target in [(1,(.224,.044,1.13)),(21,(.244,-.125,1.21)),(41,(.224,.044,1.13))]:

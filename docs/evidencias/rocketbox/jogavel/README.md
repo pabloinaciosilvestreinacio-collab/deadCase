@@ -1,3 +1,5 @@
+> Atualização em 1f5d2ea. O piloto agora conserva o rig nas ações. Ver ../acoes para a prova posterior.
+
 # Piloto jogável • P1
 
 Na raiz, executar Godot 4.8 com perfil de teste separado para proteger o save pessoal. No Linux:
