@@ -39,6 +39,8 @@ func run():
 		await ticks(40)
 		world.get_node("Notebook07").interact(player)
 		ui._close_modal()
+		world.get_node("NorthTrace").interact(player)
+		ui._close_modal()
 		world.get_node("FusePickup").interact(player)
 		state.activate_generator()
 		state.choose_dialogue("aux_main")
@@ -76,6 +78,7 @@ func run():
 			slot.state.conclusions = {"C":["D-02","D-03"]}
 			slot.state.erase("reservation_seen")
 			slot.state.erase("notebook_seen")
+			slot.state.erase("trail_seen")
 			damaged = FileAccess.open(bad, FileAccess.WRITE)
 			damaged.store_var(slot)
 			damaged.close()
@@ -100,7 +103,7 @@ func run():
 	ok = ok and state.documents.size()==6 and state.reservation_seen and state.conclusions.has_all(["A","F","G"]) and state.has_item("medkit") and not state.has_item("fuse")
 	ok = ok and world.get_node("EmergencyRadioInteractable/Canal").visible
 	ok = ok and world.get_node("Door_Reception").is_open and not world.has_node("Infected_Trail")
-	ok = ok and state.notebook_seen and world.get_node("Notebook07")._opened
+	ok = ok and state.trail_seen and state.notebook_seen and world.get_node("Notebook07")._opened
 	ok = ok and not world.has_node("FusePickup") and world.get_node("BandagePickup")._opened
 	ok = ok and player.health == 62 and abs(player.position.x-.75)<.05
 	print("Retomada ",ok," posição ",player.position," energia ",state.generator_restored," casos ",state.conclusions)

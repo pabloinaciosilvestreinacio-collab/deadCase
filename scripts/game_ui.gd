@@ -977,6 +977,8 @@ func _journal_page(index: int) -> void:
 		var ready: bool = ids.size() >= data[1].size()
 		if key=="G" and GameState.notebook_seen:
 			ids.append("P-02")
+		if key=="F" and GameState.trail_seen:
+			ids.append("P-03")
 		var solved := GameState.conclusions.has(key)
 		var row := HBoxContainer.new()
 		case_list.add_child(row)
@@ -988,6 +990,8 @@ func _journal_page(index: int) -> void:
 		title.pressed.connect(func():
 			if key == "A" and not solved:
 				GameState.open_document(data[0],"Cruze o registro com as etiquetas da gaveta de reservas, à esquerda do balcão.")
+			elif key=="F" and GameState.trail_seen and (solved or not ready):
+				GameState.open_document(data[0],GameState.TRACE_TEXT+("\n\n"+data[2] if solved else ""))
 			elif key=="G" and GameState.notebook_seen and (solved or not ready):
 				var note := "P-02 • Caderno de excursão sem nome na Cabana 07. A etiqueta coincide com a da bagagem."
 				GameState.open_document(data[0],note+"\n\n"+(data[2] if solved else "Compare a lista de hóspedes, o prontuário e o diário."))
@@ -1125,6 +1129,7 @@ func _on_journal_changed(entries: Array) -> void:
 		found_map[String(e.get("id", ""))] = e
 	var catalog := ALL_DOCS.duplicate()
 	for source in [["P-01",GameState.reservation_seen,"Reservas",GameState.RESERVATION_TEXT],
+			["P-03",GameState.trail_seen,"Marcas no barro",GameState.TRACE_TEXT],
 			["P-02",GameState.notebook_seen,"Caderno de excursão",GameState.NOTEBOOK_TEXT]]:
 		if source[1]:
 			var note := {"id":source[0],"title":source[2],"content":source[3]}

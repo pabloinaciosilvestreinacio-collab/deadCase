@@ -52,3 +52,7 @@ Na frente cloud-qualidade-visual, P0/P3 passou quatro combinações de percurso 
 - Posto de rádio remodelado e testado. Manter sinal ligado diretamente a set_visible do visor, evitando referência inválida ao recriar Main. Evidências e medição em docs/evidencias/servico/posto.txt.
 
 - Cloud após 2b27562. Piloto jogável em tests/patrulha_jogavel.gd, isolado por linha de comando, apoio ainda desliza. Mãos e transições incompletas. Caderno opcional P-02 no armário 07, persistência validada. Provas e logs em docs/evidencias/interiores. Repetir tests/rotas.sh ao alterar gameplay. Próximos focos em passada horizontal, equipamento, rig alternativo por classe e vestígios físicos da trilha norte. Campanha adormecida.
+
+## Continuidade após e999c34
+
+Pilotos em tests/patrulha_jogavel.gd e tests/elenco_ual.gd, sem promoção de arte. Margem simplificada e menu revisado. P-03 opcional em (-12, -21), restaurado por checkpoint. Executar GODOT=godot bash tests/rotas.sh com perfil temporário criado pelo script. Pendentes contato das mãos, deslizamento residual, papéis distintos, rota dedutível F e aferição em hardware real. Campanha adormecida.

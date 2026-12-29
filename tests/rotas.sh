@@ -32,3 +32,8 @@ run gavetas gavetas
 run armario armario
 run registros registros
 run dossie dossie
+
+run elenco elenco_ual
+run paciente pose_paciente
+run trilha trilha
+run menu menu

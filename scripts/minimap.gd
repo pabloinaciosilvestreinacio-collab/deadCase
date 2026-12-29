@@ -43,6 +43,8 @@ func _discover() -> void:
 		if GameState.discovered_doors.has(door.name) and door.locked and not GameState.has_item(door.required_key):
 			_blocks.append(_world_to_map(door.global_position))
 	for item in get_tree().get_nodes_in_group("interactables"):
+		if item.get("item_id") == "trace_north" and GameState.trail_seen:
+			_known_clues.append(_world_to_map(item.global_position))
 		if item.get("interaction_type") != "document":
 			continue
 		for entry in GameState.documents:

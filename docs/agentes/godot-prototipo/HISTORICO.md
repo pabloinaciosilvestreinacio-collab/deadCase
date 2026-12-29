@@ -56,3 +56,5 @@
 - P6 cloud. Bíblia de iconografia e direção Arquivo Pinewood consultadas. Menu em gradiente, foco e nove ícones, teste em Main 720p em docs/evidencias/menu-v2.
 
 P1 • Piloto de seis rigs em tests/elenco_ual.gd. Retarget e ensaio em Main, sem troca de atores.
+
+P-03 • Pista da trilha norte recuperável no diário, minimapa e checkpoint v1. Testes em tests/rotas.sh incluem elenco, trilha, paciente e menu.

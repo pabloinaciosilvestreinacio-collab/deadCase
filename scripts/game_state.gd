@@ -148,6 +148,9 @@ func open_document(title: String, content: String) -> void:
 
 
 func open_journal_document(document_id: String) -> void:
+	if document_id == "P-03" and trail_seen:
+		open_document(TRACE_TITLE, TRACE_TEXT)
+		return
 	if document_id == "P-02" and notebook_seen:
 		open_document(NOTEBOOK_TITLE,NOTEBOOK_TEXT)
 		return
@@ -170,6 +173,9 @@ func start_dialogue(actor_id: String, title: String, body: String, choices: Arra
 const Dossier = preload("res://scripts/dossie.gd")
 var conclusions := {}
 var reservation_seen := false
+var trail_seen := false
+const TRACE_TITLE := "P-03 • Marcas no barro"
+const TRACE_TEXT := "Na curva da trilha norte, sulcos de sola seguem para noroeste. Perco o rastro onde o chão endurece. Não consigo datar as marcas nem identificar quem passou.\n\nConferir os horários da central antes de associar o rastro a qualquer ruído."
 var notebook_seen := false
 const NOTEBOOK_TITLE := "P-02 • Caderno de excursão"
 const NOTEBOOK_TEXT := "Pinewood • Excursão escolar\n\nA etiqueta de identificação está em branco. A capa repete a inscrição da bagagem.\n\nA presença de material escolar na Cabana 07 é compatível com a reserva. Não permite identificar o dono do caderno."
@@ -427,6 +433,7 @@ func reset_for_new_run() -> void:
 	pending_checkpoint = {}
 	collected_drawers.clear()
 	notebook_seen = false
+	trail_seen = false
 	reservation_seen = false
 	radio_step = 0
 	rescue_called = false

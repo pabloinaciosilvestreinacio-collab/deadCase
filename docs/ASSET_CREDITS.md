@@ -128,3 +128,5 @@ Margem do lago derivada de rock_moss_set_01 do Poly Haven (CC0) já creditado ac
 
 ### Ensaio de elenco
 Seis avatares Microsoft Rocketbox MIT e animações de Quaternius UAL1 CC0. [Origem, licença, modificações, arquivos e reprodução](evidencias/rocketbox/elenco/README.md).
+
+P-03 • Vestígios de sola gerados para Dead Case em scripts/interactable.gd, sem textura externa.

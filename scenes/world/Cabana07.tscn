@@ -1794,3 +1794,10 @@ spot_angle = 67.0
 
 [node name="frente_07" parent="Cabin_Locker" instance=ExtResource("frente_07")]
 position = Vector3(0,0,0)
+
+[node name="NorthTrace" parent="." instance=ExtResource("1_interactable")]
+position = Vector3(-12,0.012,-21)
+interaction_type = "search"
+display_name = "Marcas no barro"
+item_id = "trace_north"
+document_id = "P-03"

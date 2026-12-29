@@ -50,6 +50,8 @@ func _ready() -> void:
             _build_drawer()
     elif visual_mesh == null:
         visual.visible = false
+    if item_id == "trace_north":
+        _build_tracks()
     if interaction_type == "extraction":
         return  # A baliza sinaliza o local. O HUD já exibe a ação em foco.
     _label = Label3D.new()
@@ -405,6 +407,10 @@ func interact(_player: Node = null) -> void:
         "radio":
             GameState.use_radio()
         "search":
+            if item_id == "trace_north":
+                GameState.trail_seen = true
+                GameState.open_journal_document(document_id)
+                return
             if item_id == "field_book":
                 if not _opened:
                     _open_drawer(_player)
@@ -413,3 +419,27 @@ func interact(_player: Node = null) -> void:
                 GameState.open_journal_document(document_id)
                 return
             GameState.notify("%s. Nada mais foi encontrado." % display_name)
+
+func _build_tracks() -> void:
+    # Um único lote para as marcas de sola que cruzam a curva.
+    var marks := MultiMesh.new()
+    marks.transform_format = MultiMesh.TRANSFORM_3D
+    var tread := SphereMesh.new()
+    tread.radial_segments = 10
+    tread.rings = 4
+    tread.material = _make_material(Color("765437"),0.0,.45)
+    marks.mesh = tread
+    marks.instance_count = 20
+    var heading := Basis(Vector3.UP,1.0)
+    for step in 4:
+        var side := 1 if step%2 else -1
+        var origin := heading*Vector3(.09*side,0,(1.5-step)*.54)
+        var turn := Basis(Vector3.UP,1.0-.16*side)
+        for row in 5:
+            var point := origin+turn*Vector3(0,0,[-.114,-.073,-.033,.058,.098][row])
+            var width := [.094,.122,.112,.085,.078][row] as float
+            marks.set_instance_transform(step*5+row,Transform3D(turn.scaled_local(Vector3(width,.012,.047)),point))
+    var prints := MultiMeshInstance3D.new()
+    prints.multimesh = marks
+    prints.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(prints)

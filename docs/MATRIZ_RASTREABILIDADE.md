@@ -189,3 +189,6 @@ Lab04 reproduzido com Blender 4.3.2 por tools/ambiente/rochas_lago.py. A cena us
 
 ### P1 • Elenco em prova
 [Seis candidatos em doze poses](evidencias/rocketbox/elenco/README.md) na Main com 80 ossos cada. Ajustada a posição de teste do paciente na maca. O traje escuro do brute ainda se confunde com o parceiro. Adoção bloqueada por arte, contatos e transições.
+
+### P2/P3/P5 • Curva norte
+[Quatro marcas](evidencias/trilha-norte/trilha.jpg) em um MultiMesh original na curva entre o gerador e a extração. Examinar com E adiciona P-03 ao mapa e ao [diário](evidencias/trilha-norte/diario.jpg). Pista opcional, sem autoria, data ou equivalência comprovada com o ruído de 01h06. F ainda exige D-04 e D-06. Teste gráfico tests/trilha.gd na Main com IA parada e câmera de inspeção. [18 execuções headless](evidencias/trilha-norte/rotas.txt), quatro percursos, restauração P-03 e leitura de slot sem os novos campos. F ainda carece da reconstrução espacial completa.
