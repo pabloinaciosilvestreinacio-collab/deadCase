@@ -38,3 +38,6 @@ Pablo adiou campanha V2/V3/V4 e manual de produção narrativa. Preservar versõ
 
 ### Preparação de assets (laboratório isolado)
 Consulte [catálogo V1](../../em-desenvolvimento/2026-12-28-catalogo-assets-laboratorio.md) e o lock junto a ele quando chegar à integração P1/P2/P4/P5. 11/11 passaram no Godot 4.8 Compatibility, mas os personagens definitivos e retarget ainda faltam. Dar preferência à anatomia humana crível e testes visuais, não trocar gameplay/skeleton em massa. Não alterar a ordem P0–P7; campanha adormecida permanece fora do escopo.
+
+### Laboratório 02 — aprovação visual
+Leia [controle visual V1](../../em-desenvolvimento/2026-12-28-lab02-controle-visual.md) antes de revisão P1/P2/P5. Compare piloto com capturas em câmera/estado iguais, marque critérios e anexe prova à ficha e matriz. Prioridade: anatomia humana/rig, distinção real dos infectados, gerador/extração e propagação às demais áreas. Não aprovar a extração com modal sobre a cena; manter teste original. Não interrompa A/B, P0 nem o ciclo de produção.

@@ -68,3 +68,6 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 
 ## Laboratório de assets V1 (28/12/2026)
 - [Catálogo com fontes, licenças e resultados](../../em-desenvolvimento/2026-12-28-catalogo-assets-laboratorio.md). Inclui lock SHA-256, downloader e teste Godot. 11/11 recursos importados e instanciados: seis props CC0, dois packs Standard de animações (43 entradas cada, rig de 65 ossos), manequim e dois derivados médicos (6.000/4.998 triângulos). A inspeção isolada não substitui retarget, medição nem aprovação visual em TPS. Quinze arquivos tevy comprimidos foram rejeitados por incompatibilidade; não incorporar. Não houve alteração do jogo; respeitar P0 e A/B antes de integrar por lote.
+
+## Laboratório 02 — Controle visual (28/12/2026)
+- [Padrão de aprovação visual V1](../../em-desenvolvimento/2026-12-28-lab02-controle-visual.md): quatro pranchas comparativas com capturas reais versionadas em c920302 e recortes da Bíblia, 17 critérios H01–H07/E01–E10, protocolo de câmera igual, ficha preenchível, estados de evidência e gates. Não confundir referência e antes/depois real. Consultar em P1/P2/P4/P5/P7, sem alterar a fila ou exigir planejamento paralelo. Nenhuma aprovação final de asset decorre dessa análise.
