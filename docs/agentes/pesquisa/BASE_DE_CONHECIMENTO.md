@@ -43,3 +43,7 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 ## Aprofundamento de UX (28/12, 22h12)
 
 [Pesquisa de UI, menu e iconografia](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md): auditoria do game_ui.gd, direção Arquivo Pinewood, fluxo Novo/Continuar/Carregar, configurações reais, três famílias de ícones e fontes/licenças, tutorial ambiental e critérios QA. Leitura obrigatória antes de decidir em P6. As sugestões não autorizam ampliar a fase nem atrasar P0–P2.
+
+## Campanha e continuidade narrativa (28/12, 22h34)
+
+[Proposta de campanha narrativa V2](../../em-desenvolvimento/2026-12-28-campanha-narrativa-v2.md): leitura obrigatória para consultas sobre roteiro completo; cruzamento da história original com D-01–D-06, correção da janela de cinco horas, sete capítulos e três hubs, duração de design 6–7h, casos A–O, estado dos personagens e quatro finais modulares, referências primárias e verificações. Proposta para Pablo e coautora, **não novo cânone ou expansão autorizada da frente**. A implementação da Cabana 07 permanece no passo atual A/B e P0–P7. A identidade V-07 continua não confirmada, não identificar Sam como V-07.
