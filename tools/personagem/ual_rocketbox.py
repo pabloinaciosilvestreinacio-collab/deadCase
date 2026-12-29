@@ -64,7 +64,11 @@ def aligned(a,c):
 pairs=[(src.pose.bones[a],rig.pose.bones['Bip01 '+c]) for a,c in links]
 offsets=[aligned(a,c) for a,c in pairs]
 ad=rig.animation_data_create()
-for clip,label in [('Idle_Loop','idle'),('Walk_Loop','walk'),('Jog_Fwd_Loop','run'),('Crouch_Fwd_Loop','crouch')]:
+clips = [('Idle_Loop','idle'),('Walk_Loop','walk'),('Jog_Fwd_Loop','run'),('Crouch_Fwd_Loop','crouch'),
+         ('Crouch_Idle_Loop','low_idle'),('Pistol_Reload','reload'),('Interact','interact'),
+         ('PickUp_Table','pickup'),('Hit_Chest','hit'),('Punch_Cross','cross'),('Punch_Jab','jab'),
+         ('Roll','roll'),('Death01','death'),('Sprint_Loop','sprint'),('Push_Loop','push')]
+for clip,label in clips:
     action=b.data.actions[clip+'_Armature']
     src.animation_data.action=action
     ad.action=b.data.actions.new(label)
@@ -94,7 +98,7 @@ for clip,label in [('Idle_Loop','idle'),('Walk_Loop','walk'),('Jog_Fwd_Loop','ru
         posed=mesh.evaluated_get(b.context.evaluated_depsgraph_get())
         floor=min((posed.matrix_world@v.co).z for v in posed.data.vertices)
         # Preservar a fase aérea da corrida.
-        clearance=max(0,min(.085,floor)) if label=='run' else 0
+        clearance=max(0,min(.085,floor)) if label in ('run','sprint') else 0
         pelvis.location+=(rig.matrix_world@pelvis.bone.matrix_local).to_3x3().inverted()@Vector((0,0,clearance-floor))
         pelvis.keyframe_insert('location',frame=f-first+1)
     track=ad.nla_tracks.new()
@@ -103,7 +107,7 @@ for clip,label in [('Idle_Loop','idle'),('Walk_Loop','walk'),('Jog_Fwd_Loop','ru
     track.mute=True
     ad.action=None
 for source_action in list(b.data.actions):
-    if source_action.name not in {"idle","walk","run","crouch"}:
+    if source_action.name not in {name for _,name in clips}:
         b.data.actions.remove(source_action)
 b.ops.object.select_all(action='DESELECT')
 for obj in [rig,mesh]:

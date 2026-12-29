@@ -48,3 +48,5 @@
 - Cloud, piloto jogável com prova TPS e IK. Bíblia consultada em silhueta e equipamento. Quatro rotas repetidas após a correção do visor. Ver docs/evidencias/rocketbox/jogavel.
 
 - P2/P3 cloud. Bíblia consultada em interiores e luz. Mesas, bagagem, luminárias e gaveta de efeitos pessoais com P-02 persistente. Ver docs/evidencias/interiores. Não há identificação de estudante.
+
+- Cloud. P1 avançou retarget e transições sem trocar a malha ativa. Bíblia conferida em postura e leitura TPS. Comparação em docs/evidencias/rocketbox/acoes.

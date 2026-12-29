@@ -6,8 +6,7 @@ var pilot: Node3D
 var motion: AnimationPlayer
 var player: CharacterBody3D
 var hands: Grip
-var base_parts: Array[Node] = []
-var using_base := false
+var previous_clip := ""
 
 class Grip extends SkeletonModifier3D:
 	var actor: CharacterBody3D
@@ -44,10 +43,10 @@ class Grip extends SkeletonModifier3D:
 		if not anchors.has(side):
 			if gap>.025:
 				return
-			anchors[side]=marker
+			anchors[side]=marker+actor.get_real_velocity().slide(Vector3.UP)*.031
 		var drift: Vector3 = anchors[side]-marker
 		drift.y=0
-		var shift := drift.limit_length(.105)*(1.0-smoothstep(.026,.055,gap))
+		var shift := drift.limit_length(.17)*(1.0-smoothstep(.026,.055,gap))
 		var a := rig.get_bone_global_pose(hip)
 		var b := rig.get_bone_global_pose(knee)
 		var c := rig.get_bone_global_pose(foot)
@@ -86,12 +85,13 @@ class Grip extends SkeletonModifier3D:
 			else:
 				last.erase(side)
 		if weight>0:
+			var pitch := clampf(asin(clampf(-actor.camera.global_basis.z.y,-1,1)),-.72,.72)
 			for side in ["R","L"]:
 				var prefix: String = "Bip01 "+side+" "
 				var sign_x := 1.0 if side=="R" else -1.0
-				turn(rig,prefix+"UpperArm",prefix+"Forearm",Vector3(.08*sign_x,-.56 if side=="L" else -.25,-1))
-				turn(rig,prefix+"Forearm",prefix+"Hand",Vector3(-.60*sign_x,.81 if side=="L" else .48,-1))
-				turn(rig,prefix+"Hand",prefix+"Finger2",Vector3(-.07*sign_x,.30 if side=="L" else -.3,-1))
+				turn(rig,prefix+"UpperArm",prefix+"Forearm",Vector3(.08*sign_x,-.56 if side=="L" else -.25,-1).rotated(Vector3.RIGHT,pitch))
+				turn(rig,prefix+"Forearm",prefix+"Hand",Vector3(-.60*sign_x,.81 if side=="L" else .48,-1).rotated(Vector3.RIGHT,pitch))
+				turn(rig,prefix+"Hand",prefix+"Finger2",Vector3(-.07*sign_x,.30 if side=="L" else -.3,-1).rotated(Vector3.RIGHT,pitch))
 				for digit in range(1,5):
 					var finger := prefix+"Finger"+str(digit)
 					var bent := .32 if digit==1 and side=="R" else 1.0
@@ -126,23 +126,17 @@ func attach():
 		pilot.rotation.y = PI
 		motion = pilot.find_children("*","AnimationPlayer")[0]
 		for clip in motion.get_animation_list():
-			motion.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
+			motion.get_animation(clip).loop_mode = Animation.LOOP_LINEAR if clip in ["idle","low_idle","walk","run","crouch","sprint"] else Animation.LOOP_NONE
 		motion.play("idle")
 		var original = player.human_visual.find_child("Skeleton3D",true,false)
 		original.skeleton_updated.disconnect(player._align_weapon_visual)
-		original.skeleton_updated.connect(func():
-			if using_base:
-				player._align_weapon_visual(original,original.find_bone("wrist.R")))
 		var rig = pilot.find_children("*","Skeleton3D")[0]
 		hands = Grip.new()
 		hands.actor = player
 		rig.add_child(hands)
-		base_parts.clear()
-		using_base = false
+		previous_clip = ""
 		for mesh in player.human_visual.find_children("*","MeshInstance3D",true,false):
-			if mesh.visible:
-				base_parts.append(mesh)
-				mesh.hide()
+			mesh.hide()
 		if not physics_frame.is_connected(sync):
 			physics_frame.connect(sync)
 	if args.has("qa"):
@@ -151,18 +145,42 @@ func attach():
 func sync():
 	if not is_instance_valid(player) or paused:
 		return
-	var fallback = player.dead or player.dodge_timer>0 or player.hit_reaction_timer>0 or player.melee_timer>0 or player.interaction_pose_timer>0
-	pilot.visible = player.visual.visible and not fallback
-	if fallback != using_base:
-		using_base = fallback
-		for part in base_parts:
-			part.visible = using_base
-	var speed := Vector2(player.velocity.x,player.velocity.z).length()
-	var clip := "crouch" if player.crouching else ("idle" if speed<.25 else ("run" if speed>4.3 else "walk"))
-	if motion.current_animation!=clip:
-		motion.play(clip,.16)
-	motion.speed_scale = 1.0 if clip=="idle" else clampf(speed/{"walk":2.1,"run":3.6,"crouch":1.25}[clip],0,1.65)
-	hands.weight = move_toward(hands.weight,1.0 if player.aiming else 0.0,6.0/Engine.physics_ticks_per_second)
+	pilot.visible = player.visual.visible
+	var speed := player.get_real_velocity().slide(Vector3.UP).length()
+	var clip := "idle"
+	var duration := 0.0
+	if player.dead:
+		clip = "death"
+	elif player.dodge_timer>0:
+		clip = "roll"
+		duration = .34
+	elif player.hit_reaction_timer>0:
+		clip = "hit"
+		duration = .35
+	elif player.melee_timer>0:
+		clip = ["jab","cross","push"][clampi(player.melee_combo-1,0,2)]
+		duration = [.42,.46,.56][clampi(player.melee_combo-1,0,2)]
+	elif player.reload_timer>0:
+		clip = "reload"
+		duration = .75
+	elif player.interaction_pose_timer>0:
+		clip = "interact"
+		duration = .85
+	elif player.crouching:
+		clip = "low_idle" if speed<.25 else "crouch"
+	elif speed>.25:
+		clip = "sprint" if speed>4.5 else ("run" if speed>3.0 else "walk")
+	var rate := 1.0
+	if duration>0:
+		rate = motion.get_animation(clip).length/duration
+	elif clip in ["walk","run","sprint","crouch"]:
+		rate = clampf(speed/{"walk":1.5,"run":2.65,"sprint":4.4,"crouch":1.05}[clip],.48,2.05)
+	if previous_clip!=clip:
+		previous_clip = clip
+		motion.play(clip,.075 if duration>0 else .12)
+	motion.speed_scale = rate
+	var sight: bool = player.aiming and duration==0 and not player.dead
+	hands.weight = move_toward(hands.weight,1.0 if sight else 0.0,8.0/Engine.physics_ticks_per_second)
 
 
 func prove(folder: String):
@@ -175,7 +193,7 @@ func prove(folder: String):
 	current_scene.add_child(lens)
 	var start := player.position
 	var ok := true
-	for tick in 129:
+	for tick in 243:
 		match tick:
 			4: Input.action_press("move_forward")
 			32: Input.action_press("run")
@@ -190,12 +208,17 @@ func prove(folder: String):
 				state.inventory_changed.emit(state.inventory)
 				Input.action_press("aim")
 			116: Input.action_release("aim")
+			130:
+				player.magazine = 3
+				state.add_item("ammo_9mm","Munição","ammo",9)
+				player._reload()
+			186: player.interaction_pose_timer=.85
 		await physics_frame
 		if hands:
 			hands.measure = tick<76
-		if tick not in [22,46,72,108,111,114,128]:
+		if tick not in [22,46,72,108,111,114,128,150,205,242]:
 			continue
-		if tick in [111,114]:
+		if tick in [111,114,150,205]:
 			lens.global_position=player.global_position+Vector3(-.82 if tick==111 else .92,1.52,-1.08)
 			lens.look_at(player.global_position+Vector3(0,1.39,-.28))
 			lens.current=true
@@ -209,6 +232,10 @@ func prove(folder: String):
 			ok = ok and root.get_texture().get_image().save_jpg(folder.path_join(file),.95)==OK
 			RenderingServer.render_loop_enabled=false
 		print(tick," ",motion.current_animation if pilot else player.human_anim.current_animation," ",player.position," mira ",player.aiming)
+		if tick==150:
+			ok = ok and player.reload_timer>0 and player.magazine==player.magazine_size and (not pilot or motion.current_animation=="reload")
+		if tick==205:
+			ok = ok and (not pilot or motion.current_animation=="interact")
 		if tick==108 or tick==114:
 			ok = ok and player.aiming and player.weapon_visual.visible
 			if hands:

@@ -119,3 +119,5 @@ Posto de rádio e bancada de registros em assets/environment/posto_radio.glb. Cr
 
 ### Interiores e efeitos pessoais
 Modelagem original desta frente em Blender 4.3.2. Os sete GLBs bagagem, cabana_estudo, frente_07, luz_clinica, luz_registro, posto_clinico e registro em assets/environment são gerados por tools/ambiente/resgate.py. Caderno e espiral em scripts/interactable.gd com a gaveta existente. Sem dependência de anúncios comerciais ou imagens de jogos.
+
+Complemento do piloto Rocketbox (MIT) com movimentos da mesma Universal Animation Library 1 Standard de Quaternius (CC0, licença em tools/personagem/fonte/ual). Retarget em tools/personagem/ual_rocketbox.py com sprint, agachamento parado, recarga, interação, coleta, impacto, ataques, esquiva e queda.
