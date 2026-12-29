@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `coordenacao` | [`coordenacao/`](coordenacao/HANDOFF.md) | Plano-mestre, escopos, handoffs, branches e integração em `main` | ativo | OpenCode / DeepSeek V4.1 Flash |
 | `godot-prototipo` | [`godot-prototipo/`](godot-prototipo/HANDOFF.md) | Render mais leve, mundo visualmente menos quadrado e integração de rigging e assets no jogo | ativo (aguardando chat) | — |
-| `personagem-rigging` | [`personagem-rigging/`](personagem-rigging/HANDOFF.md) | Importação, rig e animações do personagem principal | ativo (aguardando chat) | — |
+| `personagem-rigging` | [`personagem-rigging/`](personagem-rigging/HANDOFF.md) | Personagens 3D, rig, animações e equipamentos procedurais | ativo (entrega aguardando integração) | OpenCode / DeepSeek V4.1 Flash |
 | `ui` | [`ui/`](ui/HANDOFF.md) | Finalização de HUD, menus, diálogos, prompts, minimapa e identidade visual | ativo (aguardando chat) | — |
 | `interfaces-jogador` | [`interfaces-jogador/`](interfaces-jogador/HANDOFF.md) | Inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens | ativo (aguardando chat) | — |
 | `correcao-bugs` | [`correcao-bugs/`](correcao-bugs/HANDOFF.md) | Diagnóstico e correção de bugs/erros, backlog em `docs/BUGS.md` e testes de regressão | ativo (aguardando chat) | — |
