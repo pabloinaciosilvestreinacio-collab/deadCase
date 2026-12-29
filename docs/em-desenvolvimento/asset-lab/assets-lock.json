@@ -1,0 +1,269 @@
+{
+  "format": 1,
+  "generated": "2026-12-28",
+  "purpose": "Candidatos CC0 do laboratório Dead Case, não integrados. SHA-256 do arquivo testado; não aceitar alteração silenciosa.",
+  "licenses": {
+    "polyhaven": "https://polyhaven.com/license",
+    "cc0": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "files": [
+    {
+      "path": "mint/camping-first-aid-kit.glb",
+      "url": "https://cdn.mint.gg/owned-artifacts/896ee6eaab0c333904b04d7817e00c91f303765b3c9bed97d94cfa9b421726a2",
+      "sha256": "428546cc62eb7a363ff2496218d975f97dd2bd8e8462b771cb8cf6b8c7d6a48b",
+      "bytes": 1130612,
+      "source": "https://mint.gg/free-3d-models/camping-first-aid-kit",
+      "author": "Mint (publicador)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "mint/elastic-bandage-roll.glb",
+      "url": "https://cdn.mint.gg/owned-artifacts/d201d75f44713d457548a71b620e8b4ba285c6e9e28bd8c02f7dced6bda1b6d9",
+      "sha256": "570c4a6b7e62eac326f5118114ed82227e9b1423366773ed1211a60608b59ede",
+      "bytes": 3788668,
+      "source": "https://mint.gg/free-3d-models/elastic-bandage-roll",
+      "author": "Mint (publicador)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/metal_tool_chest/metal_tool_chest.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_tool_chest/metal_tool_chest.bin",
+      "sha256": "c2bde4e96af4aad171e57e00ff78f0aa9e3b603286a2c74cd6d7c2a20c487342",
+      "bytes": 434496,
+      "source": "https://polyhaven.com/a/metal_tool_chest",
+      "author": "John Hutcheson; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/metal_tool_chest/metal_tool_chest_1k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_tool_chest/metal_tool_chest_1k.gltf",
+      "sha256": "2f66fbb723cd52382f73daec184b68d9b36842a488ecaf120e5c3a6354e9dea4",
+      "bytes": 12256,
+      "source": "https://polyhaven.com/a/metal_tool_chest",
+      "author": "John Hutcheson; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/metal_tool_chest/textures/metal_tool_chest_arm_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_arm_1k.jpg",
+      "sha256": "d5552ee63ac9bc53527ee1bf19bcbd31d8424bcc15fe9861f79bba917e857828",
+      "bytes": 755794,
+      "source": "https://polyhaven.com/a/metal_tool_chest",
+      "author": "John Hutcheson; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/metal_tool_chest/textures/metal_tool_chest_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_diff_1k.jpg",
+      "sha256": "da37ba2a8d064637c7206cb091597275986e788ce379bee58a96c949cce06511",
+      "bytes": 552016,
+      "source": "https://polyhaven.com/a/metal_tool_chest",
+      "author": "John Hutcheson; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/metal_tool_chest/textures/metal_tool_chest_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_nor_gl_1k.jpg",
+      "sha256": "bc5a4009a544a9504849b951afd984d6ac7c5adb0d43c5a08c0a834f8e811a01",
+      "bytes": 604781,
+      "source": "https://polyhaven.com/a/metal_tool_chest",
+      "author": "John Hutcheson; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/portable_generator/portable_generator.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/portable_generator/portable_generator.bin",
+      "sha256": "fb7dcfedec1331ad541569e4ca8d4157284b2164084b7fe5a97928d4abc0ea2d",
+      "bytes": 939572,
+      "source": "https://polyhaven.com/a/portable_generator",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/portable_generator/portable_generator_1k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/portable_generator/portable_generator_1k.gltf",
+      "sha256": "d5afe27834f824dfe753391713c45be03479e8100831f320796030531f61b848",
+      "bytes": 10130,
+      "source": "https://polyhaven.com/a/portable_generator",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/portable_generator/textures/portable_generator_arm_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_arm_1k.jpg",
+      "sha256": "10236e967baddd90ec7d4ab68969b06fb419f98782a2796db94edc0249b0dad2",
+      "bytes": 887711,
+      "source": "https://polyhaven.com/a/portable_generator",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/portable_generator/textures/portable_generator_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_diff_1k.jpg",
+      "sha256": "32acc300105a2df2290d872889b24e1b29ff1ca2c56c0a0cf8fbba0c5966a063",
+      "bytes": 755079,
+      "source": "https://polyhaven.com/a/portable_generator",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/portable_generator/textures/portable_generator_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_nor_gl_1k.jpg",
+      "sha256": "8a868edab1a2f5ffa50b2b1680c2c342491b3eeeac443734178c445c7286c25d",
+      "bytes": 818829,
+      "source": "https://polyhaven.com/a/portable_generator",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/portable_generator/textures/portable_generator_spec_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_spec_1k.jpg",
+      "sha256": "acf30e81c367898eb846f353d77e404f6831ac23bf071e0e718fddb8881b86cb",
+      "bytes": 23119,
+      "source": "https://polyhaven.com/a/portable_generator",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/power_box_01/power_box_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/power_box_01/power_box_01.bin",
+      "sha256": "b46efdf668ec2d4e04ff51604b5f1486caf20df632f442aab62601718058db05",
+      "bytes": 782096,
+      "source": "https://polyhaven.com/a/power_box_01",
+      "author": "Rico Cilliers; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/power_box_01/power_box_01_1k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/power_box_01/power_box_01_1k.gltf",
+      "sha256": "edb54e68fb1229e9f59906459d782c2ddc576f6bd1141cf09ad864f48d7cb93b",
+      "bytes": 4417,
+      "source": "https://polyhaven.com/a/power_box_01",
+      "author": "Rico Cilliers; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/power_box_01/textures/power_box_01_arm_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/power_box_01/power_box_01_arm_1k.jpg",
+      "sha256": "4601e901e2f7c1584ab5ecf65e0e192a99a4be86da505527f1622658e1b1e527",
+      "bytes": 801803,
+      "source": "https://polyhaven.com/a/power_box_01",
+      "author": "Rico Cilliers; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/power_box_01/textures/power_box_01_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/power_box_01/power_box_01_diff_1k.jpg",
+      "sha256": "845c425ebc0ded263a7d49909e2c26710dd6160da11c0ca44aebd723f4f6f168",
+      "bytes": 490782,
+      "source": "https://polyhaven.com/a/power_box_01",
+      "author": "Rico Cilliers; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/power_box_01/textures/power_box_01_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/power_box_01/power_box_01_nor_gl_1k.jpg",
+      "sha256": "199b6fe93776aa0934f7bc36d8c82f1b4db9be9243e82e0cb3727bbcf25d85f1",
+      "bytes": 646545,
+      "source": "https://polyhaven.com/a/power_box_01",
+      "author": "Rico Cilliers; Yann Kervran (rig)",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/vintage_wooden_drawer_01/textures/vintage_wooden_drawer_01_arm_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_wooden_drawer_01/vintage_wooden_drawer_01_arm_1k.jpg",
+      "sha256": "c0fd94c348869693e5f62369c2ce5ad9a643c61ed846161044b33be6a4088faa",
+      "bytes": 685803,
+      "source": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/vintage_wooden_drawer_01/textures/vintage_wooden_drawer_01_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_wooden_drawer_01/vintage_wooden_drawer_01_diff_1k.jpg",
+      "sha256": "c911ab368803c5510d0bbfbbbfc7e0047c25895da8169dd8c6c0e98b12699c2f",
+      "bytes": 658616,
+      "source": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/vintage_wooden_drawer_01/textures/vintage_wooden_drawer_01_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_wooden_drawer_01/vintage_wooden_drawer_01_nor_gl_1k.jpg",
+      "sha256": "8962f1c546dc71eecc691d772b68fd28659faa537f766e959eaf39ad43d8e905",
+      "bytes": 543379,
+      "source": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_wooden_drawer_01/vintage_wooden_drawer_01.bin",
+      "sha256": "1c9982901f1ad4f4bb431b239f893e6fbf7953d9f16a1369e418554c7f0fbd89",
+      "bytes": 187680,
+      "source": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "polyhaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_1k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_wooden_drawer_01/vintage_wooden_drawer_01_1k.gltf",
+      "sha256": "4080ecdac2228759dd41a5d5705b984f993bbf6b0f66570824a9dcbbeaa49e51",
+      "bytes": 11781,
+      "source": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "animations/UAL1_Standard.glb",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/characters-1/UAL1_Standard.glb",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "bytes": 7618436,
+      "source": "https://quaternius.itch.io/universal-animation-library",
+      "author": "Quaternius",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "animations/UAL1_License.txt",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/characters-1/License.txt",
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "bytes": 332,
+      "source": "https://quaternius.itch.io/universal-animation-library",
+      "author": "Quaternius",
+      "license": "CC0-1.0"
+    },
+    {
+      "path": "animations/UAL2_Standard.glb",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/Universal-Animation-Library-2-Standard.zip",
+      "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+      "bytes": 8091444,
+      "source": "https://quaternius.itch.io/universal-animation-library-2",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "archive_sha256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68",
+      "archive_member": "Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb"
+    },
+    {
+      "path": "animations/UAL2_License.txt",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/Universal-Animation-Library-2-Standard.zip",
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "bytes": 332,
+      "source": "https://quaternius.itch.io/universal-animation-library-2",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "archive_sha256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68",
+      "archive_member": "Universal Animation Library 2[Standard]/License.txt"
+    },
+    {
+      "path": "animations/Mannequin_F.glb",
+      "url": "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/Universal-Animation-Library-2-Standard.zip",
+      "sha256": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6",
+      "bytes": 1442824,
+      "source": "https://quaternius.itch.io/universal-animation-library-2",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "archive_sha256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68",
+      "archive_member": "Universal Animation Library 2[Standard]/Female Mannequin/Unreal-Godot/Mannequin_F.glb"
+    }
+  ]
+}

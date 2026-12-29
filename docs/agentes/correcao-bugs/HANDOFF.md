@@ -39,3 +39,11 @@
 - **Dono dos arquivos (avisar antes de patch grande):** `godot-prototipo` (gameplay, mundo, `game_state.gd`, `player.gd`, `infected.gd`, `actor.gd`), `ui` (`game_ui.gd`: HUD, menus, diálogos, prompts, minimapa, helpers/modais; `minimap.gd`; `scenes/ui/`), `interfaces-jogador` (inventário, diário, leitor de documentos e itens em `game_ui.gd`), `personagem-rigging` (rig e animações), `assets-procedurais` (assets do Asset Forge).
 - **Regra de patch:** correção mínima e cirúrgica; um commit por bug com `fix(escopo): ...` e `BUG-XXX` no corpo; sem refatoração de carona, sem silenciar erros.
 - **Godot:** `C:\Users\User\Downloads\Godot_v4.8-stable_win64.exe\Godot_v4.8-stable_win64_console.exe` (usado pela coordenação em modo headless; confirmar o executável gráfico na primeira sessão).
+
+## Atualização de 2026-12-28
+
+O BUG-003 recebeu correção de projeção do raio em `player.gd`. A importação e 90 frames headless passaram. Falta validar seleção e obstáculos em gameplay gráfico.
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/correcao-bugs.md) e [catálogo](../../../dead_caseConcepts/README.md). Use câmera/física, locomoção, interações, IA, extração e loop como roteiros de regressão da build padrão. Não aprovar uma correção só por semelhança visual. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.

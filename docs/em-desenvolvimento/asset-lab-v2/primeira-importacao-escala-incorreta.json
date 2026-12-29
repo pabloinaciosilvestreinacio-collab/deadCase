@@ -1,0 +1,1028 @@
+{
+  "assets": [
+    {
+      "animations": [],
+      "asset": "res://models/Business_Female_01.glb",
+      "bones": 80,
+      "bounds_min_xyz_m": [
+        -0.00132632604800165,
+        0.923285245895386,
+        -0.00608620932325721
+      ],
+      "bounds_xyz_m": [
+        0.00305036501958966,
+        0.0174036026000977,
+        0.0121731767430902
+      ],
+      "meshes": 1,
+      "passed": false,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 3,
+      "triangles": 8966
+    },
+    {
+      "animations": [],
+      "asset": "res://models/Male_Adult_02.glb",
+      "bones": 80,
+      "bounds_min_xyz_m": [
+        -0.00202418165281415,
+        0.895175576210022,
+        -0.00674114050343633
+      ],
+      "bounds_xyz_m": [
+        0.00339505169540644,
+        0.0182274580001831,
+        0.0134822819381952
+      ],
+      "meshes": 1,
+      "passed": false,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 3,
+      "triangles": 7312
+    },
+    {
+      "animations": [],
+      "asset": "res://models/Medical_Male_01.glb",
+      "bones": 80,
+      "bounds_min_xyz_m": [
+        -0.00198410381563008,
+        0.895175576210022,
+        -0.00674114329740405
+      ],
+      "bounds_xyz_m": [
+        0.00373788503929973,
+        0.0180644989013672,
+        0.0134822865948081
+      ],
+      "meshes": 1,
+      "passed": false,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 3,
+      "triangles": 7581
+    },
+    {
+      "animations": [],
+      "asset": "res://models/Police_Female_01.glb",
+      "bones": 80,
+      "bounds_min_xyz_m": [
+        -0.00241281976923347,
+        0.895181655883789,
+        -0.00678127724677324
+      ],
+      "bounds_xyz_m": [
+        0.00465993024408817,
+        0.0185319781303406,
+        0.0135625833645463
+      ],
+      "meshes": 1,
+      "passed": false,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 5,
+      "triangles": 9583
+    },
+    {
+      "animations": [],
+      "asset": "res://models/props/metal_office_desk/metal_office_desk_1k.gltf",
+      "bones": 0,
+      "bounds_min_xyz_m": [
+        -1.00000083446503,
+        0.0,
+        -0.469110161066055
+      ],
+      "bounds_xyz_m": [
+        2.00000047683716,
+        0.787500023841858,
+        0.947213530540466
+      ],
+      "meshes": 9,
+      "passed": true,
+      "skeletons": 0,
+      "skinned_meshes": 0,
+      "surfaces": 9,
+      "triangles": 6898
+    },
+    {
+      "animations": [],
+      "asset": "res://models/props/old_bed_frame/old_bed_frame_1k.gltf",
+      "bones": 0,
+      "bounds_min_xyz_m": [
+        -0.447606474161148,
+        0.0000000503531545348324,
+        -0.998451471328735
+      ],
+      "bounds_xyz_m": [
+        0.90465784072876,
+        1.20148384571075,
+        2.0017261505127
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 0,
+      "skinned_meshes": 0,
+      "surfaces": 1,
+      "triangles": 49990
+    },
+    {
+      "animations": [],
+      "asset": "res://models/props/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf",
+      "bones": 0,
+      "bounds_min_xyz_m": [
+        -0.594704806804657,
+        -0.000370867666788399,
+        -0.282392382621765
+      ],
+      "bounds_xyz_m": [
+        1.19467449188232,
+        1.18186974525452,
+        0.616635620594025
+      ],
+      "meshes": 5,
+      "passed": true,
+      "skeletons": 0,
+      "skinned_meshes": 0,
+      "surfaces": 5,
+      "triangles": 2227
+    },
+    {
+      "animations": [],
+      "asset": "res://models/props/vintage_radio_transceiver/vintage_radio_transceiver_1k.gltf",
+      "bones": 0,
+      "bounds_min_xyz_m": [
+        -0.357146441936493,
+        -0.00148881576023996,
+        -0.138208538293839
+      ],
+      "bounds_xyz_m": [
+        0.618180334568024,
+        0.434392780065536,
+        0.417874068021774
+      ],
+      "meshes": 14,
+      "passed": true,
+      "skeletons": 0,
+      "skinned_meshes": 0,
+      "surfaces": 14,
+      "triangles": 42350
+    },
+    {
+      "animations": [],
+      "asset": "res://models/props/wheelchair_01/wheelchair_01_1k.gltf",
+      "bones": 0,
+      "bounds_min_xyz_m": [
+        -0.413691341876984,
+        0.00577866984531283,
+        -0.485669761896133
+      ],
+      "bounds_xyz_m": [
+        0.824090957641602,
+        1.10350155830383,
+        1.09086692333221
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 0,
+      "skinned_meshes": 0,
+      "surfaces": 1,
+      "triangles": 40252
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_bathrobe.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.656826198101044,
+        0.00000000791173970782211,
+        -0.18775749206543
+      ],
+      "bounds_xyz_m": [
+        1.32178783416748,
+        1.30000007152557,
+        0.478921711444855
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 18917
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_bloater.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.894157707691193,
+        -0.00000000565371882643717,
+        -0.397740721702576
+      ],
+      "bounds_xyz_m": [
+        1.74882984161377,
+        1.75,
+        0.924137532711029
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 9483
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_brute.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -1.03214728832245,
+        -0.0000000443276810813131,
+        -0.443140357732773
+      ],
+      "bounds_xyz_m": [
+        2.00789642333984,
+        1.94999992847443,
+        0.927180886268616
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 10477
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_butcher.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.977335095405579,
+        0.00000000409942968460086,
+        -0.353264600038528
+      ],
+      "bounds_xyz_m": [
+        1.8802672624588,
+        1.85000002384186,
+        0.990615367889404
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 9586
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_chef.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.930229127407074,
+        0.000000000599642668852596,
+        -0.177994355559349
+      ],
+      "bounds_xyz_m": [
+        1.87440419197083,
+        1.85000002384186,
+        0.54464852809906
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 7584
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_cop.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.932251572608948,
+        -0.00000000236794472918689,
+        -0.234654530882835
+      ],
+      "bounds_xyz_m": [
+        1.87861895561218,
+        1.79999995231628,
+        0.504888415336609
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 11437
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_green_sweater.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.870874285697937,
+        -0.0000000170937539678562,
+        -0.133385106921196
+      ],
+      "bounds_xyz_m": [
+        1.73969650268555,
+        1.72000002861023,
+        0.477200627326965
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 10496
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_grocer.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -1.00229358673096,
+        -0.0000000478671609016601,
+        -0.141179367899895
+      ],
+      "bounds_xyz_m": [
+        1.99486100673676,
+        1.85000002384186,
+        0.550854682922363
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 15317
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_office_clerk.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.907923638820648,
+        -0.0000000164800351143413,
+        -0.175513952970505
+      ],
+      "bounds_xyz_m": [
+        1.80595111846924,
+        1.75,
+        0.518495321273804
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 13033
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_overalls.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.686872541904449,
+        0.0000000119919443264394,
+        -0.140839874744415
+      ],
+      "bounds_xyz_m": [
+        1.37012386322021,
+        1.25,
+        0.43349888920784
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 7809
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_ragged.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.856938302516937,
+        0.00000000893421425729457,
+        -0.162040054798126
+      ],
+      "bounds_xyz_m": [
+        1.7180951833725,
+        1.70000004768372,
+        0.624647855758667
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 11176
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_red_dress.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.903686285018921,
+        -0.00000000275025691109931,
+        -0.184540614485741
+      ],
+      "bounds_xyz_m": [
+        1.80799126625061,
+        1.64999997615814,
+        0.450240612030029
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 9650
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_red_hoodie.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.661448836326599,
+        0.0000000114243556836868,
+        -0.139031946659088
+      ],
+      "bounds_xyz_m": [
+        1.31732654571533,
+        1.29999995231628,
+        0.416557669639587
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 12888
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_rotten_suit.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.886800229549408,
+        -0.0000000184321997664938,
+        -0.158428132534027
+      ],
+      "bounds_xyz_m": [
+        1.77949237823486,
+        1.75,
+        0.428349375724792
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 7310
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_runner.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.990430474281311,
+        0.00000000423338608612767,
+        -0.219982236623764
+      ],
+      "bounds_xyz_m": [
+        1.98354959487915,
+        1.79999995231628,
+        0.592922568321228
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 8126
+    },
+    {
+      "animations": [
+        {
+          "bones_changed": 51,
+          "name": "Zombie Attack",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Drag",
+          "secs": 2.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 46,
+          "name": "Zombie Idle",
+          "secs": 5.0,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 48,
+          "name": "Zombie Reach",
+          "secs": 1.60000002384186,
+          "tracks": 53
+        },
+        {
+          "bones_changed": 47,
+          "name": "Zombie Shamble",
+          "secs": 2.0,
+          "tracks": 53
+        }
+      ],
+      "asset": "res://models/zombie_yellow_hoodie.glb",
+      "bones": 52,
+      "bounds_min_xyz_m": [
+        -0.819367110729218,
+        0.00000000232074448547337,
+        -0.165099203586578
+      ],
+      "bounds_xyz_m": [
+        1.64756798744202,
+        1.64999997615814,
+        0.377980649471283
+      ],
+      "meshes": 1,
+      "passed": true,
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "surfaces": 1,
+      "triangles": 19839
+    }
+  ],
+  "failures": 4,
+  "passed": 21,
+  "total": 25
+}

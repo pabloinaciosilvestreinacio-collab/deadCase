@@ -1,0 +1,122 @@
+[
+  {
+    "asset": "Infectado_Civil.glb",
+    "clips": [
+      {
+        "name": "Zombie Attack_LabV2_Bip01",
+        "min_floor_m": 0.037675920873880386,
+        "max_floor_m": 0.12444666028022766,
+        "min_height_m": 1.479033201932907,
+        "max_height_m": 1.7820469699800014
+      },
+      {
+        "name": "Zombie Drag_LabV2_Bip01",
+        "min_floor_m": 0.004195922054350376,
+        "max_floor_m": 0.10680998861789703,
+        "min_height_m": 1.5915243476629257,
+        "max_height_m": 1.7747764652594924
+      },
+      {
+        "name": "Zombie Idle_LabV2_Bip01",
+        "min_floor_m": 0.03620067611336708,
+        "max_floor_m": 0.04609701409935951,
+        "min_height_m": 1.71377357468009,
+        "max_height_m": 1.7264464981853962
+      },
+      {
+        "name": "Zombie Reach_LabV2_Bip01",
+        "min_floor_m": -0.004710138775408268,
+        "max_floor_m": 0.0190717875957489,
+        "min_height_m": 1.7484655678272247,
+        "max_height_m": 1.7966223368421197
+      },
+      {
+        "name": "Zombie Shamble_LabV2_Bip01",
+        "min_floor_m": 0.024965867400169373,
+        "max_floor_m": 0.05313381925225258,
+        "min_height_m": 1.6913187764585018,
+        "max_height_m": 1.7532347589731216
+      }
+    ]
+  },
+  {
+    "asset": "Infectado_Medico.glb",
+    "clips": [
+      {
+        "name": "Zombie Attack_LabV2_Bip01",
+        "min_floor_m": 0.038994159549474716,
+        "max_floor_m": 0.12504692375659943,
+        "min_height_m": 1.4722997397184372,
+        "max_height_m": 1.7626753188669682
+      },
+      {
+        "name": "Zombie Drag_LabV2_Bip01",
+        "min_floor_m": 0.0037825722247362137,
+        "max_floor_m": 0.10631413757801056,
+        "min_height_m": 1.5760152786970139,
+        "max_height_m": 1.7568426709622145
+      },
+      {
+        "name": "Zombie Idle_LabV2_Bip01",
+        "min_floor_m": 0.03751291707158089,
+        "max_floor_m": 0.04740667715668678,
+        "min_height_m": 1.6930920891463757,
+        "max_height_m": 1.7040916234254837
+      },
+      {
+        "name": "Zombie Reach_LabV2_Bip01",
+        "min_floor_m": -0.0033911531791090965,
+        "max_floor_m": 0.019727911800146103,
+        "min_height_m": 1.7266004420816898,
+        "max_height_m": 1.7784432237967849
+      },
+      {
+        "name": "Zombie Shamble_LabV2_Bip01",
+        "min_floor_m": 0.026294656097888947,
+        "max_floor_m": 0.05422978475689888,
+        "min_height_m": 1.6711090318858624,
+        "max_height_m": 1.730840377509594
+      }
+    ]
+  },
+  {
+    "asset": "Infectado_Policial.glb",
+    "clips": [
+      {
+        "name": "Zombie Attack_LabV2_Bip01",
+        "min_floor_m": 0.0373062901198864,
+        "max_floor_m": 0.12444716691970825,
+        "min_height_m": 1.4870666861534119,
+        "max_height_m": 1.7996882386505604
+      },
+      {
+        "name": "Zombie Drag_LabV2_Bip01",
+        "min_floor_m": 0.0035347011871635914,
+        "max_floor_m": 0.1063985675573349,
+        "min_height_m": 1.6021791845560074,
+        "max_height_m": 1.7911140653304756
+      },
+      {
+        "name": "Zombie Idle_LabV2_Bip01",
+        "min_floor_m": 0.035737019032239914,
+        "max_floor_m": 0.04559969902038574,
+        "min_height_m": 1.724571842700243,
+        "max_height_m": 1.7350186817348003
+      },
+      {
+        "name": "Zombie Reach_LabV2_Bip01",
+        "min_floor_m": -0.004900104366242886,
+        "max_floor_m": 0.01907232403755188,
+        "min_height_m": 1.757442444562912,
+        "max_height_m": 1.8137338226661086
+      },
+      {
+        "name": "Zombie Shamble_LabV2_Bip01",
+        "min_floor_m": 0.024911655113101006,
+        "max_floor_m": 0.05311611667275429,
+        "min_height_m": 1.7018919885158539,
+        "max_height_m": 1.7637336123734713
+      }
+    ]
+  }
+]

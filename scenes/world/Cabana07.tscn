@@ -951,6 +951,11 @@ material_override = SubResource("Mat_Wood")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Reception_Chair"]
 shape = SubResource("BS_43_Reception_Chair")
 
+[node name="ReceptionRadioDistraction" parent="." instance=ExtResource("1_interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.650, 1.340, 16.250)
+interaction_type = "distraction"
+display_name = "Rádio da recepção"
+
 [node name="Employee" parent="." instance=ExtResource("3_actor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.000, 18.100)
 actor_type = "employee"

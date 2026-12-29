@@ -1,6 +1,6 @@
 extends Area3D
 
-@export_enum("item", "document", "generator", "extraction", "search", "radio") var interaction_type: String = "search"
+@export_enum("item", "document", "generator", "extraction", "search", "radio", "distraction") var interaction_type: String = "search"
 @export var display_name: String = "Objeto"
 @export var item_id: String = ""
 @export var item_kind: String = "key"
@@ -16,6 +16,8 @@ var _label: Label3D
 var _bob_time: float = 0.0
 var _base_visual_y: float = 0.0
 var _collected: bool = false
+var _radio_audio: AudioStreamPlayer3D
+var _next_signal_ms: int = 0
 
 func _ready() -> void:
     add_to_group("interactables")
@@ -28,6 +30,14 @@ func _ready() -> void:
         visual.mesh = visual_mesh
     if visual_material != null:
         visual.material_override = visual_material
+    if interaction_type == "distraction":
+        visual.visible = false
+        _radio_audio = AudioStreamPlayer3D.new()
+        _radio_audio.stream = _make_radio_static()
+        _radio_audio.max_distance = 20.0
+        _radio_audio.volume_db = -5.0
+        add_child(_radio_audio)
+        return
     if interaction_type == "item":
         _build_pickup_model()
     _label = Label3D.new()
@@ -134,8 +144,41 @@ func _add_mesh(parent: Node3D, node_name: String, mesh: Mesh, pos: Vector3, mate
     parent.add_child(instance)
     return instance
 
+func _make_radio_static() -> AudioStreamWAV:
+    var sample_rate := 22050
+    var frames := int(sample_rate * 0.85)
+    var data := PackedByteArray()
+    data.resize(frames * 2)
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 20031018
+    var filtered := 0.0
+    for i in range(frames):
+        var t := float(i) / sample_rate
+        filtered = lerpf(filtered, rng.randf_range(-1.0, 1.0), 0.38)
+        var envelope := minf(1.0, t * 35.0) * minf(1.0, (0.85 - t) * 12.0)
+        var pulse := 0.65 + 0.35 * sin(t * 43.0)
+        data.encode_s16(i * 2, int(clampf(filtered * envelope * pulse, -1.0, 1.0) * 26000.0))
+    var stream := AudioStreamWAV.new()
+    stream.format = AudioStreamWAV.FORMAT_16_BITS
+    stream.mix_rate = sample_rate
+    stream.data = data
+    return stream
+
+func _signal_radio() -> void:
+    var now := Time.get_ticks_msec()
+    if now < _next_signal_ms:
+        GameState.notify("O rádio precisa de alguns segundos antes de transmitir novamente.")
+        return
+    _next_signal_ms = now + 12000
+    _radio_audio.play()
+    for enemy in get_tree().get_nodes_in_group("infected"):
+        if is_instance_valid(enemy) and enemy.has_method("hear_noise"):
+            enemy.call("hear_noise", global_position, 12.0)
+    GameState.notify("A estática do rádio ecoa pela recepção.")
+
 func get_interaction_prompt() -> String:
     match interaction_type:
+        "distraction": return "E — SINTONIZAR RÁDIO"
         "item": return "E — COLETAR %s" % display_name
         "document": return "E — LER %s" % display_name
         "generator": return "E — ATIVAR %s" % display_name
@@ -147,6 +190,8 @@ func interact(_player: Node = null) -> void:
     if _collected:
         return
     match interaction_type:
+        "distraction":
+            _signal_radio()
         "item":
             if GameState.add_item(item_id, display_name, item_kind, quantity):
                 _collected = true

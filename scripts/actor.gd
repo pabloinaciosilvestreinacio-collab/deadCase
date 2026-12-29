@@ -60,6 +60,9 @@ func get_interaction_prompt() -> String:
 	return "E — Falar com %s" % display_name
 
 func interact(_player: Node = null) -> void:
+	if actor_type == "injured_survivor" and GameState.survivor_decided:
+		GameState.notify("A decisão sobre o sobrevivente já foi tomada.")
+		return
 	if actor_type == "employee":
 		var trust: int = GameState.get_trust(actor_id)
 		GameState.start_dialogue(actor_id, "%s  •  CONFIANÇA %d%%" % [display_name.to_upper(), trust],

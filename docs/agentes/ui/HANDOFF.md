@@ -38,3 +38,7 @@
 - **Fronteira com `interfaces-jogador`:** as duas frentes editam `scripts/game_ui.gd`; se mudar um helper (`_flat_box`, `_styled_button`, `_make_center_panel`, `_label`, `_divider`, `_show_modal`, `_close_modal`), um atalho (`TAB`, `J`, `ESC`) ou a ligação de sinais em `_ready()`, registre no `HANDOFF.md` para a outra frente e para a `coordenacao`.
 - **Bugs e erros:** registre em [`docs/BUGS.md`](../../BUGS.md) (dono `correcao-bugs`) ou avise a `coordenacao`; patches mínimos da `correcao-bugs` em `game_ui.gd` chegam com aviso no handoff. Regressões introduzidas por esta frente são corrigidas aqui.
 - **Coordenadas do minimapa:** `WORLD_MIN_X=-48`, `WORLD_MAX_X=48`, `WORLD_MIN_Z=-44`, `WORLD_MAX_Z=38`; setores em `player.gd::_update_sector_banner()` e `minimap.gd::_location_for()` precisam continuar coerentes com o mapa.
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/ui.md) e [catálogo](../../../dead_caseConcepts/README.md). Use HUD, menu, configurações, inventário e atmosfera como referência de linguagem comum. Não transformar elementos de cenário em UI intrusiva; teste 720p/540p, foco e preferências. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.

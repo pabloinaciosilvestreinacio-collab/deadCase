@@ -1,0 +1,11 @@
+# Configuração do projeto (cliente/harness pode aplicar políticas superiores).
+# Supervisor raiz; o preflight deve confirmar os modelos efetivos.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+default_subagent_model = "gpt-5.6-luna"
+default_subagent_reasoning_effort = "low"
+interrupt_message = true

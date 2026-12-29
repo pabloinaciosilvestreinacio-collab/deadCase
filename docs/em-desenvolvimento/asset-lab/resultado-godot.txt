@@ -1,0 +1,14 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS|res://assets/animations/Mannequin_F.glb|{ "meshes": 1, "bones": 65, "clips": 0 }
+PASS|res://assets/animations/UAL1_Standard.glb|{ "meshes": 1, "bones": 65, "clips": 43 }
+PASS|res://assets/animations/UAL2_Standard.glb|{ "meshes": 1, "bones": 65, "clips": 43 }
+PASS|res://assets/mint/camping-first-aid-kit.glb|{ "meshes": 1, "bones": 0, "clips": 0 }
+PASS|res://assets/mint/elastic-bandage-roll.glb|{ "meshes": 1, "bones": 0, "clips": 0 }
+PASS|res://assets/opt/dc-camping-first-aid-kit-pilot.glb|{ "meshes": 1, "bones": 0, "clips": 0 }
+PASS|res://assets/opt/dc-elastic-bandage-roll-pilot.glb|{ "meshes": 1, "bones": 0, "clips": 0 }
+PASS|res://assets/polyhaven/metal_tool_chest/metal_tool_chest_1k.gltf|{ "meshes": 7, "bones": 0, "clips": 0 }
+PASS|res://assets/polyhaven/portable_generator/portable_generator_1k.gltf|{ "meshes": 4, "bones": 0, "clips": 0 }
+PASS|res://assets/polyhaven/power_box_01/power_box_01_1k.gltf|{ "meshes": 2, "bones": 0, "clips": 0 }
+PASS|res://assets/polyhaven/vintage_wooden_drawer_01/vintage_wooden_drawer_01_1k.gltf|{ "meshes": 7, "bones": 0, "clips": 0 }
+TOTAL=11 PASS=11 FAIL=0

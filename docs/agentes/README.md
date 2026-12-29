@@ -12,6 +12,7 @@
 | `ui` | [`ui/`](ui/HANDOFF.md) | Finalização de HUD, menus, diálogos, prompts, minimapa e identidade visual | ativo (aguardando chat) | — |
 | `interfaces-jogador` | [`interfaces-jogador/`](interfaces-jogador/HANDOFF.md) | Inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens | ativo (aguardando chat) | — |
 | `correcao-bugs` | [`correcao-bugs/`](correcao-bugs/HANDOFF.md) | Diagnóstico e correção de bugs/erros, backlog em `docs/BUGS.md` e testes de regressão | ativo (aguardando chat) | — |
+| `pesquisa` | [`pesquisa/`](pesquisa/HANDOFF.md) | Consultoria permanente de game dev e controle de aceite por [contrato obrigatório](pesquisa/CONTRATO_DE_ACEITE.md), requisito e evidência | ativo (leitura obrigatória; consulta por lote) | Codex / portátil |
 | `assets-procedurais` | [`assets-procedurais/`](assets-procedurais/HANDOFF.md) | Produção/catálogo de assets procedurais no Asset Forge e entrega em lotes | ativo (responsável humano) | — |
 
 Status possíveis: `ativo`, `pausado`, `bloqueado`, `encerrado`.
@@ -58,3 +59,15 @@ Para criar:
 - Se um subagente for promovido a agente de longo prazo, crie a pasta dele, registre-o no índice e anote a promoção no histórico do solicitante.
 - Pausar ou encerrar um agente não apaga a pasta: atualize o status no índice e no handoff para preservar a memória.
 - Regras gerais do repositório ficam no `AGENTS.md`; aqui e nas pastas dos agentes ficam apenas o que é específico de cada papel.
+
+## Acervo de conceitos de 29/12
+
+[Índice completo e distribuição por papel](../../dead_caseConcepts/README.md). Cada handoff possui link direto ao próprio índice; o orquestrador e a pesquisa cobram os DC-C IDs relevantes e provas na matriz/handoff. O acervo não antecipa arte em relação a P0/P4/P1 funcional e não muda o cânone.
+
+## Trabalhadores leves (29/12 15h47)
+
+[Receitas e distribuição por ondas](pesquisa/RECEITAS_MODELOS_LEVES.md): oito perfis efêmeros especializados e consultor de pesquisa leve. Não são novos agentes permanentes nem processos já rodando; cada um recebe um lote isolado. Coordenação mantém responsabilidade pela integração, checkpoints e aceite.
+
+## Orquestração supervisionada (29/12, 16h54)
+
+[Plano obrigatório](pesquisa/ORQUESTRACAO_SUPERVISIONADA.md), [receitas](pesquisa/RECEITAS_MODELOS_LEVES.md) e [status](pesquisa/STATUS_TRABALHADORES.md). Supervisor raiz 6.2 Sol/medium; 8 trabalhadores especializados e consultor pesquisa 5.6 Luna/low, no máximo dois ativos. HOLD até preflight real e liberação do monitor. Os perfis são definições, não processos ativos.

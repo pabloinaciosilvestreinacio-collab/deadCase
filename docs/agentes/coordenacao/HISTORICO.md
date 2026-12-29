@@ -54,3 +54,28 @@
 - **Resultado:** bíblia versionada em `main` e regra de consulta obrigatória registrada em todos os pontos de entrada; nenhum código do jogo alterado.
 - **Commits:** `docs(agentes): adicionar bíblia de referências como leitura obrigatória`
 - **Próximo passo:** sincronizadas `frente/ui`, `frente/interfaces-jogador`, `frente/correcao-bugs` e `frente/godot-prototipo` com `main` (fast-forward e push, a partir de `696e910`). Falta `frente/personagem-rigging`, cuja worktree tem alterações locais não commitadas em scripts/cenas do personagem: o chat da frente deve preservar o trabalho e incorporar `main` antes de continuar, ou ler a bíblia na pasta principal. Cobrar a consulta registrada no histórico a cada entrega.
+
+## 2026-12-28 — Auditoria Codex
+
+- Bíblia consultada nos blocos de geometria, ambiência, iconografia e época 2003.
+- Criada a [matriz de rastreabilidade](../../MATRIZ_RASTREABILIDADE.md) com limites dos testes. Godot 4.8 abriu em GL Compatibility com ANGLE.
+- A frente de rigging publicou `b948462` para a pose do paciente. Revisão visual e integração permanecem pendentes.
+- Foram consultadas as skills router, godot-dev-director e godot-game-verification. Blender não foi localizado no PATH nem em Program Files.
+
+## 2026-12-28 — Integração Cabana 07
+
+- Bíblia consultada nos blocos de geometria, ambiência e iconografia/UI.
+- Auditadas e integradas as branches de rigging, bugs e coordenação. O [relatório](../../RELATORIO_INTEGRACAO.md) registra mudanças e limites.
+- Acrescentados ruído por passos, distração pelo rádio e sequência do gerador. A decisão do sobrevivente agora é protegida contra repetição.
+- Godot 4.8 gráfico concluiu 31 verificações automatizadas. O controle de janela ficou indisponível e o percurso manual permanece pendente.
+
+## 2026-12-28 — Prioridades Cabana 07 como leitura obrigatória
+
+- Bíblia e preview consultados nos quatro blocos (iconografia/UI, mood cores, geometria, ambiência e época 2003). Revisão independente das seis disciplinas de game dev confirmou lacuna de P0–P7 em AGENTS.md.
+- Versionado o [plano P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md) e vinculado ao AGENTS.md e índices. Inclui rejeição dos modelos, gerador/extração, investigações, critérios de decisão e aceite. Apenas documentação, sem alterar cenário, código ou branch de produção.
+- Próximo passo: a frente de produção lê/incorpora esta documentação com segurança ao retomar, preservando seu checkpoint e os testes.
+
+## 2026-12-28 — Agente de pesquisa permanente
+
+- Bíblia revisada no texto e preview (geometria, ambiência, paleta, iconografia e época 2003). Criado o papel [pesquisa](../pesquisa/HANDOFF.md) a pedido do humano, com perfil Codex, memória, histórico, índice de pesquisa e ligação obrigatória ao guia integral no AGENTS.md.
+- Consultor em leitura e recomendação; sem alterações ao jogo ou à frente cloud. Próximo passo: consultar na retomada e incorporar documentação sem descartar o checkpoint.

@@ -40,3 +40,11 @@
 - **Orientação do rig:** o wrapper `humanoid_*.tscn` deixa o personagem olhando para **+Z** no espaço do esqueleto; a frente do gear é **+Z** e a direita é **-X** (o `Player`/`Infected`/`Actor` cuidam da rotação em relação ao corpo).
 - **Contrato do jogador em `player.gd`:** `$Visual`, `$AnimationPlayer`, arma em `Visual/Model/Body/Armature/Skeleton3D/HandR/Weapon` (`MuzzleFlash`, `MuzzleLight`).
 - **Escopo compartilhado:** `player.gd` também é editado por `godot-prototipo`; não editar UI, `game_state.gd`, `minimap.gd` ou cenas de mundo (exceção já registrada: 2 `archetype` em `Cabana07.tscn`).
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/personagem-rigging.md) e [catálogo](../../../dead_caseConcepts/README.md). Use as pranchas 03/05/32/17 primeiro como referências de movimento, transição e contato. Só depois, no marco de arte, trate as pranchas de anatomia/roupa/LOD e escolha de variante feminina. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.
+
+## Exceção autorizada pelo humano — 29/12/2026
+
+O humano autorizou explicitamente, nesta sessão, usar os modelos Quaternius já entregues e integrar a remodelagem dos personagens na `main` atual, como exceção à pausa de produção do `origin/main` (a81309a). Registro obrigatório: decisão humana direta no chat ("você pode trabalhar lá com esses modelos que já me deu, pois esses estão melhores; quero a remodelagem dos personagens lá"); runtime supervisionado Sol/Luna não se aplica a esta exceção pontual. Nenhuma outra frente ou prioridade foi alterada.
