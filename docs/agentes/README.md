@@ -67,3 +67,7 @@ Para criar:
 ## Trabalhadores leves (29/12 15h47)
 
 [Receitas e distribuição por ondas](pesquisa/RECEITAS_MODELOS_LEVES.md): oito perfis efêmeros especializados e consultor de pesquisa leve. Não são novos agentes permanentes nem processos já rodando; cada um recebe um lote isolado. Coordenação mantém responsabilidade pela integração, checkpoints e aceite.
+
+## Orquestração supervisionada (29/12, 16h54)
+
+[Plano obrigatório](pesquisa/ORQUESTRACAO_SUPERVISIONADA.md), [receitas](pesquisa/RECEITAS_MODELOS_LEVES.md) e [status](pesquisa/STATUS_TRABALHADORES.md). Supervisor raiz 6.2 Sol/medium; 8 trabalhadores especializados e consultor pesquisa 5.6 Luna/low, no máximo dois ativos. HOLD até preflight real e liberação do monitor. Os perfis são definições, não processos ativos.

@@ -13,8 +13,8 @@ Use em retomadas, implementação e revisão de lotes do Dead Case. Não é auto
 - O plano de prioridades, a matriz e o handoff são a fonte de verdade. A campanha futura está adormecida. Não reabra estudos gerais ou labs.
 - Leia a última seção do handoff e o trecho da matriz relativo ao lote. Não carregue logs, imagens, cenas completas ou históricos antigos se um trecho, diff ou resumo já responde à pergunta.
 
-## Delegação leve
-Consulte `docs/agentes/pesquisa/RECEITAS_MODELOS_LEVES.md`; use GPT-5.6 Luna / low se disponível, máximo dois trabalhadores com escopos de arquivos disjuntos, QA e pesquisa por marco. Se não houver suporte, siga receitas serialmente no mesmo Codex. Checkpoints compactos ao iniciar, em marcos, bloqueio/conclusão e após ~5 min ativos no próximo ponto seguro; não chamar agente só por relógio. Confirme modelo real, não invente custo/status.
+## Delegação supervisionada
+Leia `dead-case-supervised-delivery` e `docs/agentes/pesquisa/ORQUESTRACAO_SUPERVISIONADA.md`. **HOLD até preflight observável e liberação externa**. Supervisor GPT-6.2 Sol/medium, trabalhadores GPT-5.6 Luna/low, máximo dois com arquivos disjuntos. Sem fallback serial no supervisor. Use `dead-case-debug-verify` na reprodução/correção e `dead-case-review-gate` no fechamento. Checkpoints de ~5 min ativos no próximo limite seguro; não chamar agente só por relógio.
 
 ## Sequência
 P0 estabilidade e P7 QA/otimização contínuos. Conforme decisão humana de 29/12, P4 gameplay e P1 funcional (controle, animações, IA e interações) imediatamente após os bloqueios P0. Depois P3/P4 loop e investigações A–G com consequência, seguida das demais frentes elegíveis P1 visual, P2 mapa/arquitetura/interiores, P5 objetos/atmosfera e P6 menu/HUD/UX, sem cancelar itens. Siga a ordem mais recente no contrato e no plano; arte não deve desviar o lote de gameplay. Não marque um item concluído apenas porque um teste passou. Se um bloqueio de arte ou hardware exigir revisão humana, registre e prossiga nas tarefas independentes. Preserve todos os itens na matriz.
@@ -33,4 +33,4 @@ Antes do lote, abra `dead_caseConcepts/README.md` e os recortes por agente perti
 - Evite narrar comandos, reimprimir arquivos, repetir prompts, relatórios extensos e delegação para tarefa trivial. Prefira comandos agrupados com saídas limitadas e logs preservados em arquivos.
 - Não sacrifique testes, arte ou requisitos para economizar tokens; evite apenas duplicação. Não invente métricas de tokens ou de quota.
 - Relatório ao fechar lote: até 120 palavras, exceto se humano solicitar detalhamento. Inclua HEAD, PIDs, mudanças, resultado dos testes, evidências e pendências. Use links em vez de colar logs.
-- Antes de um bloqueio real ou interrupção, mantenha checkpoint consistente e um handoff curto: SHA, concluído, pendente, próximo gesto técnico, teste necessário. Se quota bloquear, respeite a janela indicada e retome a mesma tarefa; não abra tarefas substitutas.
+- Antes de um bloqueio real ou interrupção, mantenha checkpoint consistente e um handoff curto: SHA, concluído, pendente, próximo gesto técnico, teste necessário. Se quota bloquear, respeite a janela indicada e mantenha HOLD até nova confirmação de quota e liberação do monitor; não abra tarefas substitutas.

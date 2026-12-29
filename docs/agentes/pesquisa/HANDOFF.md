@@ -3,7 +3,7 @@
 - **Papel:** consultor permanente de pesquisa game dev, evidência, decisão e controle de aceite; não faz implementação concorrente.
 - **Status:** ativo, disponível para consulta sob demanda.
 - **Atualizado em:** 2026-12-29, Fortaleza.
-- **Harness:** portátil; perfil nativo Codex em [`.codex/agents/dead-case-research.toml`](../../../.codex/agents/dead-case-research.toml), sem modelo fixo.
+- **Harness:** portátil; perfil nativo Codex em [`.codex/agents/dead-case-research.toml`](../../../.codex/agents/dead-case-research.toml), GPT-5.6 Luna/low, verificar runtime.
 - **Leitura obrigatória:** [AGENTS.md](../../../AGENTS.md), [Bíblia](../../BIBLIA_REFERENCIAS.md) e [prancha](../../referencias/biblia-de-referencias-preview.jpg), [P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md).
 
 ## Contrato obrigatório de aceite — 29/12
@@ -62,3 +62,7 @@ Ler [catálogo V2](../../em-desenvolvimento/2026-12-29-catalogo-assets-laborator
 ## 15h47 — delegação econômica
 
 [Receitas de modelos leves](RECEITAS_MODELOS_LEVES.md) obrigatórias na próxima retomada: P0-FIS e P0-EST em escopos disjuntos, QA na integração, ANIM e IA com dependências, LOOP e posteriormente ARTE e UX. Perfis preferenciais GPT-5.6 Luna low, até dois ativos; consultor pesquisa pontual. Checkpoints internos em marcos e aproximadamente 5 min ativos no ponto seguro. Monitor externo limitado a 30 min. Não consumir cota antes de 19h01 nem criar novos chats de produção. Runtime ainda não iniciado.
+
+## 16h54 — supervisão econômica e trava de liberação
+
+[Plano de orquestração](ORQUESTRACAO_SUPERVISIONADA.md), [receitas](RECEITAS_MODELOS_LEVES.md) e [status](STATUS_TRABALHADORES.md). Supervisor 6.2 Sol/medium + até 2 trabalhadores 5.6 Luna/low. Configuração e três skills baseadas nos padrões oficiais e Superpowers. Produção PAUSADA: somente preflight de leitura após quota, evidência de runtime e liberação externa antes de código. Sem fallback serial que desrespeite a hierarquia. Não confundir configuração estática com agente em execução. Nenhum jogo, asset ou campanha nova alterados.

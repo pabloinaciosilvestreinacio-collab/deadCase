@@ -49,3 +49,8 @@
 - Origem: upload humano 794974ed971676ffa2c32327dc64b769b798fad9. Bíblia consultada (iconografia/UI, mood cores, geometria, ambiência e época 2003). Revisadas visualmente as 32 imagens; 30 DEAD CASE aptas a referência, 2 CONVERGE excluídas; MP4 CONVERGE identificado pelo nome, não reproduzido.
 - [Índice geral](../../../dead_caseConcepts/README.md) e oito recortes por agente, vínculos aos handoffs e regras/skills de pesquisa/produção; .gdignore evita importação. Todos os binários originais preservados.
 - Resultado: briefing e aceite rastreável por DC-C IDs; critérios de conflito e prova. Sem jogo ou arte implementada, teste runtime ou aprovação de variante nesta entrega; seguir prioridades vigentes.
+
+## 2026-12-29 16h54 — equipe supervisionada
+
+- Pedido: parar produção até foco em subagentes de baixo processamento supervisionados por um modelo superior. Catálogo da conta confirmou 6.2 Sol/medium e 5.6 Luna/low; leitura da Bíblia textual, prioridades e contrato preservados. Configuração pronta, não execução. Fonte oficial OpenAI Subagents, Skills e Superpowers documentada no [plano](ORQUESTRACAO_SUPERVISIONADA.md).
+- Perfis existentes preservados, bloqueio pré-liberação explícito e revisão de marco; skills locais enxutas com fontes. Monitor deve obter prova efetiva do runtime antes de liberar, sem desviar do plano. Nenhuma mudança no jogo.
