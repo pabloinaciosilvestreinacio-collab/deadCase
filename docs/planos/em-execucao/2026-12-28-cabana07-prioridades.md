@@ -42,6 +42,10 @@ Melhorar substancialmente menus, iconografia e HUD (hoje visualmente pobres), co
 5. Ciclo obrigatório: **implementar → testar → comparar com a referência → corrigir → registrar → avançar**. Atualize matriz, testes, handoff, histórico e status sem apagar evidências antigas. Cada decisão contém prioridade/ID, evidência, lacuna, ação selecionada, alternativa rejeitada quando relevante, critério testável e resultado real (com SHA). Diferencie proposta, parcial, teste automatizado, revisão visual e aprovação final.
 6. Não declare fase finalizada por entregar um plano, abrir o editor, passar parser ou executar testes parciais. Nenhum modelo ou cenário provisório no percurso principal conta como concluído. Registre impedimentos reais, preserve checkpoints, retome quando resolvidos e mantenha a coordenação informada.
 
+## Direção de produção atualizada pelo humano — 29/12, 11h44
+
+A próxima retomada prioriza **jogabilidade, mecânicas e animações** (P4 e parte funcional de P1), com P0 e P7 contínuos. Movimento TPS, agachar, mira/strafe, esquiva, furtividade, distração, IA/percepção, feedback, interações, coleta, recarga e transições/reação/dano/morte em gameplay. Reutilize os modelos, rigs e assets já disponíveis; priorize a sensação de jogar e a integração das animações, sem recomeçar o controlador ou quebrar saves, rotas e investigações. Use as skills de produção enxuta e pesquisa focada, testes direcionados e regressão ao fechar o lote. **Adiar provisoriamente remodelagem 3D de personagens, pistola visual, props, mapa e interiores**; a lista oficial não foi cancelada, mas a arte não é o primeiro objetivo nesta retomada. A campanha futura permanece adormecida. Não avançar uma remodelagem estética apenas para fechar uma tarefa antiga enquanto o humano prioriza gameplay.
+
 ## Resultado (preencher apenas após concluir)
 
 - **Data:** pendente.
