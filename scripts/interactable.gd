@@ -146,6 +146,25 @@ func _clinic_details(enamel: Material) -> void:
         _add_box(_drawer,"Linha",Vector3(.254,-.115,-.38+.035*line),Vector3(.18,.002,.005),steel)
 
 
+func restore_drawer(empty: bool) -> void:
+    _opened = true
+    _drawer.position.z = .62
+    visual.visible = not empty
+    _label.text = _short_label()
+    if empty:
+        _leave_empty_drawer()
+        queue_free()
+
+
+func _leave_empty_drawer() -> void:
+    GameState.collected_drawers[str(name)] = true
+    visual.visible = false
+    _drawer.reparent(get_parent())
+    if has_node("ArmarioClinico"):
+        $ArmarioClinico.reparent(get_parent())
+    visual.queue_free()
+
+
 func _open_drawer(player: Node) -> void:
     if _opening:
         return
@@ -333,11 +352,7 @@ func interact(_player: Node = null) -> void:
                 return
             if GameState.add_item(item_id, display_name, item_kind, quantity):
                 if _drawer:
-                    visual.visible = false
-                    _drawer.reparent(get_parent())
-                    if has_node("ArmarioClinico"):
-                        $ArmarioClinico.reparent(get_parent())
-                    visual.queue_free()
+                    _leave_empty_drawer()
                 _collected = true
                 queue_free()
         "document":

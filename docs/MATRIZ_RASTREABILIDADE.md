@@ -138,3 +138,6 @@ tests/custo_entrada.gd -- sombras com o cenário completo a 960×540, llvmpipe. 
 
 ### Menu após 3160f64
 [Abertura](evidencias/percurso/abertura.png), [configurações](evidencias/percurso/ajustes.png) e [créditos](evidencias/percurso/creditos.png). tests/janela.gd renderiza o lago de Main por uma janela própria em 1280×720. tests/menu.gd verifica limites da janela, créditos, Esc, início por Enter e configurações na pausa em headless e GL. Idioma, remapeamento, áudio e acessibilidade ampliada pendentes.
+
+### Retomada após 25f6202
+[Continuar](evidencias/percurso/continuar.png) aparece com checkpoint v1 válido. [Pausa](evidencias/percurso/pausa.png) permite salvar no chão, retomar e confirmar retorno ao menu. Arquivo temporário conferido antes de substituir o slot. Testes menu e checkpoint passaram headless e GL, incluindo gravação e leitura em processos distintos, recusa de arquivo truncado, gavetas aberta e vazia, uso de fusível, porta, remoção de inimigo morto, inventário, caso C, posição e retorno depois de morrer. Não se persistem quadros de animação, busca transitória da IA ou cadáveres. Chaves de objetos na cena usam nomes únicos, que devem permanecer estáveis. O salvamento é manual.

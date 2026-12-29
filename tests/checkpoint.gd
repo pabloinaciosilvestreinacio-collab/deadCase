@@ -1,0 +1,86 @@
+extends SceneTree
+
+
+func _initialize():
+	call_deferred("run")
+
+func ticks(n):
+	for i in n:
+		await physics_frame
+
+func run():
+	if not OS.get_user_data_dir().begins_with("/tmp/deadcase-qa/"):
+		push_error("Use XDG_DATA_HOME=/tmp/deadcase-qa")
+		quit(1)
+		return
+	var scene = load("res://scenes/Main.tscn").instantiate()
+	root.add_child(scene)
+	current_scene = scene
+	var ui = scene.get_node("GameUI")
+	var state = root.get_node("GameState")
+	var world = scene.get_node("Cabana07")
+	var player = scene.get_node("Player")
+	var args = OS.get_cmdline_user_args()
+	var bad := "user://truncado.test"
+	var damaged = FileAccess.open(bad, FileAccess.WRITE)
+	damaged.store_32(201)
+	damaged.store_string("incompleto")
+	damaged.close()
+	if not ui.Checkpoint.read_slot(bad).is_empty():
+		quit(1)
+		return
+	if args.has("gravar"):
+		ui._begin_mission()
+		await ticks(8)
+		world.get_node("Door_Reception").interact(player)
+		world.get_node("FusePickup").interact(player)
+		world.get_node("BandagePickup").interact(player)
+		await ticks(40)
+		world.get_node("FusePickup").interact(player)
+		state.activate_generator()
+		state.choose_dialogue("aux_main")
+		state.add_item("medkit","Kit","medical")
+		for id in ["03","02"]:
+			var item = world.get_node("Document_D"+id)
+			state.add_document(item.document_id,item.document_title,item.document_content)
+		state.review_case("C")
+		state.choose_dialogue("fever")
+		world.get_node("Infected_Trail").take_damage(500)
+		player.health = 62
+		player.position.x = .75
+		await ticks(3)
+		ui._show_pause()
+		ui.pause_panel.find_child("Salvar",true,false).pressed.emit()
+		var ok = not ui.Checkpoint.read_slot().is_empty()
+		print("Gravação ",ok)
+		quit(0 if ok else 1)
+		return
+	await process_frame
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://docs/evidencias/percurso/continuar.png")
+	var button = ui.start_options.get_child(0)
+	if not button.visible:
+		quit(1)
+		return
+	button.pressed.emit()
+	await ticks(12)
+	ui = current_scene.get_node("GameUI")
+	world = current_scene.get_node("Cabana07")
+	player = current_scene.get_node("Player")
+	var ok = ui.mission_started and not paused and state.generator_restored and state.conclusions.has("C")
+	ok = ok and state.documents.size()==2 and state.has_item("medkit") and not state.has_item("fuse")
+	ok = ok and world.get_node("Door_Reception").is_open and not world.has_node("Infected_Trail")
+	ok = ok and not world.has_node("FusePickup") and world.get_node("BandagePickup")._opened
+	ok = ok and player.health == 62 and abs(player.position.x-.75)<.05
+	print("Retomada ",ok," posição ",player.position," energia ",state.generator_restored," casos ",state.conclusions)
+	world.get_node("BandagePickup").interact(player)
+	await ticks(3)
+	ok = ok and state.get_item_quantity("bandage")==1 and not world.has_node("BandagePickup")
+	player.take_damage(200)
+	await ticks(8)
+	ui.death_panel.find_child("Retomar",true,false).pressed.emit()
+	await ticks(12)
+	ok = ok and current_scene.get_node("Player").health == 62 and not state.has_item("bandage")
+	print("Retorno após morte ",ok)
+	quit(0 if ok else 1)

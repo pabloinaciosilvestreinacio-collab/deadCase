@@ -30,3 +30,8 @@ Recolha D-01 e D-04 em qualquer ordem. Abra o diário e selecione “Cruzar hós
 
 ### Armário clínico
 Na face norte do armário à direita da enfermaria, confira a indicação de fichas com E. Reúna D-02 e D-03. Confira as etiquetas, tente uma associação incorreta e depois confirme a observação comum aos registros de V-07. Reabra com E, retire a atadura e veja se o aviso desaparece. Repita com inventário cheio e depois de usar o diário para sustentar a conclusão.
+
+### Retomar operação
+Use Esc no chão, salve e confirme a mensagem. Volte ao menu, confira Cancelar e depois confirme a saída sem salvar. Use Continuar, confira posição e recursos, colete uma gaveta e retome após morrer. O slot anterior deve permanecer disponível até nova gravação manual.
+
+Para a automação, defina XDG_DATA_HOME=/tmp/deadcase-qa em um ambiente de QA isolado. Rode godot --headless --fixed-fps 30 --script tests/checkpoint.gd -- gravar e repita sem os argumentos finais de gravação. A primeira etapa substitui o slot do diretório de QA.

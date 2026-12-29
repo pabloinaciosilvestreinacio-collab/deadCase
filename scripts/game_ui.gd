@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+const Checkpoint = preload("res://scripts/checkpoint.gd")
+var restore_buttons: Array[Button] = []
+
 const ALL_DOCS := [
 	{"id": "D-01", "title": "Registro de Hóspedes"},
 	{"id": "D-02", "title": "Ficha do Voluntário 07"},
@@ -73,6 +76,7 @@ var dialogue_panel: PanelContainer
 var dialogue_title_label: Label
 var dialogue_body_label: Label
 var dialogue_buttons: VBoxContainer
+var confirm_panel: PanelContainer
 var pause_panel: PanelContainer
 var end_panel: PanelContainer
 var start_panel: PanelContainer
@@ -110,6 +114,8 @@ func _ready() -> void:
 	_on_journal_changed(GameState.documents)
 	_on_objective_changed(GameState.objective_text)
 	_show_start_screen()
+	if not GameState.pending_checkpoint.is_empty():
+		call_deferred("_restore_mission")
 
 var full_hud := false
 var objective_time := 8.0
@@ -158,6 +164,10 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 		if key_event.keycode == KEY_ESCAPE:
+			if current_modal == confirm_panel:
+				_show_pause()
+				get_viewport().set_input_as_handled()
+				return
 			if current_modal == start_panel:
 				_start_page(0)
 				get_viewport().set_input_as_handled()
@@ -551,7 +561,7 @@ func _build_ui() -> void:
 	dlg_box.add_child(dialogue_buttons)
 
 	# --- PAUSA ---
-	pause_panel = _make_center_panel(Vector2(480, 458))
+	pause_panel = _make_center_panel(Vector2(480, 586))
 	root_control.add_child(pause_panel)
 	var p_box := VBoxContainer.new()
 	p_box.add_theme_constant_override("separation", 12)
@@ -598,10 +608,31 @@ func _build_ui() -> void:
 	shared_settings.add_child(shadows)
 	var restart_p_btn := _styled_button("REINICIAR FASE", 300)
 	restart_p_btn.pressed.connect(_restart_game)
+	var save_btn := _styled_button("SALVAR CHECKPOINT", 300)
+	save_btn.name = "Salvar"
+	save_btn.pressed.connect(_save_mission)
+	p_box.add_child(save_btn)
+	_restore_button(p_box, "RETOMAR ÚLTIMO CHECKPOINT")
 	p_box.add_child(restart_p_btn)
-	var quit_btn := _styled_button("SAIR DO JOGO", 300)
-	quit_btn.pressed.connect(func(): get_tree().quit())
-	p_box.add_child(quit_btn)
+	var back_btn := _styled_button("VOLTAR AO MENU", 300)
+	back_btn.name = "VoltarMenu"
+	back_btn.pressed.connect(func(): _show_modal(confirm_panel))
+	p_box.add_child(back_btn)
+	confirm_panel = _make_center_panel(Vector2(470, 238))
+	root_control.add_child(confirm_panel)
+	var confirm := VBoxContainer.new()
+	confirm.add_theme_constant_override("separation", 14)
+	confirm_panel.add_child(confirm)
+	confirm.add_child(_label("Voltar ao menu inicial?", 22, Color("e2b77c")))
+	confirm.add_child(_label("Você perderá o progresso desde o último checkpoint.", 15))
+	var stay := _styled_button("CANCELAR", 320)
+	stay.name = "Cancelar"
+	stay.pressed.connect(_show_pause)
+	confirm.add_child(stay)
+	var leave := _styled_button("VOLTAR SEM SALVAR", 320)
+	leave.name = "Confirmar"
+	leave.pressed.connect(_restart_game)
+	confirm.add_child(leave)
 
 	# --- FIM / EXTRAÇÃO ---
 	end_panel = _make_center_panel(Vector2(620, 320))
@@ -633,13 +664,13 @@ func _build_ui() -> void:
 	start_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	start_view.texture = preload("res://assets/interface/janela.jpg")
 	root_control.add_child(start_view)
-	start_panel = _make_center_panel(Vector2(484, 548), Color(.021,.034,.04,.91),Color(.45,.38,.27,.46))
+	start_panel = _make_center_panel(Vector2(484, 620), Color(.021,.034,.04,.91),Color(.45,.38,.27,.46))
 	root_control.add_child(start_panel)
 	start_panel.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	start_panel.offset_left = 58
-	start_panel.offset_top = -274
+	start_panel.offset_top = -310
 	start_panel.offset_right = 542
-	start_panel.offset_bottom = 274
+	start_panel.offset_bottom = 310
 	var s_box := VBoxContainer.new()
 	s_box.add_theme_constant_override("separation", 11)
 	start_panel.add_child(s_box)
@@ -654,6 +685,7 @@ func _build_ui() -> void:
 	start_options = VBoxContainer.new()
 	start_options.add_theme_constant_override("separation", 8)
 	s_box.add_child(start_options)
+	_restore_button(start_options, "CONTINUAR")
 	for caption in ["NOVA OPERAÇÃO", "CONFIGURAÇÕES", "CRÉDITOS", "SAIR"]:
 		var action := _styled_button(caption, 320)
 		action.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -670,7 +702,7 @@ func _build_ui() -> void:
 	s_box.add_child(menu_back)
 	_start_page(0)
 	# --- MORTE ---
-	death_panel = _make_center_panel(Vector2(480, 270), Color(0.05, 0.02, 0.02, 0.96), Color(0.72, 0.16, 0.14, 1.0))
+	death_panel = _make_center_panel(Vector2(480, 336), Color(0.05, 0.02, 0.02, 0.96), Color(0.72, 0.16, 0.14, 1.0))
 	root_control.add_child(death_panel)
 	var dm_box := VBoxContainer.new()
 	dm_box.add_theme_constant_override("separation", 14)
@@ -681,6 +713,7 @@ func _build_ui() -> void:
 	dm_box.add_child(_divider())
 	var death_retry := _styled_button("REINICIAR OPERAÇÃO", 300)
 	death_retry.pressed.connect(_restart_game)
+	_restore_button(dm_box, "RETOMAR ÚLTIMO CHECKPOINT")
 	dm_box.add_child(death_retry)
 	var death_quit := _styled_button("SAIR", 300)
 	death_quit.pressed.connect(func(): get_tree().quit())
@@ -783,7 +816,7 @@ func _show_modal(panel: Control) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _close_modal(restore_mouse: bool = true) -> void:
-	for panel in [inventory_panel, journal_panel, document_panel, dialogue_panel, pause_panel, end_panel, start_panel, death_panel]:
+	for panel in [inventory_panel, journal_panel, document_panel, dialogue_panel, pause_panel, confirm_panel, end_panel, start_panel, death_panel]:
 		if panel != null:
 			panel.hide()
 	current_modal = null
@@ -795,6 +828,43 @@ func _close_modal(restore_mouse: bool = true) -> void:
 	get_tree().paused = false
 	if restore_mouse and not GameState.mission_complete:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _restore_button(parent: Container, caption: String) -> void:
+	var button := _styled_button(caption, 300)
+	button.name = "Retomar"
+	button.visible = not Checkpoint.read_slot().is_empty()
+	button.pressed.connect(_load_mission)
+	parent.add_child(button)
+	restore_buttons.append(button)
+
+
+func _save_mission() -> void:
+	if Checkpoint.save_slot(get_parent()):
+		for button in restore_buttons:
+			button.show()
+		GameState.notify("Checkpoint salvo.")
+	else:
+		GameState.notify("Não foi possível salvar. Verifique se está no chão e tente de novo.")
+
+
+func _load_mission() -> void:
+	var data := Checkpoint.read_slot()
+	if data.is_empty():
+		GameState.notify("Checkpoint indisponível ou incompatível.")
+		return
+	GameState.reset_for_new_run()
+	GameState.pending_checkpoint = data
+	get_tree().reload_current_scene()
+
+
+func _restore_mission() -> void:
+	var data := GameState.pending_checkpoint
+	GameState.pending_checkpoint = {}
+	_begin_mission()
+	Checkpoint.restore(get_parent(),data)
+	sector_banner.hide()
+	GameState.notify("Checkpoint retomado.")
+
 
 func _start_page(page: int) -> void:
 	start_options.visible = page == 0
@@ -810,7 +880,7 @@ func _start_page(page: int) -> void:
 			start_body.text = "INTERFACE E VÍDEO\n\nCom os indicadores ocultos, pressione J para consultar o objetivo e o mapa. As sombras econômicas reduzem o alcance da luz direcional projetada no terreno."
 		2:
 			start_body.text = "CRÉDITOS\n\nDead Case  •  Operação Cabana 07\nProdução em Godot 4.8\n\nPersonagens e movimentos\nMakeHuman Community e Quaternius\n\nAmbiente e materiais\nPoly Haven\n\nFontes e licenças completas no arquivo docs/ASSET_CREDITS.md."
-	var focus: Control = start_options.get_child(0) if page == 0 else menu_back
+	var focus: Control = start_options.get_child(0 if start_options.get_child(0).visible else 1) if page == 0 else menu_back
 	focus.call_deferred("grab_focus")
 
 
@@ -822,6 +892,7 @@ func _show_start_screen() -> void:
 func _begin_mission() -> void:
 	mission_started = true
 	start_view.hide()
+	start_view.texture = null
 	_close_modal()
 	_set_hud_visible(true)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

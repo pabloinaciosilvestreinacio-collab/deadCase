@@ -14,6 +14,8 @@ signal trust_changed(actor_id: String, value: int)
 
 const INVENTORY_CAPACITY: int = 8
 
+var pending_checkpoint := {}
+var collected_drawers := {}
 var inventory: Array[Dictionary] = []
 var documents: Array[Dictionary] = []
 var visited_sectors: Dictionary = {}
@@ -376,6 +378,8 @@ func finish_mission() -> void:
 
 
 func reset_for_new_run() -> void:
+	pending_checkpoint = {}
+	collected_drawers.clear()
 	radio_step = 0
 	rescue_called = false
 	conclusions.clear()
