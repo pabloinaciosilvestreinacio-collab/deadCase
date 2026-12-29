@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Executar na raiz. Uso GODOT=/caminho/godot bash tests/rotas.sh
 set -euo pipefail
-out=$(mktemp -d)
+mkdir -p /tmp/deadcase-qa
+out=$(mktemp -d /tmp/deadcase-qa/rotas.XXXXXXXX)
 export XDG_DATA_HOME="$out/user"
 echo "Logs em $out"
 run() {
     local label="$1" script="$2"
     shift 2
     local log="$out/$label.txt"
-    "${GODOT:-godot}" --headless --fixed-fps 30 --script "tests/$script.gd" -- "$@" >"$log" 2>&1
-    if grep -E 'ERROR:|SCRIPT ERROR|FALHA|Parse Error' "$log"; then
+    timeout 90 "${GODOT:-godot}" --headless --fixed-fps 30 --script "tests/$script.gd" -- "$@" >"$log" 2>&1
+    if grep -E 'ERROR:|SCRIPT ERROR|FALHA|Parse Error|ObjectDB instances were leaked' "$log"; then
         exit 1
     fi
     if [[ "$script" == percurso ]]; then
@@ -26,3 +27,8 @@ run continuar checkpoint
 run energia energia
 run radio radio
 run integracao integracao_cabana
+run interiores interiores
+run gavetas gavetas
+run armario armario
+run registros registros
+run dossie dossie

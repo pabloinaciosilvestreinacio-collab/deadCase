@@ -1,0 +1,4 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Retomada true posição (0.75, 0.0, 29.0) energia true casos { "A": ["D-01", "P-01"], "F": ["D-06", "D-04"], "G": ["D-02", "D-05", "D-01"], "C": ["D-03", "D-02"] }
+Retorno após morte true

@@ -1,0 +1,34 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Pistol selecionada true
+Pistol aberta true
+Pistol animação true
+Pistol curso true
+inventário cheio preserva objeto true
+Pós true alvo false gaveta (18.2, 0.88, 0.3)
+Pistol coletada uma vez true
+Medkit selecionada true
+Medkit aberta true
+Medkit animação true
+Medkit curso true
+Pós true alvo false gaveta (16.16, 0.88, 0.3)
+Medkit coletada uma vez true
+Bandage selecionada true
+Bandage aberta true
+Bandage animação true
+Bandage curso true
+Pós true alvo false gaveta (17.18, 0.88, 0.3)
+Bandage coletada uma vez true
+Ammo selecionada true
+Ammo aberta true
+Ammo animação true
+Ammo curso true
+Pós true alvo false gaveta (19.22, 0.88, 0.3)
+Ammo coletada uma vez true
+Fuse selecionada true
+Fuse aberta true
+Fuse animação true
+Fuse curso true
+Pós true alvo false gaveta (20.24, 0.88, 0.3)
+Fuse coletada uma vez true
+Falhas 0

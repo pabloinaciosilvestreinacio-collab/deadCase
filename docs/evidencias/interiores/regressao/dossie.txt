@@ -1,0 +1,3 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+C e D { "C": ["D-03", "D-02"], "D": ["D-06", "D-05", "D-03"] } ordem true

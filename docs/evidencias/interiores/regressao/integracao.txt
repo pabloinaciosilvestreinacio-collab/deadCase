@@ -1,0 +1,37 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+QA OK início desbloqueia a cena
+QA OK movimento TPS
+QA OK agachamento
+QA OK câmera e deslocamento lateral em mira
+QA OK infectado registra posição do ruído
+QA OK rádio atrai investigação
+QA OK seleção da porta da recepção
+QA OK passagem física pela porta aberta
+QA OK porta 07 bloqueia acesso externo sem chave
+QA OK Service07 abre
+QA OK Service07 fecha
+QA OK Door_Reception abre
+QA OK Door_Reception fecha
+QA OK Door_Cabana07 abre
+QA OK Door_Cabana07 fecha
+QA OK Door_Storage abre
+QA OK Door_Storage fecha
+QA OK Door_Infirmary abre
+QA OK Door_Infirmary fecha
+QA OK conversa abre modal
+QA OK conversa atualiza objetivo
+QA OK seis documentos no diário
+QA OK resgate consome recurso
+QA OK decisão do sobrevivente permanece após nova interação
+QA OK gerador sem fusível recusa ativação
+QA OK painel instala fusível
+QA OK ordem incorreta mantém gerador desligado
+QA OK ordem correta restaura gerador
+QA OK extração conclui após gerador
+QA OK reinício limpa progresso
+QA OK inventário abre
+QA OK diário abre
+QA OK ação virtual altera vida do alvo
+QA OK alvo virtual encerra estado ativo
+QA RESULTADO 34 verificações, 0 falhas []

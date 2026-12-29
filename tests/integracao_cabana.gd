@@ -149,5 +149,9 @@ func _run() -> void:
 		player.set("shot_cooldown", 0.0)
 		player.call("_fire")
 	check(bool(target.get("dead")), "alvo virtual encerra estado ativo")
+	# O relógio de áudio segue tempo real mesmo com --fixed-fps.
+	radio.get("_radio_audio").stop()
+	OS.delay_msec(150)
+	await ticks(8)
 	print("QA RESULTADO ", checks, " verificações, ", failures.size(), " falhas ", failures)
 	quit(0 if failures.is_empty() else 1)

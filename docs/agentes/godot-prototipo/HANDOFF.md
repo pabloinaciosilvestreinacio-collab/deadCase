@@ -50,3 +50,5 @@ Na frente cloud-qualidade-visual, P0/P3 passou quatro combinações de percurso 
 - Após ba86262 e 44d7515, piloto UAL com quatro movimentos, clareira arborizada e comportamento de olhar e marcha revisados. Quatro percursos passaram. Priorizar contato horizontal da passada e equipamento do piloto, comparação de NPCs e infectados, bancada do gerador. Sem troca de elenco.
 
 - Posto de rádio remodelado e testado. Manter sinal ligado diretamente a set_visible do visor, evitando referência inválida ao recriar Main. Evidências e medição em docs/evidencias/servico/posto.txt.
+
+- Cloud após 2b27562. Piloto jogável em tests/patrulha_jogavel.gd, isolado por linha de comando, apoio ainda desliza. Mãos e transições incompletas. Caderno opcional P-02 no armário 07, persistência validada. Provas e logs em docs/evidencias/interiores. Repetir tests/rotas.sh ao alterar gameplay. Próximos focos em passada horizontal, equipamento, rig alternativo por classe e vestígios físicos da trilha norte. Campanha adormecida.
