@@ -26,3 +26,7 @@
 
 - Consultadas Bíblia textual/preview (mood, ambientação, geometria e época), AGENTS, P0–P7, mapa de pistas, V4 e game_state.gd/dossie.gd/checkpoint.gd em c920302. Fontes de equipes e documentação primária listadas no [manual de produção narrativa](../../em-desenvolvimento/2026-12-28-pipeline-narrativo-estudio.md).
 - Resultado: roteiro em 9 etapas, ficha aplicada à recepção e ao rádio, exemplos de linhas e estados, shot list e matriz QA; nenhuma implantação, novo asset, gravação ou alteração de cânone. A produção retoma o A/B e prioridades atuais, aplicando o método quando relevante.
+
+## 2026-12-28 — Acervo narrativo adormecido (23h25)
+
+- Pablo adiou a campanha expandida e o processo narrativo de estúdio. Preservados V2, V3, V4 e manual com status explícito e regra no AGENTS, base, memória e handoff. Bíblia textual e preview consultados (ambiência, época, geometria e UI); P0–P7 preservados. Nenhuma alteração de jogo, cânone ou prioridade ativa. Reativar somente por pedido humano.

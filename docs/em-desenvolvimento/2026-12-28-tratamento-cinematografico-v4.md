@@ -2,6 +2,8 @@
 ## A NOITE SEM NOMES
 ### Tratamento cinematográfico V4 • Campanha e direção narrativa
 
+> **ADORMECIDO — decisão de Pablo, 28/12/2026, 23h25 (Fortaleza).** Preservar integralmente este material para uma etapa futura, sem ampliar, produzir, gravar ou implementar suas propostas, nem exigir sua leitura na produção atual. Reativação somente por pedido explícito do humano; mudanças de cânone dependem da revisão da autora original e do coautor. A Operação Cabana 07 e P0–P7 continuam ativos com o cânone confirmado, seus casos/puzzles, arte, mecânicas e UX.
+
 **História original:** autora do projeto (crédito nominal a preencher). **Coautor:** Pablo Inácio.  
 **Status:** rascunho de sala de roteiro para revisão dos dois autores. As cenas e novas revelações são propostas, não cânone aprovado; não alteram a Cabana 07 existente.  
 **Gênero:** thriller investigativo, survival horror TPS semiaberto, drama humano. Canadá, outubro de 2003.  

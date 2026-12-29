@@ -31,3 +31,7 @@
 ## Atualização 22h12 — P6
 
 Nova [pesquisa dedicada de UI, menu e iconografia](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md): ler ao orientar a frente P6 conforme feedback do humano. Auditar o HEAD atual e recomendar integração por lotes (Theme + ícones, fluxo de jogo + preferências, HUD/tutoriais). Sem alteração de código.
+
+## Atualização 23h25 — acervo narrativo adormecido
+
+Pablo adiou campanha V2/V3/V4 e manual de produção narrativa. Preservar versões e fontes; não consultar compulsoriamente, revisar, expandir ou implementar as propostas enquanto adormecidas. Só reativar mediante pedido explícito. Pesquisa game dev para Cabana 07 permanece ativa; P0–P7 e passo A/B mantidos. Não reabrir Studio.

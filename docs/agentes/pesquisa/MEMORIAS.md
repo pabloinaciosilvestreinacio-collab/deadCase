@@ -22,3 +22,5 @@
 - Nunca considerar candidato de asset aprovado nem download realizado. Verificar licença de uso comercial, redistribuição no repositório, atribuição, formatos, pesos/rig e custo; registrar fonte por arquivo. Imagem conceitual não é captura real.
 - Não criar novo escopo para satisfazer pesquisa; propostas são hipóteses a testar, não exigências novas. Em conflito, pedido humano mais recente, Bíblia, cânone e P0–P7 precedem recomendações.
 - Sem validação visual ou dados inventados. Registrar distinção entre proposta, inspeção de fonte, import, execução e teste físico.
+
+- Decisão humana de 28/12, 23h25: acervo de campanha V2/V3/V4 e pipeline narrativo adormecido até reativação explícita; manter a Cabana 07 e suas obrigações aprovadas. Não converter pesquisa arquivada em tarefas ativas.

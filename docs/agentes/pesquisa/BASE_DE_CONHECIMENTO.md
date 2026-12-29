@@ -44,9 +44,13 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 
 [Pesquisa de UI, menu e iconografia](../../em-desenvolvimento/2026-12-28-pesquisa-ui-menu-iconografia.md): auditoria do game_ui.gd, direção Arquivo Pinewood, fluxo Novo/Continuar/Carregar, configurações reais, três famílias de ícones e fontes/licenças, tutorial ambiental e critérios QA. Leitura obrigatória antes de decidir em P6. As sugestões não autorizam ampliar a fase nem atrasar P0–P2.
 
-## Campanha e continuidade narrativa (28/12, 22h34)
+## Acervo narrativo adormecido — campanha e pipeline (28/12, 23h25)
 
-[Proposta de campanha narrativa V2](../../em-desenvolvimento/2026-12-28-campanha-narrativa-v2.md): leitura obrigatória para consultas sobre roteiro completo; cruzamento da história original com D-01–D-06, correção da janela de cinco horas, sete capítulos e três hubs, duração de design 6–7h, casos A–O, estado dos personagens e quatro finais modulares, referências primárias e verificações. Proposta para a autora da história e Pablo Inácio (coautor), **não novo cânone ou expansão autorizada da frente**. A implementação da Cabana 07 permanece no passo atual A/B e P0–P7. A identidade V-07 continua não confirmada, não identificar Sam como V-07.
+**Status: adormecido por decisão do humano.** As quatro referências a seguir são mantidas apenas como acervo futuro. Revoga-se qualquer obrigação anterior de consultá-las agora; não implementar ou aprofundar até pedido explícito. Preservar cânone confirmado e P0–P7; o agente de pesquisa continua ativo para a Cabana 07.
+
+### Campanha e continuidade narrativa (28/12, 22h34)
+
+[Proposta de campanha narrativa V2](../../em-desenvolvimento/2026-12-28-campanha-narrativa-v2.md): referência para consultas futuras após reativação; cruzamento da história original com D-01–D-06, correção da janela de cinco horas, sete capítulos e três hubs, duração de design 6–7h, casos A–O, estado dos personagens e quatro finais modulares, referências primárias e verificações. Proposta para a autora da história e Pablo Inácio (coautor), **não novo cânone ou expansão autorizada da frente**. A implementação da Cabana 07 permanece no passo atual A/B e P0–P7. A identidade V-07 continua não confirmada, não identificar Sam como V-07.
 
 ## Expansão narrativa V3 (28/12, 22h52)
 
@@ -55,9 +59,9 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 
 ## Tratamento cinematográfico V4 (28/12, 23h09)
 
-[DEAD CASE — A Noite Sem Nomes](../../em-desenvolvimento/2026-12-28-tratamento-cinematografico-v4.md): 30 cenas em sete capítulos, diálogos originais, arcos, três reviravoltas plantadas, integração dos casos A–O, estados de finais, fotografia, montagem, som, princípios de direção e onze fontes com links. Meta proposta 8–9h (10–11h com opcionais), não testada. Autoridade da autora original e Pablo coautor. V4 é revisão editorial pendente, preserva V2/V3 e não autoriza mudar cânone ou escopo P0–P7; consultar antes de decisões de campanha, sem reabrir o Studio ou interromper Cabana 07. D-06 00h14 administração, 00h28 chamada anônima, D-04 00h32. Sam não é V-07.
+[DEAD CASE — A Noite Sem Nomes](../../em-desenvolvimento/2026-12-28-tratamento-cinematografico-v4.md): 30 cenas em sete capítulos, diálogos originais, arcos, três reviravoltas plantadas, integração dos casos A–O, estados de finais, fotografia, montagem, som, princípios de direção e onze fontes com links. Meta proposta 8–9h (10–11h com opcionais), não testada. Autoridade da autora original e Pablo coautor. V4 é revisão editorial pendente, preserva V2/V3 e não autoriza mudar cânone ou escopo P0–P7; consultar somente após reativação, sem reabrir o Studio ou interromper Cabana 07. D-06 00h14 administração, 00h28 chamada anônima, D-04 00h32. Sam não é V-07.
 
 
 ## Pipeline narrativo de estúdio (28/12, 23h18)
 
-[Manual de produção narrativa de estúdio](../../em-desenvolvimento/2026-12-28-pipeline-narrativo-estudio.md): fonte de pesquisa sobre Naughty Dog, Remedy, Capcom, Campo Santo, inkle, Telltale, Eidos-Montréal, BioWare e cinema. Nove etapas de sala de roteiro a QA, distinção entre tratamento e roteiro implementável, ficha e shot list da recepção S08, banco de falas PT-BR/EN, caso E e testes. Recomendação: roteiro + gameplay iterados em paralelo, dados leves e ações condicionadas aos fatos, previz antes de gravação/arte final. Aplicar quando pertinente, preservando P0–P7 e contratos existentes; V4 segue proposta não canônica. Não introduzir novo framework, compras, frentes ou mudanças de escopo por causa do estudo.
+[Manual de produção narrativa de estúdio](../../em-desenvolvimento/2026-12-28-pipeline-narrativo-estudio.md): fonte de pesquisa sobre Naughty Dog, Remedy, Capcom, Campo Santo, inkle, Telltale, Eidos-Montréal, BioWare e cinema. Nove etapas de sala de roteiro a QA, distinção entre tratamento e roteiro implementável, ficha e shot list da recepção S08, banco de falas PT-BR/EN, caso E e testes. Recomendação: roteiro + gameplay iterados em paralelo, dados leves e ações condicionadas aos fatos, previz antes de gravação/arte final. Manter adormecido; após reativação, aplicar quando pertinente, preservando P0–P7 e contratos existentes; V4 segue proposta não canônica. Não introduzir novo framework, compras, frentes ou mudanças de escopo por causa do estudo.

@@ -1,6 +1,8 @@
 # DEAD CASE — Manual de produção narrativa de estúdio
 ## Da ideia da autora ao jogo jogável, cinematográfico e testado
 
+> **ADORMECIDO — decisão de Pablo, 28/12/2026, 23h25 (Fortaleza).** Preservar integralmente este material para uma etapa futura, sem ampliar, produzir, gravar ou implementar suas propostas, nem exigir sua leitura na produção atual. Reativação somente por pedido explícito do humano; mudanças de cânone dependem da revisão da autora original e do coautor. A Operação Cabana 07 e P0–P7 continuam ativos com o cânone confirmado, seus casos/puzzles, arte, mecânicas e UX.
+
 **Pesquisa aplicada — 28/12/2026, Fortaleza.** História original: autora do projeto; Pablo Inácio: coautor. Proposta de método, não autorização para expandir a fase. Base: [tratamento V4](2026-12-28-tratamento-cinematografico-v4.md), [campanha V2](2026-12-28-campanha-narrativa-v2.md), [P0–P7](../planos/em-execucao/2026-12-28-cabana07-prioridades.md). Nenhuma implantação ou gravação contratada.
 
 ## 1. O que os estúdios realmente fazem

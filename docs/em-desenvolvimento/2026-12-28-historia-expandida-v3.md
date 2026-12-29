@@ -1,5 +1,7 @@
 # DEAD CASE — O caso que não pode morrer
 
+> **ADORMECIDO — decisão de Pablo, 28/12/2026, 23h25 (Fortaleza).** Preservar integralmente este material para uma etapa futura, sem ampliar, produzir, gravar ou implementar suas propostas, nem exigir sua leitura na produção atual. Reativação somente por pedido explícito do humano; mudanças de cânone dependem da revisão da autora original e do coautor. A Operação Cabana 07 e P0–P7 continuam ativos com o cânone confirmado, seus casos/puzzles, arte, mecânicas e UX.
+
 ## História expandida V3 — proposta para a autora e o coautor
 
 **História original:** autora do projeto. **Coautor:** Pablo Inácio. Nome da autora poderá ser acrescentado pelos responsáveis. **Estado:** proposta de expansão textual, com spoilers; nenhum novo cânone ou ampliação da produção está aprovado. **Base:** [Bíblia V2, pesquisa e matriz de continuidade](2026-12-28-campanha-narrativa-v2.md). A Cabana 07 permanece prioridade; preservar P0–P7 e registros existentes.
