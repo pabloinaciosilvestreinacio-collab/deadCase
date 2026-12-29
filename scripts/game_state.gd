@@ -174,6 +174,17 @@ const Dossier = preload("res://scripts/dossie.gd")
 var conclusions := {}
 var reservation_seen := false
 var trail_seen := false
+var route_step := 0
+const NORTH_ROUTE := ["sign","tracks","clearing"]
+
+func trace_route(mark: String) -> bool:
+	if not trail_seen or not conclusions.has("F") or route_step>=NORTH_ROUTE.size():
+		return false
+	if mark!=NORTH_ROUTE[route_step]:
+		return false
+	route_step+=1
+	return true
+
 const TRACE_TITLE := "P-03 • Marcas no barro"
 const TRACE_TEXT := "Na curva da trilha norte, sulcos de sola seguem para noroeste. Perco o rastro onde o chão endurece. Não consigo datar as marcas nem identificar quem passou.\n\nConferir os horários da central antes de associar o rastro a qualquer ruído."
 var notebook_seen := false
@@ -434,6 +445,7 @@ func reset_for_new_run() -> void:
 	collected_drawers.clear()
 	notebook_seen = false
 	trail_seen = false
+	route_step = 0
 	reservation_seen = false
 	radio_step = 0
 	rescue_called = false

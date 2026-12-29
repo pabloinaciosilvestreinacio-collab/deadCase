@@ -152,6 +152,13 @@ func _draw() -> void:
 	for mark in _field.values():
 		var dot: Vector2 = mark
 		draw_colored_polygon(PackedVector2Array([dot+Vector2.UP*4,dot+Vector2.RIGHT*3,dot+Vector2.DOWN*4,dot+Vector2.LEFT*3]),Color("efbb64"))
+	if GameState.route_step>0:
+		var route := [Vector3(-4.45,0,-20.5),Vector3(-12,0,-21),Vector3(-22,0,-27.5)]
+		for i in GameState.route_step:
+			var pin := _world_to_map(route[i])
+			if i>0:
+				draw_line(_world_to_map(route[i-1]),pin,Color("ecc667"),1.6,true)
+			draw_circle(pin,3,Color("ecc667"))
 	for point in _blocks:
 		draw_circle(point,3,Color("ee7154"))
 	for point in _known_clues:

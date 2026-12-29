@@ -500,12 +500,16 @@ func _build_ui() -> void:
 	timeline_label = _label("", 16, Color("e6dbc5"))
 	var map_center := HBoxContainer.new()
 	map_center.alignment = BoxContainer.ALIGNMENT_CENTER
-	var tourist_map := TextureRect.new()
+	tourist_map = TextureRect.new()
 	tourist_map.texture = preload("res://assets/environment/orientacao/mapa.png")
 	tourist_map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tourist_map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	tourist_map.custom_minimum_size = Vector2(365,297)
 	map_center.add_child(tourist_map)
+	route_panel = VBoxContainer.new()
+	route_panel.custom_minimum_size.x=365
+	map_center.add_child(route_panel)
+	route_panel.hide()
 	journal_map = Control.new()
 	journal_map.set_script(load("res://scripts/minimap.gd"))
 	journal_map.process_mode = Node.PROCESS_MODE_DISABLED
@@ -960,6 +964,8 @@ func _journal_page(index: int) -> void:
 	if index == 1:
 		return
 	if index == 3:
+		tourist_map.show()
+		route_panel.hide()
 		journal_map.call("_discover")
 		journal_map.queue_redraw()
 		return
@@ -987,6 +993,10 @@ func _journal_page(index: int) -> void:
 		row.add_child(title)
 		var status := "Conclusão sustentada" if solved else ("Indício" if ids.size() else "Em aberto")
 		row.add_child(_label(status + "     " + "  ".join(ids), 14, Color("e0bb7c")))
+		if key=="F" and solved and GameState.trail_seen:
+			var route_button := _styled_button("Traçar rota" if GameState.route_step<3 else "Ver rota",112)
+			row.add_child(route_button)
+			route_button.pressed.connect(_route_view)
 		title.pressed.connect(func():
 			if key == "A" and not solved:
 				GameState.open_document(data[0],"Cruze o registro com as etiquetas da gaveta de reservas, à esquerda do balcão.")
@@ -1276,3 +1286,38 @@ func set_player_status(current: int, maximum: int, current_magazine: int, reserv
 
 func show_death() -> void:
 	_show_modal(death_panel)
+
+var tourist_map: TextureRect
+var route_panel: VBoxContainer
+const ROUTE_NOTES := [
+	"Parta do cruzamento sinalizado entre o gerador e a saída. Que marco indica os dois destinos?",
+	"Siga para oeste. Onde o sentido da passagem pode ser observado no chão?",
+	"Os sulcos apontam a noroeste. Qual área aberta fica nesse rumo?",
+	"Rota possível até a clareira. Não sabemos quando as marcas foram feitas ou se têm relação com o ruído das 01h06."
+]
+
+func _route_view(retry := false) -> void:
+	_journal_page(3)
+	tourist_map.hide()
+	route_panel.show()
+	for child in route_panel.get_children():
+		route_panel.remove_child(child)
+		child.queue_free()
+	route_panel.add_child(_label("F    /    TRILHA NORTE",18,Color("efbb64")))
+	var note := _label(("Reveja o sentido no mapa. " if retry else "")+ROUTE_NOTES[GameState.route_step],16,Color("efe6d7"))
+	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	note.custom_minimum_size=Vector2(340,90)
+	route_panel.add_child(note)
+	if GameState.route_step<3:
+		var choices := {"clearing":"Clareira de extração","dock":"Cais","sign":"Placa de madeira","tracks":"Pegadas na curva"}
+		for key in choices:
+			if key in GameState.NORTH_ROUTE.slice(0,GameState.route_step):
+				continue
+			var button := _styled_button(choices[key])
+			route_panel.add_child(button)
+			button.pressed.connect(func(): _route_view(not GameState.trace_route(key)))
+	else:
+		var back := _styled_button("Voltar ao mapa turístico")
+		route_panel.add_child(back)
+		back.pressed.connect(_journal_page.bind(3))
+	route_panel.get_child(2).grab_focus()

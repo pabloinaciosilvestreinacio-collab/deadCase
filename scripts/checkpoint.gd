@@ -4,7 +4,7 @@ const FILE := "user://cabana07-v1.save"
 const FIELDS := ["inventory","documents","visited_sectors","discovered_doors","objective_text",
 	"has_weapon","generator_restored","generator_fuse_installed","employee_spoken","cabin_file_found",
 	"survivor_decided","survivor_rescued","survivor_abandoned","npc_trust","conclusions",
-	"access_verified","radio_verified","radio_step","rescue_called","collected_drawers","reservation_seen","notebook_seen","trail_seen"]
+	"access_verified","radio_verified","radio_step","rescue_called","collected_drawers","reservation_seen","notebook_seen","trail_seen","route_step"]
 const PLAYER := ["position","health","stamina","magazine","rotation","flashlight_on","crouching"]
 
 
@@ -26,6 +26,8 @@ static func read_slot(path := FILE) -> Dictionary:
 			return {}
 	if not data.state.has("notebook_seen"):
 		data.state.notebook_seen = false
+	if not data.state.has("route_step"):
+		data.state.route_step = 0
 	if not data.state.has("trail_seen"):
 		data.state.trail_seen = false
 	if not data.state.has("reservation_seen"):
@@ -74,6 +76,10 @@ static func read_slot(path := FILE) -> Dictionary:
 			sources[id] = true
 		if sources.size() != GameState.Dossier.CASES[key][1].size():
 			return {}
+	if data.state.route_step<0 or data.state.route_step>GameState.NORTH_ROUTE.size():
+		return {}
+	if data.state.route_step>0 and (not data.state.trail_seen or not data.state.conclusions.has("F")):
+		return {}
 	for actor in data.enemies.values():
 		if not actor is Dictionary or not actor.get("position") is Vector3 or not actor.get("health") is int or not actor.get("yaw") is float:
 			return {}

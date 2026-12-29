@@ -58,6 +58,24 @@ func run():
 				return
 			state.review_case(key)
 			state.choose_dialogue("noise" if key == "F" else "unknown")
+		ui._show_journal()
+		ui._journal_page(0)
+		for action in ui.case_list.find_children("*","Button",true,false):
+			if action.text=="Traçar rota":
+				action.pressed.emit()
+				break
+		if not ui.route_panel.is_visible_in_tree():
+			quit(1)
+			return
+		for label in ["Cais","Placa de madeira","Pegadas na curva"]:
+			for button in ui.route_panel.get_children():
+				if button is Button and button.text==label:
+					button.pressed.emit()
+					break
+			if label=="Cais" and state.route_step!=0:
+				quit(1)
+				return
+		ui._close_modal()
 		state.review_case("C")
 		state.choose_dialogue("fever")
 		world.get_node("Infected_Trail").take_damage(500)
@@ -79,6 +97,7 @@ func run():
 			slot.state.erase("reservation_seen")
 			slot.state.erase("notebook_seen")
 			slot.state.erase("trail_seen")
+			slot.state.erase("route_step")
 			damaged = FileAccess.open(bad, FileAccess.WRITE)
 			damaged.store_var(slot)
 			damaged.close()
@@ -105,6 +124,7 @@ func run():
 	ok = ok and world.get_node("Door_Reception").is_open and not world.has_node("Infected_Trail")
 	ui.journal_map._discover()
 	ok = ok and ui.journal_map._field.has_all(["BookingDesk","Notebook07","NorthTrace"])
+	ok = ok and state.route_step==2 and not state.trace_route("dock") and state.trace_route("clearing") and state.route_step==3
 	ok = ok and state.trail_seen and state.notebook_seen and world.get_node("Notebook07")._opened
 	ok = ok and not world.has_node("FusePickup") and world.get_node("BandagePickup")._opened
 	ok = ok and player.health == 62 and abs(player.position.x-.75)<.05

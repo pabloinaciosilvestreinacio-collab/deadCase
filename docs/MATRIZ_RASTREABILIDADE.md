@@ -204,3 +204,6 @@ Rodar godot --script tests/patrulha_jogavel.gd -- elenco para o conjunto e abrir
 
 ### P2/P3/P6 • Marcas de campo
 O mapa desenha a passagem a partir da descoberta da porta Service07 e marca as origens de P-01, P-02 e P-03 por coordenadas dos objetos. A mesa preserva a referência quando a chave sai da gaveta. tests/trilha.gd verifica ausência antes da descoberta e posição após leitura. tests/checkpoint.gd confere os três pontos após carregar. [21 execuções](evidencias/rocketbox/apoio/rotas.txt) com quatro rotas. Reconstrução interativa do trajeto F pendente.
+
+### P3 • Reconstrução F
+[Traçar rota](evidencias/trilha-norte/rota.jpg) aparece em Casos após cruzar D-04 e D-06 e encontrar P-03, em qualquer ordem. A escolha errada conserva o traçado. O teste de checkpoint aciona a interface, salva após a curva, restaura e completa a hipótese até a clareira. Campo route_step opcional nos slots v1 anteriores. Sem bloqueio de extração nem autoria atribuída.
