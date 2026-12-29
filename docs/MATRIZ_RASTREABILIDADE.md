@@ -222,3 +222,6 @@ O modo elenco substitui as instâncias antigas durante a instalação na Main. U
 
 ### P0/P3/P6 • Regressão do lote
 [23 execuções](evidencias/plantao/rotas.txt) com as quatro rotas, os dois desfechos do sobrevivente, 34 verificações de integração, salvamento e retomada de F/G, morte, gavetas, HUD e diário. O teste de plantão em headless verifica a presença dos nós. As imagens são da execução gráfica separada.
+
+### P5 • Exterior Service Pistol
+[Antes acima e Poly Haven abaixo](evidencias/alas/servico.jpg). Main em tests/patrulha.gd com a mesma câmera e perfil. Punho a 0,085 m do pivô e alinhamento 1,0 em ambas. Nova superfície estática compartilhada pela mão e gaveta. Fonte em ASSET_CREDITS. Mantido o controle e o ícone.

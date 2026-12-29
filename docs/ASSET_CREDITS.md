@@ -135,3 +135,6 @@ O modo opcional de elenco usa os derivados Rocketbox e UAL1 creditados no ensaio
 
 ### Plantão e resgate
 Modelagem original Dead Case, Blender 4.3.2. Os objetos de cena acessorio_servico.glb, controle_turno.glb e maca_resgate.glb são gerados por tools/ambiente/plantao.py com pinewood_parts.py. Acessório fictício sem mecanismo interno. A bancada reutiliza a luminária clínica original. Nenhuma fonte externa nova. O tratamento de tecido do bruto usa a base Rocketbox já creditada no ensaio de elenco.
+
+### Service Pistol • Poly Haven
+[Service Pistol](https://polyhaven.com/a/service_pistol) de Mateusz Sadek, [CC0](https://polyhaven.com/license). Arquivos da variante glTF 1k verificados contra os MD5 da [API oficial](https://api.polyhaven.com/files/service_pistol). Blender 4.3.2 e tools/ambiente/servico_visual.py geraram servico_visual.glb, malha de cena estática com exterior A unificado, orientação e pivô adaptados ao jogo, 4.080 triângulos, uma superfície e mapas de 512 px. As imagens extraídas pelo Godot mantêm o sufixo 1k do arquivo de origem. Não há animação interna ou acessórios soltos. A interface conserva o ícone original.

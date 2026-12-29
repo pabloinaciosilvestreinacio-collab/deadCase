@@ -251,7 +251,7 @@ func _build_pickup_model() -> void:
             tag.position = Vector3(.13,.045,.06)
             model.add_child(tag)
         "pistol":
-            var prop := preload("res://assets/environment/acessorio_servico.glb").instantiate() as Node3D
+            var prop := preload("res://assets/environment/servico_visual.glb").instantiate() as Node3D
             prop.position.z = .062
             model.add_child(prop)
         "ammo_9mm":

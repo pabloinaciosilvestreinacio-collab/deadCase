@@ -1,6 +1,6 @@
 [gd_scene load_steps=26 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/environment/acessorio_servico.glb" id="obj_servico"]
+[ext_resource type="PackedScene" path="res://assets/environment/servico_visual.glb" id="obj_servico"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
 
 [ext_resource type="PackedScene" path="res://assets/characters/protagonista/protagonista.glb" id="2_human"]
