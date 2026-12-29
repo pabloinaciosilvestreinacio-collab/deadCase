@@ -225,3 +225,13 @@ O modo elenco substitui as instâncias antigas durante a instalação na Main. U
 
 ### P5 • Exterior Service Pistol
 [Antes acima e Poly Haven abaixo](evidencias/alas/servico.jpg). Main em tests/patrulha.gd com a mesma câmera e perfil. Punho a 0,085 m do pivô e alinhamento 1,0 em ambas. Nova superfície estática compartilhada pela mão e gaveta. Fonte em ASSET_CREDITS. Mantido o controle e o ícone.
+
+### P0 • Estabilidade da rota na primeira onda supervisionada
+
+| Auditoria | Revisão na Main | Estado |
+|---|---|---|
+| D01 | ab5d064. A personagem antes alcançava x=-42,50 andando e saltando pelo cais. Com o contorno, chegou à ponta e parou em x=-36,94. A margem lateral também bloqueou o avanço. [TPS](evidencias/p0-supervisionado/cais-tps.jpg) e [log gráfico](evidencias/p0-supervisionado/fis-grafico.log). | Implementado, sem aceite humano. A leitura do limite lateral segue em revisão visual. |
+| D04 | 117d078. Banner e mapa consultam os mesmos limites XZ. [Onze posições com HUD real](evidencias/p0-supervisionado/setores.log), incluindo a trilha entre depósito e enfermaria e retorno ao depósito. | Implementado, sem aceite humano. |
+| D05–D07/D09 | 03151fc. Objetivo recalculado pelas flags da operação, inclusive ao carregar v1. Fusível, decisões e documentos podem chegar em ordens distintas. A extração exige chamada do rádio energizado. [HUD na Main](evidencias/p0-supervisionado/radio-tps.jpg) e [log gráfico](evidencias/p0-supervisionado/estado-grafico.log). | Implementado, sem aceite humano. D01 e D04 não encerram A01–A03. |
+
+O lote integrado passou em 26 execuções no Godot 4.8, com quatro rotas completas, 34 verificações de integração, compatibilidade v1 e retomada após morte. [Regressão](evidencias/p0-supervisionado/rotas.log).

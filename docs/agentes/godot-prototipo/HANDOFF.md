@@ -64,3 +64,6 @@ Continuação em faa290b • Caso F com traçado persistente, G com inspeção d
 
 ## Piloto com esqueleto único
 O modo elenco já substitui os rigs originais após instanciar a cena. A implantação continua opcional. Rever dedos durante recarga, início dos golpes, animação de retirada e custo no PC alvo. Os objetos de plantão e resgate já pertencem à Main padrão. Consultar docs/evidencias/plantao. Testes automatizados não confirmam duração ou aprovação visual.
+
+## Primeira onda supervisionada
+Base 87bd79b. P0-FIS e P0-EST foram admitidos com GPT-5.6-Luna/low, IDs /root/p0_fis_impl e /root/p0_est_impl. Consultados contrato e receitas em a81309a, Bíblia e DC-C01/06/32 e DC-C12/20/08 no briefing. P0 rastreado em ab5d064, 117d078 e 03151fc. O lote de alas e o piloto em andamento permanecem no worktree local. Faltam revisão de câmera obstruída e prova humana. Evidências em docs/evidencias/p0-supervisionado.
