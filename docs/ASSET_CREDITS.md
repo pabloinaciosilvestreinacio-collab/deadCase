@@ -66,3 +66,9 @@ Todos os arquivos abaixo são **CC0** (domínio público) do Poly Haven, baixado
   - `wooden_crate_01/wooden_crate_01_1k.gltf` (Depósito, Recepção e Extração)
   - `vintage_oil_lamp/vintage_oil_lamp_1k.gltf` (Cabana 07, Recepção e Sala do Gerador)
   - `rock_moss_set_01/rock_moss_set_01_1k.gltf` (Formações rochosas nas trilhas da floresta)
+- **Personagens 3D (`assets/characters/`) — Quaternius, CC0 / QAL v1.0:**
+  - `assets/characters/base/`: corpos `Superhero_Male_FullBody.gltf` e `Superhero_Female_FullBody.gltf` (Universal Base Characters) com atlas, normal e roughness; licença em `LICENSE_Quaternius_UniversalBaseCharacters.txt`.
+  - `assets/characters/hair/`: `Hair_Buns`, `Hair_Long`, `Hair_SimpleParted`, `Hair_Buzzed` e `Hair_Beard` (glTF + texturas `T_Hair_1/2`) do mesmo pacote.
+  - `assets/characters/animations/`: `UAL1_Standard.glb` e `UAL2_Standard.glb` (Universal Animation Library 1 e 2, variante Standard sem root motion); licença em `LICENSE_Quaternius_UAL.txt`.
+  - `assets/characters/variants/`: texturas de corpo por arquétipo (policial, NPC, sobrevivente e infectados) geradas proceduralmente por `docs/em-desenvolvimento/personagem-texturas/gerar_variantes.py` a partir dos atlas Quaternius.
+  - Equipamentos procedurais (cinto de serviço, coldre, bolsas, rádio, distintivo, patches e colete tático "POLICE") são gerados em código por `scripts/character_gear.gd`; não há assets externos adicionais.
