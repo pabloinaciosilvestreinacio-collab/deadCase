@@ -10,6 +10,8 @@
 - Arte: anatomia, roupas 2003, rig e deformação verificáveis, névoa fria versus interiores quentes, outono, sinalização física, objetos em gavetas, espaços habitáveis; modelo de arma apenas virtual para o jogo. UI contextual, tutorial ambiental, PT-BR/EN, resumo, acessibilidade e configurações persistentes.
 - Pesquisa inicial integral, incluindo todos os links de candidatos, análises e experimentos: [guia de avanço](../../em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md). Não duplicar listas a ponto de divergirem; atualize a fonte canônica com evidência datada.
 
+- Decisão humana de 29/12: a revisão conjunta de acordos e playtest é leitura obrigatória em [CONTRATO_DE_ACEITE.md](CONTRATO_DE_ACEITE.md). P0/P7 contínuos, jogabilidade/mecânicas/animações P4/P1 funcional antes de remodelagem 3D. Não perder requisitos de ontem. Aceite por ID e evidência real na build padrão; uma lacuna reprova a entrega, não paralisa outras tarefas. A análise de 9min14 evidenciou regressões de câmera, lago, objetivos e loop; ver evidências e critérios no contrato em vez de replicar a lista em várias memórias.
+
 ## Achados verificáveis de engenharia (checkpoint histórico c920302)
 
 - `checkpoint.gd` limitava B/C/D/E, D-01..D-06 e coordenadas X±62/Z±52/Y±6. Risco: saves inválidos ao ampliar A/F/G e mapa; comprovar v1/novo save, corrupção, morte e persistência antes de ampliar.
