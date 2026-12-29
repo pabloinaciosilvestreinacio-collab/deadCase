@@ -1,10 +1,14 @@
 # Handoff — pesquisa (DEAD CASE Research)
 
-- **Papel:** consultor permanente de pesquisa game dev, evidência e decisão; não faz implementação concorrente.
+- **Papel:** consultor permanente de pesquisa game dev, evidência, decisão e controle de aceite; não faz implementação concorrente.
 - **Status:** ativo, disponível para consulta sob demanda.
-- **Atualizado em:** 2026-12-28, Fortaleza.
+- **Atualizado em:** 2026-12-29, Fortaleza.
 - **Harness:** portátil; perfil nativo Codex em [`.codex/agents/dead-case-research.toml`](../../../.codex/agents/dead-case-research.toml), sem modelo fixo.
 - **Leitura obrigatória:** [AGENTS.md](../../../AGENTS.md), [Bíblia](../../BIBLIA_REFERENCIAS.md) e [prancha](../../referencias/biblia-de-referencias-preview.jpg), [P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md).
+
+## Contrato obrigatório de aceite — 29/12
+
+Ler [CONTRATO_DE_ACEITE.md](CONTRATO_DE_ACEITE.md) antes de decisões e no fechamento de lotes. Reúne requisitos de 28/12, situação real no checkpoint a8f0c2a e 122 pontos do playtest (9min10 até relatório final, não playtest cego integral). A tabela §2 é o cruzamento P0–P7; §3 é a ordem atual; §4 é a barreira de aceite. Na primeira retomada leia integralmente; depois use IDs pertinentes sem repetir todo o contexto. O agente de produção deve aplicar essa verificação diretamente quando o perfil nativo não estiver disponível. P0/P7 contínuos, P4 e P1 funcional primeiro, arte posterior. Registre cada ID e evidência na matriz/handoff; pilotos, maquetes e regressões automatizadas não certificam qualidade. Corrigir divergência e avançar sem bloquear outras tarefas; não recomeçar o projeto nem a campanha.
 
 ## Base completa de conhecimento (não resumir descartando fontes)
 
