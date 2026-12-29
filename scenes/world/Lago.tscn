@@ -17,6 +17,14 @@ albedo_color = Color(0.52, 0.48, 0.37, 1)
 albedo_texture = ExtResource("mud")
 roughness = 0.88
 
+[sub_resource type="BoxShape3D" id="deep_water_shape"]
+; Contorno alto o bastante para que o salto não atravesse a água profunda.
+; A margem/cais ficam fora do retângulo, preservando a passagem física.
+size = Vector3(16.8, 3.8, 10.0)
+
+[sub_resource type="BoxShape3D" id="dock_end_shape"]
+size = Vector3(0.7, 3.8, 4.2)
+
 [node name="Lago" type="Node3D"]
 position = Vector3(-40, 0, 14)
 
@@ -28,6 +36,25 @@ cast_shadow = 0
 [node name="Margem" type="MeshInstance3D" parent="."]
 mesh = ExtResource("shore")
 material_override = SubResource("shore_mat")
+
+; Água profunda é uma barreira física abaixo da lâmina: o cais e a margem ficam
+; fora deste volume, enquanto o centro do lago não pode ser atravessado a pé.
+[node name="AguaProfunda" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AguaProfunda"]
+position = Vector3(0, 0.9, 7.0)
+shape = SubResource("deep_water_shape")
+
+[node name="CollisionShape3D_Sul" type="CollisionShape3D" parent="AguaProfunda"]
+position = Vector3(0, 0.9, -7.0)
+shape = SubResource("deep_water_shape")
+
+[node name="PontaCais" type="CollisionShape3D" parent="AguaProfunda"]
+; x local 2.0 = world x -38: fecha água além da ponta sem encurtar o cais.
+position = Vector3(2.35, 0.9, 0)
+shape = SubResource("dock_end_shape")
 
 [node name="Rocha_00" parent="." instance=ExtResource("rock")]
 position = Vector3(8.924, 0.02, 0.000)
