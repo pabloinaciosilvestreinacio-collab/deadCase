@@ -45,3 +45,7 @@ A auditoria está em [MATRIZ_RASTREABILIDADE](../../MATRIZ_RASTREABILIDADE.md). 
 ## Integração de 2026-12-28
 
 As três frentes foram integradas com verificação gráfica automatizada. Consulte o [relatório](../../RELATORIO_INTEGRACAO.md) para os limites e as tarefas pendentes. O próximo passo é o teste manual integral e a integração de modelos e animações.
+
+## Atualização — 28/12, 21h52 Fortaleza
+
+O [plano obrigatório P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md) orienta toda decisão. A frente cloud avançou até `c920302` e está bloqueada por quota; continuar o passo reserva/chave e rota de serviço na retomada, com foco artístico em personagens, gerador e extração. Não reiniciar Studio. Consultar HEAD e matriz atuais. O plano complementa os registros de integração históricos acima.
