@@ -59,3 +59,5 @@ Pilotos em tests/patrulha_jogavel.gd e tests/elenco_ual.gd, sem promoção de ar
 
 ## Após ed27c2a
 Rodar godot --script tests/patrulha_jogavel.gd -- elenco para testar o lote integrado no editor de desenvolvimento. Ainda experimental, não exportado. Revisar contato inicial da gaveta, sincronia dos golpes e custo dos rigs em duplicidade. O mapa recupera P-01 a P-03 e Service07. A campanha permanece adormecida.
+
+Continuação em faa290b • Caso F com traçado persistente, G com inspeção da mala. 21 execuções. O piloto com elenco consome cerca de 80 MiB adicionais de pico RSS em headless. Medir novamente após substituir a duplicação dos controladores visuais. Ainda sem aprovação de arte ou playtest humano.

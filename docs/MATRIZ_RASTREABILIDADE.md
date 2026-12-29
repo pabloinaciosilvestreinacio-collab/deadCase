@@ -210,3 +210,6 @@ O mapa desenha a passagem a partir da descoberta da porta Service07 e marca as o
 
 ### P3/P5 • Etiqueta P-04
 A [mala existente](evidencias/interiores/bagagem.jpg) permite ler a etiqueta pela interação normal. G compara FIELD TRIP com a capa apenas quando as duas peças foram inspecionadas. A evidência continua opcional, sem vínculo entre proprietário, Sam ou V-07. [Regressão F/G](evidencias/trilha-norte/regressao-fg.txt) nas duas ordens, restauração de quatro marcadores, rota parcial, morte e quatro percursos completos.
+
+### P7 • Memória do ensaio
+[Linux, Godot 4.8 headless, quatro processos em ordem ABBA](evidencias/rocketbox/apoio/memoria.txt). tests/memoria_piloto.py usa wait4 por processo. Média dos picos RSS da base 433,9 MiB e do piloto com elenco 513,7 MiB, acréscimo de 79,8 MiB incluindo os rigs originais mantidos. Sem renderização, VRAM ou inferência de FPS. O custo inclui carregamento e conversão dos GLBs.
