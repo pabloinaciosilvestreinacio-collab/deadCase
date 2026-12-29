@@ -46,3 +46,6 @@ run hud hud
 run lago-p0 p0_fis
 run setores-p0 p0_setores
 run estado-p0 p0_est
+run camera-p0 p0_camera
+run marcha-p1 acao_padrao
+run busca-p4 ia_padrao

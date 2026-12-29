@@ -237,3 +237,9 @@ O modo elenco substitui as instâncias antigas durante a instalação na Main. U
 O lote integrado passou em 26 execuções no Godot 4.8, com quatro rotas completas, 34 verificações de integração, compatibilidade v1 e retomada após morte. [Regressão](evidencias/p0-supervisionado/rotas.log).
 
 A01 • Teste em Main com mira ativa junto à parede oeste da Cabana 07. A distância da câmera ao jogador mudou de 3,14 m para 1,78 m e voltou a 3,11 m. [Captura](evidencias/p0-supervisionado/camera-tps.jpg) e [medição](evidencias/p0-supervisionado/camera-grafico.log). Sem alteração no controlador de câmera neste lote. A02/A03 e outros ângulos permanecem abertos.
+
+### P1 funcional/P4 • Passada e perda de contato
+- A04/B01, cca1a10. A Main conserva a fase entre caminhada, corrida e marcha agachada, apenas entre ciclos. O teste por input mediu erro circular de 0,194 antes e 0,035 depois na transição caminhada → corrida. [TPS](evidencias/p4-supervisionado/marcha-tps.jpg) e [log](evidencias/p4-supervisionado/marcha-grafico.log). Pés e recarga do modelo ativo seguem pendentes. O ativo não possui clipe UAL de recarga.
+- C06/C08, 541d5c8. Após perder contato em ATTACK, o infectado entra na busca existente. Na Main, o ataque iniciou por aproximação. A oclusão foi preparada reposicionando a jogadora atrás da recepção com a porta fechada. Antes entrava em IDLE, depois ficou em SEARCH. O contato foi cancelado e a vida preservada nos dois casos. [Encontro](evidencias/p4-supervisionado/encontro-tps.jpg) e [log gráfico](evidencias/p4-supervisionado/ia-grafico.log). Contorno de obstáculos e encontro contínuo com inputs do início à fuga continuam abertos.
+
+Regressão integrada em Main padrão com [29 execuções](evidencias/p4-supervisionado/rotas.log), quatro percursos e 34 verificações de integração. QA leu os logs e os diffs. Não há validação física de FPS ou do ritmo da operação.
