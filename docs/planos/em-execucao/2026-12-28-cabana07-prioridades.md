@@ -46,6 +46,10 @@ Melhorar substancialmente menus, iconografia e HUD (hoje visualmente pobres), co
 
 A próxima retomada prioriza **jogabilidade, mecânicas e animações** (P4 e parte funcional de P1), com P0 e P7 contínuos. Movimento TPS, agachar, mira/strafe, esquiva, furtividade, distração, IA/percepção, feedback, interações, coleta, recarga e transições/reação/dano/morte em gameplay. Reutilize os modelos, rigs e assets já disponíveis; priorize a sensação de jogar e a integração das animações, sem recomeçar o controlador ou quebrar saves, rotas e investigações. Use as skills de produção enxuta e pesquisa focada, testes direcionados e regressão ao fechar o lote. **Adiar provisoriamente remodelagem 3D de personagens, pistola visual, props, mapa e interiores**; a lista oficial não foi cancelada, mas a arte não é o primeiro objetivo nesta retomada. A campanha futura permanece adormecida. Não avançar uma remodelagem estética apenas para fechar uma tarefa antiga enquanto o humano prioriza gameplay.
 
+## Auditoria conjunta e aceite obrigatório — 29/12, 14h12
+
+O [contrato do agente de pesquisa e aceite](../../agentes/pesquisa/CONTRATO_DE_ACEITE.md) consolida as decisões de ontem contra a atual build e 122 pontos auditados do playtest. Aplicar a tabela P0–P7, ordem da retomada P0/P4/P1 funcional, IDs e protocolo de aceite a cada lote. O percurso gravado chegou ao relatório final em ~9min10 (5/6 documentos), sem provar percurso cego de uma hora; a experiência ficou reprovada. Preservar funcionalidades entregues e corrigir desvios, sem considerar piloto, imagem conceitual ou teste automatizado como aceite final. O contrato não cancela tarefas antigas nem reativa a campanha futura.
+
 ## Resultado (preencher apenas após concluir)
 
 - **Data:** pendente.
