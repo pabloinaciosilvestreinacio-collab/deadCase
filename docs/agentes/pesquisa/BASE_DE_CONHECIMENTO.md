@@ -74,3 +74,6 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 
 ## Laboratório 03 — Playtest e avaliação da experiência (28/12/2026)
 - [Protocolo e ferramentas](../../em-desenvolvimento/2026-12-28-lab03-protocolo-playtest.md): observador sem spoilers, modalidades cego/QA/benchmark, 9 marcos, A–G, 9 grupos de regressão, questionário, consentimento e preparação local anônima. Painel HTML com cronômetro ativo, eventos e JSON/CSV; script resumo por build e hardware. Lógica testada com dados sintéticos, Chromium real indisponível: não declarar validação de layout, gameplay, duração real ou HD630. P0/P7 continuam; usar depois da etapa elegível, sem reabrir Studio ou campanha.
+
+### Lab 04 — desempenho medido estruturalmente (29/12)
+[Relatório e scripts](../../em-desenvolvimento/2026-12-29-lab04-desempenho.md). Cópia isolada c920302: Lago replica 32 conjuntos de 6 rochas. Piloto Blender CC0 reduz lago 2.020.544→444.800 (-78%) e Main 3.224.290→1.648.546 (-49%) triângulos-base instanciados; cinco rotinas headless passam em ambas. Não são FPS nem custo renderizado. Benchmark fixo por 8 setores + resumo frame-time preparado; medir 720p no alvo, comparar TPS e testar percurso vivo antes de integração. Candidato GLB no ZIP de entrega ou regenerar via script; hash verificado. Preservar A/B, P0 e escopo.

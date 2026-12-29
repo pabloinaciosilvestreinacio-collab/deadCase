@@ -44,3 +44,6 @@ Leia [controle visual V1](../../em-desenvolvimento/2026-12-28-lab02-controle-vis
 
 ### Laboratório 03 — playtest e performance
 [Protocolo](../../em-desenvolvimento/2026-12-28-lab03-protocolo-playtest.md) e painel observador local: usar após regressão P0 e build elegível. Separe cego sem ajuda, guiado e benchmark físico, 65–75 min ativos e meta mínima 60 (não medida), critérios de investigação e feedback, coleta anônima. Validar ferramenta no navegador disponível; dados sintéticos não contam. Não atrasar a retomada A/B nem fazer campanha futura.
+
+### Lab 04 — desempenho e otimização
+Ler [relatório](../../em-desenvolvimento/2026-12-29-lab04-desempenho.md) e scripts em performance-lab. Piloto isolado -78% geometria-base no lago e -49% no Main; 5/5 rotinas headless, render Blender isolado semelhante. Não declarar FPS, nem integrar antes de revisão TPS, benchmark gráfico 720p e QA. P0/A-B primeiro; em P2 avaliar floresta em células, materiais, LOD e sombras separadamente. Não iniciar campanha adormecida.
