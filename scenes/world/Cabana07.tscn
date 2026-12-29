@@ -207,10 +207,10 @@ size = Vector3(6.900, 3.200, 0.320)
 size = Vector3(12.000, 0.016, 10.000)
 
 [sub_resource type="BoxMesh" id="BM_19_Cabana07_BackWall"]
-size = Vector3(12.000, 3.200, 0.320)
+size = Vector3(5.000, 3.200, 0.320)
 
 [sub_resource type="BoxShape3D" id="BS_19_Cabana07_BackWall"]
-size = Vector3(12.000, 3.200, 0.320)
+size = Vector3(5.000, 3.200, 0.320)
 
 [sub_resource type="BoxMesh" id="BM_20_Cabana07_LeftWall"]
 size = Vector3(0.320, 3.200, 10.000)
@@ -741,11 +741,21 @@ cast_shadow = 0
 [node name="Cabana07_BackWall" type="StaticBody3D" parent="."]
 collision_layer = 1
 collision_mask = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.000, 1.600, -5.000)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.500, 1.600, -5.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_BackWall"]
 mesh = SubResource("BM_19_Cabana07_BackWall")
 material_override = SubResource("Mat_Wall")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cabana07_BackWall"]
+shape = SubResource("BS_19_Cabana07_BackWall")
+
+[node name="Cabana07_BackRight" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.500, 1.600, -5.000)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cabana07_BackRight"]
+mesh = SubResource("BM_19_Cabana07_BackWall")
+material_override = SubResource("Mat_Wall")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabana07_BackRight"]
 shape = SubResource("BS_19_Cabana07_BackWall")
 
 [node name="Cabana07_LeftWall" type="StaticBody3D" parent="."]
@@ -909,6 +919,9 @@ display_name = "porta da recepção"
 [node name="Door_Cabana07" parent="." instance=ExtResource("2_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.000, 0.000, 5.000)
 display_name = "porta da Cabana 07"
+locked = true
+required_key = "key_07"
+inside_latch = true
 opening_width = 2.0
 
 [node name="Door_Storage" parent="." instance=ExtResource("2_door")]
@@ -1646,3 +1659,36 @@ item_id = "bandage"
 item_kind = "medical"
 visual_mesh = SubResource("Mesh_Item")
 visual_material = SubResource("Mat_Paper")
+
+[node name="Service07" parent="." instance=ExtResource("2_door")]
+position = Vector3(-20,0,-5)
+rotation = Vector3(0,3.1415927,0)
+display_name = "entrada de serviço da Cabana 07"
+opening_width = 2.0
+
+[node name="Identificacao" type="Label3D" parent="Service07"]
+position = Vector3(0,2.77,0.22)
+text = "07  •  SERVICE"
+font_size = 48
+pixel_size = 0.004
+
+[node name="ReservationDrawer" parent="." instance=ExtResource("1_interactable")]
+position = Vector3(-4.8,0.82,14.4)
+compartment = "RESERVATIONS"
+required_case = "A"
+interaction_type = "item"
+display_name = "Chave da Cabana 07"
+item_id = "key_07"
+item_kind = "key"
+visual_mesh = SubResource("Mesh_Item")
+visual_material = SubResource("Mat_Paper")
+
+[node name="BookingDesk" type="StaticBody3D" parent="."]
+position = Vector3(-4.8,0.52,13.9)
+
+[node name="Wood" type="MeshInstance3D" parent="BookingDesk"]
+mesh = SubResource("BM_44_Reception_SideTable")
+material_override = SubResource("Mat_Wood")
+
+[node name="Body" type="CollisionShape3D" parent="BookingDesk"]
+shape = SubResource("BS_44_Reception_SideTable")

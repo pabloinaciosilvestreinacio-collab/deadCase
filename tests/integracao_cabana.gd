@@ -77,7 +77,10 @@ func _run() -> void:
 	await ticks(70)
 	player.global_position = start
 	player.velocity = Vector3.ZERO
-	for door_name in ["Door_Reception", "Door_Cabana07", "Door_Storage", "Door_Infirmary"]:
+	world.get_node("Door_Cabana07").interact(player)
+	check(not world.get_node("Door_Cabana07").is_open, "porta 07 bloqueia acesso externo sem chave")
+	state.call("add_item","key_07","Chave da Cabana 07","key")
+	for door_name in ["Service07","Door_Reception", "Door_Cabana07", "Door_Storage", "Door_Infirmary"]:
 		var door: Node = world.get_node(door_name)
 		door.call("interact", player)
 		await ticks(35)

@@ -1,7 +1,7 @@
 extends RefCounted
 
 const CASES := {
-	"A": ["Quem se hospedou?", ["D-01"], "A lista não identifica os 14 participantes."],
+	"A": ["Quem se hospedou?", ["D-01","P-01"], "A lista não identifica os 14 participantes."],
 	"B": ["Quem abriu a área proibida?", ["D-01","D-04"], "O acesso das 22h15 não identifica quem entrou."],
 	"C": ["O que fizeram na Cabana 07?", ["D-02","D-03"], "Há febre nos dois registros de V-07. A causa permanece aberta."],
 	"D": ["Por que faltou ajuda?", ["D-05","D-03","D-06"], "Restrição hospitalar documentada. Consentimento não comprovado."],

@@ -188,6 +188,7 @@ func _open_drawer(player: Node) -> void:
 
 func _short_label() -> String:
     match item_id:
+        "key_07": return "CHAVE 07"
         "pistol": return "PISTOLA 9 MM"
         "ammo_9mm": return "MUNIÇÃO 9 MM"
         "fuse": return "FUSÍVEL"
@@ -211,6 +212,21 @@ func _build_pickup_model() -> void:
     var paper := _make_material(Color(0.77, 0.73, 0.59), 0.0, 0.9)
     var green := _make_material(Color(0.16, 0.32, 0.19), 0.1, 0.75)
     match item_id:
+        "key_07":
+            var gold := _make_material(Color(.74,.51,.22),.62,.38)
+            _add_box(model,"Ficha",Vector3(.13,.01,0),Vector3(.37,.016,.47),paper)
+            _add_box(model,"Etiqueta",Vector3(.13,.029,.06),Vector3(.15,.022,.22),green)
+            _cylinder(model,"Cabeça",.063,.023,Vector3(0,.027,0),gold)
+            _add_box(model,"Chave",Vector3(-.114,.027,0),Vector3(.19,.022,.04),gold)
+            for offset in [-.193,-.147]:
+                _add_box(model,"Dente",Vector3(offset,.027,.033),Vector3(.024,.022,.049),gold)
+            var tag := Label3D.new()
+            tag.text = "07"
+            tag.rotation.x = -PI/2
+            tag.font_size = 48
+            tag.pixel_size = .0018
+            tag.position = Vector3(.13,.045,.06)
+            model.add_child(tag)
         "pistol":
             _add_box(model, "Slide", Vector3(0, 0.13, -0.03), Vector3(0.15, 0.13, 0.52), metal)
             _add_box(model, "Grip", Vector3(0, -0.015, 0.15), Vector3(0.13, 0.27, 0.16), metal, Vector3(deg_to_rad(12), 0, 0))
@@ -324,7 +340,7 @@ func _signal_radio() -> void:
 func get_interaction_prompt() -> String:
     if _drawer and not _opened:
         if required_case != "" and not GameState.conclusions.has(required_case):
-            return "E — CONFERIR FICHAS CLÍNICAS"
+            return "E — CONFERIR RESERVAS" if required_case == "A" else "E — CONFERIR FICHAS CLÍNICAS"
         return "E — ABRIR GAVETA"
     match interaction_type:
         "distraction": return "E — SINTONIZAR RÁDIO"
@@ -344,6 +360,9 @@ func interact(_player: Node = null) -> void:
         "item":
             if _drawer and not _opened:
                 if required_case != "" and not GameState.conclusions.has(required_case):
+                    if required_case == "A":
+                        GameState.inspect_reservation()
+                        return
                     GameState.review_case(required_case)
                     if not GameState.modal_open:
                         GameState.notify("Compare a ficha da Cabana 07 com o registro do posto médico.")

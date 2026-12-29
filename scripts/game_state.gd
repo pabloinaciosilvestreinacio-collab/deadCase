@@ -163,14 +163,40 @@ func start_dialogue(actor_id: String, title: String, body: String, choices: Arra
 # Cruzamento opcional do diário. Cada conclusão dura até a próxima partida.
 const Dossier = preload("res://scripts/dossie.gd")
 var conclusions := {}
+var reservation_seen := false
+
+
+func inspect_reservation() -> void:
+	reservation_seen = true
+	if not documents.any(func(doc): return doc.id == "D-01"):
+		open_document("P-01 • Escaninho de reservas", "A etiqueta associa a excursão à ala das cabanas. Confira o tamanho do grupo e a acomodação especial no registro de hóspedes do balcão.")
+		return
+	start_dialogue("reservation", "P-01 • Reservas de 17 de outubro",
+		"Qual etiqueta combina o tamanho da excursão com a acomodação especial do D-01?", [
+			{"id":"small","label":"07 participantes • Cabana 14"},
+			{"id":"tour","label":"14 participantes • Cabana 07"},
+			{"id":"other","label":"14 participantes • Cabana 03"},
+			{"id":"cancel","label":"Rever registro"}])
 
 
 func review_case(key: String) -> void:
-	if current_dialogue_actor != "" or conclusions.has(key) or key not in ["C", "D"]:
+	if current_dialogue_actor != "" or conclusions.has(key) or key not in ["C", "D", "F", "G"]:
 		return
 	if Dossier.sources(key, documents).size() != Dossier.CASES[key][1].size():
 		return
-	if key == "C":
+	if key == "F":
+		start_dialogue("case_F", "Trilha norte • D-04 e D-06",
+			"O que o registro das 01h06 permite concluir?", [
+			{"id":"visitor", "label":"Quem retirou a chave voltou pela trilha"},
+			{"id":"noise", "label":"Houve ruído, mas a origem é desconhecida"},
+			{"id":"cancel", "label":"Voltar"}])
+	elif key == "G":
+		start_dialogue("case_G", "Excursão • D-01, D-02 e D-05",
+			"Como registrar a menção a Sam?", [
+			{"id":"unknown", "label":"Não há vínculo confirmado com um código clínico"},
+			{"id":"identity", "label":"A lista confirma que Sam era V-07"},
+			{"id":"cancel", "label":"Voltar"}])
+	elif key == "C":
 		start_dialogue("case_C", "Fichas clínicas • D-02 e D-03",
 			"Qual observação aparece para o mesmo código nos dois registros?", [
 			{"id":"fever", "label":"V-07 apresentou febre"},
@@ -256,19 +282,28 @@ func review_records() -> void:
 
 
 func choose_dialogue(choice_id: String) -> void:
+	if current_dialogue_actor == "reservation":
+		close_dialogue()
+		if choice_id == "tour":
+			conclusions["A"] = ["D-01","P-01"]
+			notify("Reserva localizada. Abra a gaveta para retirar a chave.")
+		elif choice_id != "cancel":
+			notify("Compare o número de participantes com o número da cabana.")
+		return
 	if current_dialogue_actor == "radio_log":
 		_radio_answer(choice_id)
 		return
-	if current_dialogue_actor in ["case_C","case_D"]:
+	if current_dialogue_actor in ["case_C","case_D","case_F","case_G"]:
 		var key := current_dialogue_actor.right(1)
 		close_dialogue()
 		if choice_id == "cancel":
 			return
-		if choice_id == ("fever" if key == "C" else "hospital"):
+		if choice_id == {"C":"fever","D":"hospital","F":"noise","G":"unknown"}[key]:
 			conclusions[key] = Dossier.sources(key, documents)
 			notify(Dossier.CASES[key][2])
 		else:
-			notify("Confira o código em cada ficha." if key == "C" else "Ouvir que houve acordo não comprova consentimento.")
+			notify({"C":"Confira o código em cada ficha.", "D":"Ouvir que houve acordo não comprova consentimento.",
+				"F":"O registro de ruído identifica alguém?", "G":"Verifique se a lista contém nomes."}[key])
 		return
 	if current_dialogue_actor in ["review_access", "review_radio"]:
 		var first := current_dialogue_actor == "review_access"
@@ -380,6 +415,7 @@ func finish_mission() -> void:
 func reset_for_new_run() -> void:
 	pending_checkpoint = {}
 	collected_drawers.clear()
+	reservation_seen = false
 	radio_step = 0
 	rescue_called = false
 	conclusions.clear()

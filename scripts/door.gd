@@ -4,6 +4,7 @@ extends Node3D
 @export var opening_width: float = 2.20
 @export_range(75.0, 115.0, 1.0) var open_angle_degrees: float = 102.0
 @export var opening_speed: float = 4.6
+@export var inside_latch := false
 @export var locked: bool = false
 @export var required_key: String = ""
 
@@ -103,9 +104,12 @@ func get_interaction_prompt() -> String:
 	return "E — Fechar %s" % display_name if is_open else "E — Abrir %s" % display_name
 
 func interact(_player: Node = null) -> void:
-	if locked and not GameState.has_item(required_key):
-		GameState.notify("Trancada. É necessária uma chave.")
-		return
+	if locked:
+		var inside: bool = inside_latch and _player is Node3D and to_local(_player.global_position).z < -0.2
+		if not inside and not GameState.has_item(required_key):
+			GameState.notify("Chave na recepção. Há uma entrada de serviço nos fundos." if inside_latch else "Trancada. É necessária uma chave.")
+			return
+		locked = false
 
 	is_open = not is_open
 	if is_open:

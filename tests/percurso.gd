@@ -64,6 +64,8 @@ func use(path: String, choice := "") -> void:
 	obj.call("interact",player)
 	if not choice.is_empty():
 		state.call("choose_dialogue",choice)
+	if path == "Service07":
+		await ticks(32)
 	if path.begins_with("Document"):
 		ui.call("_close_modal")
 	await ticks(32 if "Door_" in path or "Pickup" in path else 4)
@@ -127,6 +129,22 @@ func _run() -> void:
 		await use("ReceptionRadioDistraction")
 	await walk(-1.7,18)
 	await use("Document_D01")
+	if not alternate:
+		await walk(-4.8,18)
+		await walk(-4.8,16)
+		await use("ReservationDrawer","small")
+		if state.get("conclusions").has("A"):
+			fail("etiqueta incorreta aceita")
+			return
+		await use("ReservationDrawer","tour")
+		await use("ReservationDrawer")
+		await ticks(32)
+		await capture("reserva")
+		await use("ReservationDrawer")
+		if not state.call("has_item","key_07"):
+			fail("chave ausente")
+			return
+		await walk(-4.8,18)
 	await walk(3.4,18)
 	await walk(3.5,15)
 	await use("Document_D04")
@@ -135,8 +153,26 @@ func _run() -> void:
 	await walk(0,24)
 	await walk(-12.6,24)
 	await walk(-12.6,7.3)
-	await walk(-20,7.3)
-	await use("Door_Cabana07")
+	if alternate:
+		await walk(-12.6,-7.3)
+		await walk(-20,-7.3)
+		await use("Service07")
+		await capture("servico")
+		Input.action_press("run")
+		await walk(-21,-11)
+		await walk(-17,-11)
+		await walk(-18,-7)
+		await walk(-20,-6.5)
+		await walk(-20,-3.6)
+		await walk(-20,2.9)
+		Input.action_release("run")
+		await use("Door_Cabana07")
+		if state.call("has_item","key_07") or world.get_node("Door_Cabana07").get("locked"):
+			fail("trava interna")
+			return
+	else:
+		await walk(-20,7.3)
+		await use("Door_Cabana07")
 	await walk(-20,3.5)
 	await walk(-21.6,3.4)
 	await check_cabin()

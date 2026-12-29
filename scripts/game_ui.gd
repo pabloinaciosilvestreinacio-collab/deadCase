@@ -13,6 +13,7 @@ const ALL_DOCS := [
 ]
 
 const ITEM_DESCRIPTIONS := {
+	"key_07": "Chave da entrada da Cabana 07. A ficha não registra os nomes dos hóspedes.",
 	"pistol": "Pistola semiautomática 9 mm de serviço. Confiável em combate curto e médio. Use botão direito para mirar e esquerdo para disparar.",
 	"ammo_9mm": "Cartuchos 9×19 mm. Recursos limitados — prefira furtividade ou tiros precisos.",
 	"medkit": "Kit médico completo. Restaura +50 de saúde. Também pode ser usado para estabilizar o sobrevivente ferido.",
@@ -931,7 +932,9 @@ func _journal_page(index: int) -> void:
 	for key in Dossier.CASES:
 		var data: Array = Dossier.CASES[key]
 		var ids := Dossier.sources(key, GameState.documents)
-		var ready: bool = ids.size() == data[1].size()
+		if key == "A" and GameState.reservation_seen:
+			ids.append("P-01")
+		var ready: bool = ids.size() >= data[1].size()
 		var solved := GameState.conclusions.has(key)
 		var row := HBoxContainer.new()
 		case_list.add_child(row)
@@ -941,9 +944,11 @@ func _journal_page(index: int) -> void:
 		var status := "Conclusão sustentada" if solved else ("Indício" if ids.size() else "Em aberto")
 		row.add_child(_label(status + "     " + "  ".join(ids), 14, Color("e0bb7c")))
 		title.pressed.connect(func():
-			if solved or (ready and key in ["A","F","G"]):
+			if key == "A" and not solved:
+				GameState.open_document(data[0],"Cruze o registro com as etiquetas da gaveta de reservas, à esquerda do balcão.")
+			elif solved:
 				GameState.open_document(data[0],data[2])
-			elif ready and key in ["C","D"]:
+			elif ready and key in ["C","D","F","G"]:
 				GameState.review_case(key)
 			elif ready and (key == "B" or (key == "E" and GameState.access_verified)):
 				GameState.review_records()

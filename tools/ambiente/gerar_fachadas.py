@@ -217,7 +217,7 @@ for x,z,w,d in ((0,14,16,12),(-20,0,12,10),(18,0,12,10),(20,-20,16,12),(0,-30,14
         y=.11+row*.20
         for side in (-1,1):
             zz=z+side*(d/2+.177)
-            spans=[(-w/2,w/2)] if side<0 else [(-w/2,-1.12),(1.12,w/2)]
+            spans=[(-w/2,w/2)] if side<0 and x!=-20 else [(-w/2,-1.12),(1.12,w/2)]
             for lo,hi in spans:
                 if z in (0,-20,-30) and x != 18:
                     extra=.22 if row%2 else .04

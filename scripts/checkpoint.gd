@@ -4,7 +4,7 @@ const FILE := "user://cabana07-v1.save"
 const FIELDS := ["inventory","documents","visited_sectors","discovered_doors","objective_text",
 	"has_weapon","generator_restored","generator_fuse_installed","employee_spoken","cabin_file_found",
 	"survivor_decided","survivor_rescued","survivor_abandoned","npc_trust","conclusions",
-	"access_verified","radio_verified","radio_step","rescue_called","collected_drawers"]
+	"access_verified","radio_verified","radio_step","rescue_called","collected_drawers","reservation_seen"]
 const PLAYER := ["position","health","stamina","magazine","rotation","flashlight_on","crouching"]
 
 
@@ -24,6 +24,8 @@ static func read_slot(path := FILE) -> Dictionary:
 	for key in ["player","state","doors","enemies","opened"]:
 		if not data.get(key) is Dictionary:
 			return {}
+	if not data.state.has("reservation_seen"):
+		data.state.reservation_seen = false
 	for key in FIELDS:
 		if typeof(data.state.get(key)) != typeof(GameState.get(key)):
 			return {}
@@ -56,15 +58,17 @@ static func read_slot(path := FILE) -> Dictionary:
 		if entry.id in ids or entry.id not in ["D-01","D-02","D-03","D-04","D-05","D-06"]:
 			return {}
 		ids[entry.id] = true
+	if data.state.reservation_seen:
+		ids["P-01"] = true
 	for key in data.state.conclusions:
-		if key not in ["B","C","D","E"] or not data.state.conclusions[key] is Array:
+		if key not in GameState.Dossier.CASES or not data.state.conclusions[key] is Array:
 			return {}
 		var sources := {}
 		for id in data.state.conclusions[key]:
-			if not ids.has(id):
+			if not ids.has(id) or sources.has(id) or id not in GameState.Dossier.CASES[key][1]:
 				return {}
 			sources[id] = true
-		if sources.size() < 2:
+		if sources.size() != GameState.Dossier.CASES[key][1].size():
 			return {}
 	for actor in data.enemies.values():
 		if not actor is Dictionary or not actor.get("position") is Vector3 or not actor.get("health") is int or not actor.get("yaw") is float:
