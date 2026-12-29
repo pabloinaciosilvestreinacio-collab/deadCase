@@ -348,9 +348,6 @@ func interact(_player: Node = null) -> void:
         "extraction":
             GameState.finish_mission()
         "radio":
-            if GameState.generator_restored:
-                GameState.notify("Rádio transmitindo. A equipe de resgate recebeu suas coordenadas.")
-            else:
-                GameState.notify("Sem energia. Restaure o gerador primeiro.")
+            GameState.use_radio()
         "search":
             GameState.notify("%s. Nada mais foi encontrado." % display_name)

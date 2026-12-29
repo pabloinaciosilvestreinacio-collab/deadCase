@@ -132,3 +132,6 @@ tests/custo_entrada.gd -- sombras com o cenário completo a 960×540, llvmpipe. 
 
 ### Caso C após ed1856d
 [Armário](evidencias/percurso/armario.png), [aberto](evidencias/percurso/armario-aberto.png), [coleta](evidencias/percurso/armario-vazio.png). tests/armario.gd posiciona a policial na enfermaria e congela IA. E sem pistas, D-03 antes do D-02, erro, acerto, abertura, coleta de uma atadura, estrutura preservada e aviso encerrado. Headless e gráfico passaram. A ficha física é cenográfica. Texto acessível pelo D-03. A gaveta é opcional. Ambas as rotas headless mantêm os seis documentos.
+
+### Caso E após fb22671
+[Reconstrução no rádio](evidencias/percurso/radio-painel.png) e [sequência](evidencias/percurso/radio-sequencia.png). tests/radio.gd em Main, headless e gráfico, posiciona a policial junto ao aparelho. E sem energia não transmite. Com energia, transmite mesmo sem as duas pistas. D-06 antes de D-04, erro, Esc, retomada, quatro associações e dedução da última chamada. O horário das 00h14 não substitui o das 00h32. Autoria desconhecida. O percurso alternativo também usa E no rádio, cancela e segue até a extração. A clareira conserva a solicitação de resgate da missão original. Sem trancar a saída por enigma opcional. Prólogo revisado sem afirmar desaparecimentos.

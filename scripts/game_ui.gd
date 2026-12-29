@@ -142,6 +142,14 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key_event := event as InputEventKey
+		if current_modal in [end_panel, death_panel] and key_event.keycode in [KEY_J, KEY_TAB]:
+			get_viewport().set_input_as_handled()
+			return
+		if current_modal == dialogue_panel and key_event.keycode in [KEY_ESCAPE, KEY_J, KEY_TAB]:
+			GameState.close_dialogue()
+			if key_event.keycode == KEY_ESCAPE:
+				get_viewport().set_input_as_handled()
+				return
 		if key_event.keycode == KEY_ESCAPE:
 			if current_modal == start_panel or current_modal == death_panel or current_modal == end_panel:
 				get_viewport().set_input_as_handled()
@@ -613,7 +621,7 @@ func _build_ui() -> void:
 	s_box.add_child(_label("DEAD CASE", 44, Color(0.97, 0.95, 0.90)))
 	s_box.add_child(_label("OPERAÇÃO CABANA 07 — PRIMEIRO CONTATO", 18, Color(0.76, 0.80, 0.78)))
 	s_box.add_child(_divider())
-	var briefing := _label("Uma equipe policial chega ao Pinewood Eco Resort após o desaparecimento de estudantes e o silêncio das comunicações. Investigue a recepção, a Cabana 07 e a enfermaria. Encontre recursos no depósito, restaure o gerador e alcance a extração.", 15, Color(0.86, 0.86, 0.82))
+	var briefing := _label("Outubro de 2003. Uma excursão escolar chega ao Pinewood Eco Resort. Durante a noite, as comunicações são interrompidas.\n\nVocê e seu parceiro foram enviados para averiguar. A luz da recepção ainda está acesa.", 15, Color(0.86, 0.86, 0.82))
 	briefing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	briefing.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	s_box.add_child(briefing)
@@ -982,9 +990,12 @@ func _on_document_opened(title: String, content: String) -> void:
 	_show_modal(document_panel)
 
 func _on_dialogue_opened(_actor_id: String, title: String, body: String, choices: Array) -> void:
+	message_panel.hide()
+	message_expiry = 0
 	dialogue_title_label.text = title
 	dialogue_body_label.text = body
 	for c in dialogue_buttons.get_children():
+		dialogue_buttons.remove_child(c)
 		c.queue_free()
 	for choice in choices:
 		var button := _styled_button(String(choice.get("label", "Continuar")), 320)

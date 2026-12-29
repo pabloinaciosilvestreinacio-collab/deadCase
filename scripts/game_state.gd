@@ -186,6 +186,53 @@ var access_verified := false
 var radio_verified := false
 
 
+var radio_step := 0
+var rescue_called := false
+
+
+func use_radio() -> void:
+	if not generator_restored:
+		notify("Rádio sem energia. Restaure o gerador.")
+		return
+	if not rescue_called:
+		rescue_called = true
+		set_objective("Siga até a clareira de extração e sinalize sua posição.")
+		notify("Pedido de resgate transmitido.")
+	if Dossier.sources("E", documents).size() < 2:
+		notify("Pedido transmitido. Compare o controle de chaves com o registro de comunicações.")
+		return
+	if radio_step == 4:
+		notify("Pedido transmitido. A autoria do bloqueio permanece desconhecida.")
+		return
+	_radio_question()
+
+
+func _radio_question() -> void:
+	var choices := []
+	for index in [[1,0,2],[3,2,1],[2,4,3],[4,3]][radio_step]:
+		choices.append({"id":str(index), "label":Dossier.EVENTS[index+2][2]})
+	choices.append({"id":"cancel", "label":"Voltar aos registros"})
+	var time: String = Dossier.EVENTS[radio_step+2][1]
+	start_dialogue("radio_log", "Rádio • Reconstrução da madrugada",
+		"Pedido de resgate transmitido. Qual evento corresponde a %s? Consulte D-04 e D-06." % time, choices)
+
+
+func _radio_answer(choice: String) -> void:
+	close_dialogue()
+	if choice == "cancel":
+		return
+	if choice != str(radio_step):
+		notify("Confira a fonte e o horário. O pedido de desligamento e o de bloqueio são distintos.")
+		return
+	radio_step += 1
+	if radio_step < 4:
+		_radio_question()
+	else:
+		radio_verified = true
+		conclusions["E"] = Dossier.sources("E", documents)
+		open_document("Rádio • Sequência reconstruída", Dossier.timeline(documents) + "\n\nA última chamada foi da enfermaria. A autoria do bloqueio não foi demonstrada.")
+
+
 func review_records() -> void:
 	var ids := {}
 	for entry in documents:
@@ -207,6 +254,9 @@ func review_records() -> void:
 
 
 func choose_dialogue(choice_id: String) -> void:
+	if current_dialogue_actor == "radio_log":
+		_radio_answer(choice_id)
+		return
 	if current_dialogue_actor in ["case_C","case_D"]:
 		var key := current_dialogue_actor.right(1)
 		close_dialogue()
@@ -309,6 +359,8 @@ func finish_mission() -> void:
 	if not generator_restored:
 		notify("A extração ainda não pode ser solicitada. Restaure o gerador.")
 		return
+	# A clareira mantém a solicitação de extração da missão original.
+	rescue_called = true
 	mission_complete = true
 	modal_open = true
 	var result := "Extração concluída."
@@ -324,6 +376,8 @@ func finish_mission() -> void:
 
 
 func reset_for_new_run() -> void:
+	radio_step = 0
+	rescue_called = false
 	conclusions.clear()
 	access_verified = false
 	radio_verified = false
