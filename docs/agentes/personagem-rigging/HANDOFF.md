@@ -46,3 +46,7 @@ Próximo passo da frente é verificar a origem e licença dos modelos e bibliote
 ## Evidência gráfica de 2026-12-28
 
 A pose foi inspecionada na [captura da enfermaria](../../evidencias/paciente-pose.png). O personagem ainda usa geometria primitiva. A substituição do modelo continua pendente.
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/personagem-rigging.md) e [catálogo](../../../dead_caseConcepts/README.md). Use as pranchas 03/05/32/17 primeiro como referências de movimento, transição e contato. Só depois, no marco de arte, trate as pranchas de anatomia/roupa/LOD e escolha de variante feminina. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.

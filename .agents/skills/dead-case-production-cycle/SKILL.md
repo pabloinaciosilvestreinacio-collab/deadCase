@@ -17,6 +17,8 @@ Use em retomadas, implementação e revisão de lotes do Dead Case. Não é auto
 P0 estabilidade e P7 QA/otimização contínuos. Conforme decisão humana de 29/12, P4 gameplay e P1 funcional (controle, animações, IA e interações) imediatamente após os bloqueios P0. Depois P3/P4 loop e investigações A–G com consequência, seguida das demais frentes elegíveis P1 visual, P2 mapa/arquitetura/interiores, P5 objetos/atmosfera e P6 menu/HUD/UX, sem cancelar itens. Siga a ordem mais recente no contrato e no plano; arte não deve desviar o lote de gameplay. Não marque um item concluído apenas porque um teste passou. Se um bloqueio de arte ou hardware exigir revisão humana, registre e prossiga nas tarefas independentes. Preserve todos os itens na matriz.
 
 ## Lote de trabalho
+Antes do lote, abra `dead_caseConcepts/README.md` e os recortes por agente pertinentes. Leia visualmente as pranchas DC-C ligadas ao objetivo, use-as como briefing e registre IDs e evidência comparável no aceite; se ausentes na frente, consulte origin/main. Não carregar as 30 imagens a cada patch; não importar o acervo, não adotar textos inventados, não mudar a ordem P0/P4/P1 funcional.
+
 1. Escolha 1–3 entregas relacionadas, pelo valor, ordem e dependências. Declare em uma linha o ID P, IDs do contrato de aceite, lacuna e critério.
 2. Reuse implementação e assets licenciados existentes. Consulte a skill `dead-case-research-focus` somente quando houver dúvida que mude a decisão.
 3. Inspecione código por símbolo/grep/diff, faça a menor alteração coerente, preserve contratos de save, input, colisões e UI. Não reescreva sistemas já funcionais.

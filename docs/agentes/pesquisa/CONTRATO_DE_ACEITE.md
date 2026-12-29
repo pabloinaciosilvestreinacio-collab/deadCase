@@ -213,3 +213,6 @@ V = observação em quadros do playtest; C = confirmado em leitura de código/ce
 - L11 L: registrar teste cego por setor, tempo ativo vs pausa, tentativas, escolhas, mortes, confusão, retorno e desejo de continuar. A meta não se comprova aumentando duração forçadamente.
 - L12 L: controle de escopo. Próxima sessão deve utilizar skills compactas existentes, um único checkpoint e pequenos lotes; nenhuma nova pesquisa genérica ou remodelagem visual extensa antes de aprovar gameplay.
 
+## Acervo visual complementar (29/12, 15h03)
+
+[Catálogo e distribuição por agentes](../../../dead_caseConcepts/README.md) é a fonte suplementar de referências visuais para os lotes P0–P7. Aplique os DC-C IDs pertinentes e gates adicionais sem substituir os 122 IDs de auditoria, a Bíblia, os critérios de aceite ou a sequência vigente. Para cada entrega, cite as pranchas efetivamente consultadas, a interpretação ou desvio de cânone e a prova na build padrão. Prancha não é teste, importação nem aprovação. Se faltar a pasta em branch antiga, consulte origin/main. Não importar o acervo no runtime, nem usar os três arquivos CONVERGE.

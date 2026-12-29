@@ -43,3 +43,7 @@
 - **Plano-mestre:** [`docs/planos/em-execucao/2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
 - **Bugs e erros:** backlog único em [`docs/BUGS.md`](../../BUGS.md), dono `correcao-bugs`; pistas do BUG-002 (dano de arma em infectados) estão na entrada do bug. Não corrigir bug do jogo existente por conta própria sem combinar: registrar/avisar `correcao-bugs`.
 - **Contrato com outras frentes:** não editar `scripts/game_ui.gd`, `scripts/minimap.gd` e `scenes/ui/` (frentes `ui` e `interfaces-jogador`); mudanças em `player.gd`/`infected.gd`/`actor.gd` para rigging são compartilhadas com `personagem-rigging`; patches de `correcao-bugs` nesses arquivos chegam com aviso no handoff.
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/godot-prototipo.md) e [catálogo](../../../dead_caseConcepts/README.md). Priorize DC-C01, 03, 05, 17, 32, 08 e 12 no lote funcional conforme os bloqueios. Mais tarde aplicar arquitetura, água, iluminação, objetos e mapa com desempenho medido. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.

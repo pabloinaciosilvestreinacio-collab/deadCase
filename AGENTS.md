@@ -17,6 +17,10 @@ Este arquivo é a porta de entrada e a fonte única de verdade para qualquer age
 - Ao registrar uma entrega, indique no histórico/handoff que a bíblia foi consultada e qual bloco foi conferido (iconografia/UI, mood cores, geometria, ambiência ou época 2003).
 - Não edite nem substitua os arquivos de `docs/referencias/` por conta própria: mudanças na bíblia passam pela `coordenacao` e pelo humano.
 
+## Conceitos visuais por agente (leitura obrigatória)
+
+- [Acervo `dead_caseConcepts/`](dead_caseConcepts/README.md): 30 pranchas de DEAD CASE catalogadas, com índice por papel e IDs DC-C. A pasta contém referências, não assets da build. Em nova sessão leia o índice e, em cada lote, abra as pranchas pertinentes ao papel; também para engenharia, QA e subagentes. Inclua os IDs no briefing e no registro de aceite. O catálogo indica o conteúdo a aproveitar, as divergências de cânone e a prova necessária. Não copie textos ou nomes inventados. Os 3 arquivos de CONVERGE são explicitamente fora do escopo. A Bíblia original e as decisões humanas mais recentes continuam governando; as prioridades atuais e o cânone não mudam. Na frente de produção, consulte `origin/main` se ainda não tiver o índice e as pranchas, sem reset/merge automático.
+
 ## Prioridades e tomada de decisão (leitura obrigatória)
  
 - **Todos os agentes, inclusive orquestradores e subagentes, devem ler o [plano de prioridades P0–P7 da Operação Cabana 07](docs/planos/em-execucao/2026-12-28-cabana07-prioridades.md) antes de decidir, planejar, executar ou revisar uma tarefa.** O orquestrador inclui o link e a prioridade aplicável em cada delegação. Consulte também a [matriz de rastreabilidade](docs/MATRIZ_RASTREABILIDADE.md), `docs/BUGS.md`, o handoff e a direção de produção (`docs/PRODUCAO_07.md`, quando presente na branch).

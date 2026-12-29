@@ -43,3 +43,7 @@
 ## Atualização de 2026-12-28
 
 O BUG-003 recebeu correção de projeção do raio em `player.gd`. A importação e 90 frames headless passaram. Falta validar seleção e obstáculos em gameplay gráfico.
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/correcao-bugs.md) e [catálogo](../../../dead_caseConcepts/README.md). Use câmera/física, locomoção, interações, IA, extração e loop como roteiros de regressão da build padrão. Não aprovar uma correção só por semelhança visual. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.

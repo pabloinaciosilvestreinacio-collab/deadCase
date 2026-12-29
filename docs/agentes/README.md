@@ -59,3 +59,7 @@ Para criar:
 - Se um subagente for promovido a agente de longo prazo, crie a pasta dele, registre-o no índice e anote a promoção no histórico do solicitante.
 - Pausar ou encerrar um agente não apaga a pasta: atualize o status no índice e no handoff para preservar a memória.
 - Regras gerais do repositório ficam no `AGENTS.md`; aqui e nas pastas dos agentes ficam apenas o que é específico de cada papel.
+
+## Acervo de conceitos de 29/12
+
+[Índice completo e distribuição por papel](../../dead_caseConcepts/README.md). Cada handoff possui link direto ao próprio índice; o orquestrador e a pesquisa cobram os DC-C IDs relevantes e provas na matriz/handoff. O acervo não antecipa arte em relação a P0/P4/P1 funcional e não muda o cânone.

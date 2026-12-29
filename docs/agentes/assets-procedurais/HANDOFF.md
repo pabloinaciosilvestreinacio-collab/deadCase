@@ -34,3 +34,7 @@
 - **Plano-mestre:** [`docs/planos/em-execucao/2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
 - **Créditos atuais:** [`docs/ASSET_CREDITS.md`](../../ASSET_CREDITS.md)
 - **Assets existentes no jogo:** `assets/models/polyhaven/` (3 glTF: caixote, lampião, pedras) e `assets/textures/` (Poly Haven 1K + PNGs locais).
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/assets-procedurais.md) e [catálogo](../../../dead_caseConcepts/README.md). Use os conceitos de arquitetura/mobiliário/objetos/rig como briefing para proporções, texturas, época e materiais; não importar a prancha como asset nem antecipar remodelagem durante gameplay. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.

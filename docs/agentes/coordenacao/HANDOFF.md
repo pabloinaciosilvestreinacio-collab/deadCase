@@ -53,3 +53,7 @@ O [plano obrigatório P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prio
 ## Atualização — 28/12, 22h08 Fortaleza
 
 Criado o consultor permanente [pesquisa](../pesquisa/HANDOFF.md), com base completa de referências, memórias e perfil Codex `dead_case_research`. A produção consulta o agente antes de decisões relevantes, sempre subordinada ao plano P0–P7; ler a pesquisa diretamente se o perfil não estiver disponível. Não reiniciar Studio ou interromper tarefa elegível. O guia integral e o agente estão em main; incorporar os commits de documentação com segurança ao retomar a frente cloud.
+
+## Conceitos visuais obrigatórios — 29/12, 15h03
+
+[Leitura por papel](../../../dead_caseConcepts/por-agente/coordenacao.md) e [catálogo](../../../dead_caseConcepts/README.md). Fazer a distribuição por lote, guardar conflitos, garantir que as referências de todas as especialidades apareçam no aceite sem abrir nova frente. Verificar P0/P7 contínuos e P4/P1 funcional primeiro. Abra as imagens relevantes ao lote, cite DC-C IDs no handoff/matriz e compare com evidência real. Não consumir todo o acervo a cada patch. Sem expansão de escopo ou mudança de prioridade.

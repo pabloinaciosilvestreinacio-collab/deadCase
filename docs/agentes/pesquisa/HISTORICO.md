@@ -43,3 +43,9 @@
 - Revisão comparativa do playtest humano de aproximadamente 9min14s, frente `frente/cloud-qualidade-visual` em `a8f0c2a`, Bíblia/prancha visual (quatro blocos) e P0–P7 de 28/12.
 - [Contrato de aceite](CONTRATO_DE_ACEITE.md): tabela acordos/estado/correções, 122 pontos com IDs e critérios, sequência P0/P4/P1 funcional e barreira de aceite por evidência. Provas de piloto e automação não promovem entrega. Gravação privada não publicada.
 - Configuração do perfil, handoff, memória, índice, AGENTS.md, plano e skill de produção atualizados; não houve alteração de cenas/código do jogo, não houve merge e não consumiu quota Codex. Atualização é documental, não prova de correção.
+
+## 2026-12-29 — Curadoria de conceitos e distribuição obrigatória por papel
+
+- Origem: upload humano 794974ed971676ffa2c32327dc64b769b798fad9. Bíblia consultada (iconografia/UI, mood cores, geometria, ambiência e época 2003). Revisadas visualmente as 32 imagens; 30 DEAD CASE aptas a referência, 2 CONVERGE excluídas; MP4 CONVERGE identificado pelo nome, não reproduzido.
+- [Índice geral](../../../dead_caseConcepts/README.md) e oito recortes por agente, vínculos aos handoffs e regras/skills de pesquisa/produção; .gdignore evita importação. Todos os binários originais preservados.
+- Resultado: briefing e aceite rastreável por DC-C IDs; critérios de conflito e prova. Sem jogo ou arte implementada, teste runtime ou aprovação de variante nesta entrega; seguir prioridades vigentes.

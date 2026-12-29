@@ -26,3 +26,5 @@
 - Sem validação visual ou dados inventados. Registrar distinção entre proposta, inspeção de fonte, import, execução e teste físico.
 
 - Decisão humana de 28/12, 23h25: acervo de campanha V2/V3/V4 e pipeline narrativo adormecido até reativação explícita; manter a Cabana 07 e suas obrigações aprovadas. Não converter pesquisa arquivada em tarefas ativas.
+
+- 29/12, 15h03: [acervo de conceitos por papel](../../../dead_caseConcepts/README.md), inspeção de 32 imagens: 30 DEAD CASE, 2 CONVERGE e um MP4 identificado por título como CONVERGE. Registrar DC-C IDs e comparação em lote. Arte não atropela jogabilidade/animações; textos/números/nomes gerados não viram cânone; as duas variantes femininas ainda exigem decisão visual. Arquivos CONVERGE ficam fora dos briefings.

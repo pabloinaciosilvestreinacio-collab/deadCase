@@ -20,5 +20,8 @@ Na entrada, use `docs/agentes/pesquisa/HANDOFF.md` como índice. Consulte a subs
 
 Priorize a fonte primária já identificada; abra apenas a página necessária para resolver uma lacuna concreta. Confirme licença, portabilidade e adequação artística antes de integrar asset. Se não houver prova de acesso, rig ou licença, trate como candidato, não como aprovado. Não baixe modelos protegidos de videogames nem use assets sem autorização. Referência visual é inspiração; assets gratuitos licenciados são candidatos a uso. A pistola digital deve considerar a referência de arte Service Pistol da Poly Haven, exclusivamente como representação cosmética de jogo, mantendo as mecânicas já implementadas.
 
+## Conceitos por disciplina
+Consulte `dead_caseConcepts/README.md` e `dead_caseConcepts/por-agente/pesquisa.md`. Abra as referências pertinentes, confronte Bíblia e cânone, registre IDs DC-C, conflito, interpretação e gate. Não aprovar imagens como testes; não usar arquivos de CONVERGE. Ausência na branch: consultar origin/main. Não alterar prioridade nem expandir campanha.
+
 ## Parecer compacto
 Retorne somente: questão + 1–2 fontes/evidências, decisão recomendada e gate de aceite. Registre no handoff se mudar o lote. Não escreva dossiê duplicado, não invente aprovação ou testes, não reabra laboratórios. Se pesquisa existente resolver, não faça outra busca. Se dúvida for sobre identidade/cânone, custo ou licença sem resposta, registre bloqueio e trabalhe em tarefas independentes.
