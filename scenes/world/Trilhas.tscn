@@ -38,7 +38,7 @@ modulate = Color(0.99,0.87,0.65,1)
 visibility_range_end = 24.0
 [node name="Seta1_1" type="Label3D" parent="."]
 position = Vector3(3.8,1.33,24.465)
-text = "SUPPLIES   >"
+text = "STORAGE   >"
 font_size = 48
 pixel_size = 0.0041
 outline_size = 4

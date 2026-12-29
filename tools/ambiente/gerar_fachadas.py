@@ -295,7 +295,7 @@ def wayfinding():
     # Os textos são lidos de frente, voltados para quem vem do sul.
     markers=[
         (-3.8,24.4,"RECEPTION   >","<   CABIN 07"),
-        (3.8,24.4,"<   RECEPTION","SUPPLIES   >"),
+        (3.8,24.4,"<   RECEPTION","STORAGE   >"),
         (-16.4,8.5,"<   CABIN 07","<   LAKE DOCK"),
         (15,8.5,"STORAGE   >","FIRST AID   >"),
         (15.4,-10.7,"FIRST AID   >","<   GENERATOR"),

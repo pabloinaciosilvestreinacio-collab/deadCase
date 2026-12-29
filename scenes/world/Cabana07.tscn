@@ -1,5 +1,6 @@
-[gd_scene load_steps=182 format=3]
+[gd_scene load_steps=183 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/world/MapaVisitante.tscn" id="tourist"]
 [ext_resource type="PackedScene" path="res://assets/characters/brute/brute.glb" id="model_brute"]
 [ext_resource type="PackedScene" path="res://assets/characters/stalker/stalker.glb" id="model_stalker"]
 [ext_resource type="PackedScene" path="res://scenes/props/Interactable.tscn" id="1_interactable"]
@@ -1629,3 +1630,7 @@ human_model = ExtResource("model_brute")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.000, 0.000, -24.000)
 move_speed = 1.6
 health = 120
+
+[node name="MapaVisitante" parent="." instance=ExtResource("tourist")]
+position = Vector3(5.5,1.51,27)
+rotation = Vector3(0,-0.68,0)

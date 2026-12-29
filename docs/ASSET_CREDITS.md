@@ -101,3 +101,6 @@ Do mesmo [pacote oficial MakeHuman](https://static.makehumancommunity.org/assets
 
 ### Parceiro e paciente
 Variantes originais do gerador com as fontes MakeHuman, short01, short04, olhos, sobrancelhas, polo, calça, botas e materiais de patrulha creditados acima. Animações próprias de caminhada e repouso na chegada e postura sentada do paciente.
+
+### Chegada de outono
+Prancha, suporte, folhagem e árvores de autoria do projeto. Mapa renderizado com DejaVu Sans pelo Inkscape a partir das coordenadas do próprio jogo. Nenhum arquivo de fonte é distribuído.

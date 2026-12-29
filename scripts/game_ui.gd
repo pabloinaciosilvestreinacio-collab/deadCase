@@ -463,7 +463,14 @@ func _build_ui() -> void:
 	j_close.pressed.connect(func(): _close_modal())
 	case_list = VBoxContainer.new()
 	timeline_label = _label("", 16, Color("e6dbc5"))
-	var map_center := CenterContainer.new()
+	var map_center := HBoxContainer.new()
+	map_center.alignment = BoxContainer.ALIGNMENT_CENTER
+	var tourist_map := TextureRect.new()
+	tourist_map.texture = preload("res://assets/environment/orientacao/mapa.png")
+	tourist_map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tourist_map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tourist_map.custom_minimum_size = Vector2(365,297)
+	map_center.add_child(tourist_map)
 	journal_map = Control.new()
 	journal_map.set_script(load("res://scripts/minimap.gd"))
 	journal_map.process_mode = Node.PROCESS_MODE_DISABLED
@@ -786,6 +793,11 @@ func _journal_page(index: int) -> void:
 			else:
 				GameState.open_document(data[0],"Ainda faltam ligações. Consulte as evidências e compare os registros.")
 		)
+
+
+func show_resort_map() -> void:
+	_show_journal()
+	_journal_page(3)
 
 
 func _show_journal() -> void:
