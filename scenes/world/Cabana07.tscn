@@ -30,6 +30,15 @@
 [ext_resource type="PackedScene" path="res://scenes/world/ArchitectureFixes.tscn" id="6_architecture"]
 [ext_resource type="PackedScene" path="res://scenes/world/ModelEnhancements.tscn" id="7_models"]
 
+[ext_resource type="Shader" path="res://assets/environment/clareira.gdshader" id="soil_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/polyhaven/forest_ground_06_diff_1k.jpg" id="soil_leaf"]
+
+[sub_resource type="ShaderMaterial" id="Rastros"]
+shader = ExtResource("soil_shader")
+shader_parameter/soil = ExtResource("tex_gravel")
+shader_parameter/litter = ExtResource("soil_leaf")
+shader_parameter/relief = ExtResource("tex_gravel_nor")
+
 [sub_resource type="StandardMaterial3D" id="Mat_Ground"]
 albedo_color = Color(0.32, 0.36, 0.30, 1)
 albedo_texture = ExtResource("tex_ground")
@@ -1463,10 +1472,54 @@ collision_mask = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.000, 0.035, -31.000)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Extraction_Clearance"]
 mesh = SubResource("BM_76_Extraction_Clearance")
-material_override = SubResource("Mat_Road")
+material_override = SubResource("Rastros")
 cast_shadow = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Extraction_Clearance"]
 shape = SubResource("BS_76_Extraction_Clearance")
+
+[node name="AbetoResgate0" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-32,0,-28)
+rotation = Vector3(0,0.00,0)
+
+[node name="AbetoResgate1" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-31,0,-33)
+rotation = Vector3(0,2.40,0)
+
+[node name="AbetoResgate2" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-32.5,0,-32)
+rotation = Vector3(0,4.80,0)
+
+[node name="AbetoResgate3" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-30.5,0,-36)
+rotation = Vector3(0,7.20,0)
+
+[node name="AbetoResgate4" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-27.1,0,-38)
+rotation = Vector3(0,9.60,0)
+
+[node name="AbetoResgate5" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-23,0,-38.5)
+rotation = Vector3(0,12.00,0)
+
+[node name="AbetoResgate6" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-21,0,-39.6)
+rotation = Vector3(0,14.40,0)
+
+[node name="AbetoResgate7" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-17,0,-37.7)
+rotation = Vector3(0,16.80,0)
+
+[node name="AbetoResgate8" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-14,0,-36.5)
+rotation = Vector3(0,19.20,0)
+
+[node name="AbetoResgate9" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-13,0,-34)
+rotation = Vector3(0,21.60,0)
+
+[node name="AbetoResgate10" parent="." instance=ExtResource("5_tree")]
+position = Vector3(-12,0,-31.8)
+rotation = Vector3(0,24.00,0)
 
 [node name="RescueVehicle_Body" type="StaticBody3D" parent="."]
 collision_layer = 1

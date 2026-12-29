@@ -156,3 +156,5 @@ P7 • Repetição final das quatro rotas após acabamento do gerador e restriç
 [12 capturas, licença, hashes e reprodução](evidencias/rocketbox/README.md). Candidata Security_Female_01 em laboratório, preservando personagem ativa. Corrigida sobreposição na flexão, sem aprovação estética. Próximo teste com retarget de locomoção, mãos e pés, antes de adaptar uniforme ou replicar.
 
 P1 • [Uniforme e quatro movimentos em Main](evidencias/rocketbox/README.md). Candidata isolada, sem mudança na personagem ativa. Piso corrigido por malha, contato horizontal, mãos, material e equipamento pendentes. P7 sem medição de FPS por captura pausada.
+
+P2 • Segunda revisão da clareira. Pistas de rodagem, lama e transição de folhiço em shader Compatibility, onze abetos com colisão no perímetro. [Aberta](evidencias/servico/chuva-clareira.jpg), [veículo](evidencias/servico/chuva-veiculo.jpg), [baliza](evidencias/servico/chuva-sinal.jpg). Percurso gráfico de serviço com seis documentos e extração. Reavaliar brilho e custo em hardware real.
