@@ -7,6 +7,7 @@
 - **2026-12-28 — Modelagem procedural em Godot:** texturas de variante por zonas de UV (script Pillow `gerar_variantes.py`, sem numpy) e equipamentos por osso em código (`CharacterGear`); sem dependência de arquivos externos.
 - **2026-12-29 — Arquétipos de infectado separados do combate:** `variant` continua só com números (vida/velocidade/dano); `archetype` (`auto`/`police`/`patient`/`tactical`) define visual e escala. `Cabana07.tscn` ganhou `archetype` em `Infected_Trail` (tactical) e `Infected_Infirmary` (patient) — exceção combinada.
 - **2026-12-29 — Skill Blender avaliada:** `blender-image-to-3d` exige Blender 4.2+ headless, ausente na máquina; a modelagem seguiu procedural em Godot. Se o humano instalar Blender, a skill pode refinar malhas/gear a partir da imagem da policial.
+- **2026-12-29 — Modelos Quaternius aprovados pelo humano e integrados na `main`:** o humano decidiu no chat que os modelos Quaternius já entregues "estão melhores" e autorizou a remodelagem dos personagens na `main` atual (exceção pontual à pausa de produção do `origin/main` `a81309a`, registrada no HANDOFF/HISTORICO). A `main` passou a conter o elenco 3D animado (jogadora policial, NPCs e infectados) no lugar das malhas primitivas; a *frente* `frente/remodelagem-personagem` (MakeHuman) não foi integrada nem descartada — segue parada em `origin/frente/remodelagem-personagem`.
 
 ## Aprendizados e restrições
 
@@ -25,5 +26,5 @@
 
 - Um commit por etapa coerente; Conventional Commits em pt-BR; registrar o assunto no `HISTORICO.md`.
 - Registrar origem e licença em `docs/ASSET_CREDITS.md`; consultar a bíblia e citar o bloco conferido no histórico/handoff.
-- Trabalhar em `.worktrees/personagem-rigging` (branch `frente/personagem-rigging`); integração em `main` é da `coordenacao`.
+- Trabalhar em `.worktrees/personagem-rigging` (branch `frente/personagem-rigging`); integração em `main` é da `coordenacao`, salvo autorização explícita do humano (registrar no handoff/histórico).
 - `player.gd` é compartilhado com `godot-prototipo`: mexer só no necessário e avisar no handoff.

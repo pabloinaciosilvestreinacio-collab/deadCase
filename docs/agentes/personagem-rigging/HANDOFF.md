@@ -1,7 +1,7 @@
 # Handoff — personagem-rigging
 
 - **Papel:** importar os personagens para o Godot 4.8, montar/revisar rig humanoide e animações mais complexas e integrá-los ao jogador, NPCs e infectados.
-- **Status:** ativo — entrega concluída na branch `frente/personagem-rigging`, aguardando integração da `coordenacao` em `main`
+- **Status:** ativo — entrega integrada em `main` em 2026-12-29; plano em `docs/planos/executados/`
 - **Atualizado em:** 2026-12-29
 - **Último harness/modelo:** OpenCode / DeepSeek V4.1 Flash
 - **Worktree:** `.worktrees/personagem-rigging` · **Branch:** `frente/personagem-rigging`
@@ -14,12 +14,13 @@
 - **NPC `employee`:** homem barbudo (`Hair_SimpleParted` + `Hair_Beard`, tons grisalhos) com `variants/body_npc.png`; animações `idle`/`talk`. **`injured_survivor`:** mulher de camisola clara manchada (`body_survivor.png`, `Hair_Long`), deitada de costas na maca pelo próprio rig (`visual.position`/`rotation_degrees` em `actor.gd`; a antiga pose primitiva de 2026-12-28 foi substituída).
 - **Infectados (`Infected.tscn`):** `archetype` exportado (`auto`/`police`/`patient`/`tactical`; `auto` segue `variant`: common→police, stalker→patient, brute→tactical). `police` = `body_infected_police.png` + `Hair_SimpleParted` + `gear = "police"`; `patient` = base feminina + `body_infected_patient_f.png` + `Hair_Long`; `tactical` = base masculina + `body_infected_tactical.png` + `Hair_Buzzed` + `gear = "tactical"` (colete com "POLICE" e ombreiras). Animações `idle`/`walk`/`attack`/`hit`/`death`. Vida/velocidade/dano continuam vindo de `variant`.
 - `scenes/world/Cabana07.tscn` recebeu **apenas** duas propriedades `archetype`: `Infected_Trail = "tactical"` e `Infected_Infirmary = "patient"`.
-- Validação: `godot --headless --quit-after 120` no `Main.tscn` sai com código 0 e sem erros; renderizações em GL Compatibility confirmaram elenco, close-ups, jogadora em terceira pessoa e infectado no mundo; todos os clipes do jogador e os ciclos de dano/morte dos infectados foram executados via script de verificação. Sem medição formal de FPS (malhas ~15–25k triângulos + 4–6 materiais por personagem; texturas 1K).
+- Validação (pós-merge com `origin/main` `a81309a`, commit `ebb50ea`): `--import`, `Main.tscn` headless `--quit-after 120` (exit 0; só o warning pré-existente de UID do glTF Poly Haven), `tests/pose_paciente.gd` (`resultado=true`) e `tests/integracao_cabana.gd` (31 verificações, 0 falhas). Renderizações em GL Compatibility (antes do merge) confirmaram elenco, close-ups, jogadora em terceira pessoa e infectado no mundo. Sem medição formal de FPS (malhas ~15–25k triângulos + 4–6 materiais por personagem; texturas 1K).
+- **Integração em `main`:** fast-forward de `origin/main` para o commit de encerramento desta entrega em 2026-12-29, sob autorização explícita do humano (ver seção de exceção abaixo). Plano movido para `docs/planos/executados/2026-12-27-personagem-rigging.md`.
 
 ## Próximos passos
 
-1. `coordenacao`: revisar e integrar `frente/personagem-rigging` em `main`; ao integrar, avaliar mover este plano para `docs/planos/executados/` (seção Resultado já preenchida).
-2. `godot-prototipo`: revisar `scripts/player.gd` (compartilhado) — mudanças restritas a rig/animações/arma (`PLAYER_CLIPS`, `WEAPON_ROOT`, `_build_animations`, `_animate_player`, `_fire` usando `project_ray_normal` do centro da tela) — e validar o bug de dano das armas em infectados junto com o novo rig.
+1. `godot-prototipo`: revisar `scripts/player.gd` (compartilhado) — mudanças restritas a rig/animações/arma (`PLAYER_CLIPS`, `WEAPON_ROOT`, `_build_animations`, `_animate_player`, `_fire` usando `project_ray_normal` do centro da tela) — e validar o bug de dano das armas em infectados junto com o novo rig.
+2. Humano/QA: revisão visual presencial e medição de FPS no hardware real com o elenco novo na build padrão.
 3. Avaliar em rodada futura, se o humano instalar Blender 4.2+, refinar malhas/equipamentos com a skill `blender-image-to-3d` a partir da imagem de referência da policial.
 4. Opcional: adicionar mochila procedural à sobrevivente (arquétipo "sobrevivente com mochila" da bíblia) e mais variedade à horda.
 
@@ -31,7 +32,7 @@
 
 ## Contexto para retomar
 
-- **Plano:** [`docs/planos/em-execucao/2026-12-27-personagem-rigging.md`](../../planos/em-execucao/2026-12-27-personagem-rigging.md)
+- **Plano (concluído):** [`docs/planos/executados/2026-12-27-personagem-rigging.md`](../../planos/executados/2026-12-27-personagem-rigging.md)
 - **Plano-mestre:** [`docs/planos/em-execucao/2026-12-27-fase-1-prototipo.md`](../../planos/em-execucao/2026-12-27-fase-1-prototipo.md)
 - **Assets:** `assets/characters/{base,hair,animations,variants}/`; **cenas:** `scenes/characters/humanoid_{male,female}.tscn`, `scenes/player/Player.tscn`, `scenes/actors/{Actor,Infected}.tscn`.
 - **Scripts da frente:** `scripts/character_model.gd`, `scripts/character_animations.gd`, `scripts/character_gear.gd`.

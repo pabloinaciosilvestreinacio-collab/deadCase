@@ -27,7 +27,7 @@ Levar o protótipo atual do Dead Case a um estado mais estável, leve e apresent
 | --- | --- | --- | --- |
 | Render, mundo e integração | `godot-prototipo` | [`2026-12-27-prototipo-godot.md`](2026-12-27-prototipo-godot.md) | Render mais leve, mundo menos quadrado e integração de rigging e assets no jogo |
 | Correção de bugs e erros | `correcao-bugs` | [`2026-12-27-correcao-bugs.md`](2026-12-27-correcao-bugs.md) | Backlog em `docs/BUGS.md` triado, bugs/erros corrigidos com causa raiz e teste (console limpo, dano de arma em infectados) |
-| Personagem e rigging | `personagem-rigging` | [`2026-12-27-personagem-rigging.md`](2026-12-27-personagem-rigging.md) | Personagem 3D importado, rig e animações mais complexas integrados |
+| Personagem e rigging | `personagem-rigging` | [`2026-12-27-personagem-rigging.md`](../executados/2026-12-27-personagem-rigging.md) (concluído) | Personagem 3D importado, rig e animações mais complexas integrados |
 | UI | `ui` | [`2026-12-27-ui.md`](2026-12-27-ui.md) | HUD, menus, diálogos, prompts, minimapa e identidade visual finalizados |
 | Interfaces do jogador | `interfaces-jogador` | [`2026-12-27-interfaces-jogador.md`](2026-12-27-interfaces-jogador.md) | Inventário, diário, leitor de documentos e itens revisados e finalizados |
 | Assets procedurais | `assets-procedurais` | [`2026-12-27-assets-procedurais.md`](2026-12-27-assets-procedurais.md) | Assets do Asset Forge catalogados e entregues em lotes para integração |

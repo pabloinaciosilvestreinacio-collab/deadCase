@@ -12,7 +12,6 @@ Planos aprovados e em andamento agora. Um arquivo por plano, seguindo [`../_mode
 | --- | --- | --- |
 | [`2026-12-27-fase-1-prototipo.md`](2026-12-27-fase-1-prototipo.md) | `coordenacao` | Plano-mestre da fase: frentes, dependências, integração em `main` e critérios de conclusão |
 | [`2026-12-27-prototipo-godot.md`](2026-12-27-prototipo-godot.md) | `godot-prototipo` | Render mais leve, mundo menos quadrado e integração de rigging e assets |
-| [`2026-12-27-personagem-rigging.md`](2026-12-27-personagem-rigging.md) | `personagem-rigging` | Personagem principal 3D, rig e animações mais complexas |
 | [`2026-12-27-ui.md`](2026-12-27-ui.md) | `ui` | HUD, menus, diálogos, prompts, minimapa e identidade visual |
 | [`2026-12-27-interfaces-jogador.md`](2026-12-27-interfaces-jogador.md) | `interfaces-jogador` | Inventário, diário de evidências, leitor de documentos e itens |
 | [`2026-12-27-correcao-bugs.md`](2026-12-27-correcao-bugs.md) | `correcao-bugs` | Backlog [`docs/BUGS.md`](../../BUGS.md), correção de bugs/erros e regressões |

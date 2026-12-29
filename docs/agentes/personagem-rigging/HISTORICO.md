@@ -3,7 +3,7 @@
 ## 2026-12-27 — Papel criado e contrato de personagem mapeado pela coordenação
 
 - **Harness/modelo:** coordenação (OpenCode / DeepSeek V4.1 Flash); a frente ainda não abriu sessão própria
-- **Plano:** [`2026-12-27-personagem-rigging.md`](../../planos/em-execucao/2026-12-27-personagem-rigging.md)
+- **Plano:** [`2026-12-27-personagem-rigging.md`](../../planos/executados/2026-12-27-personagem-rigging.md)
 - **O que foi feito:** lidos `scripts/player.gd`, `scripts/infected.gd`, `scripts/actor.gd`, `scenes/player/Player.tscn` e cenas de atores; mapeados os caminhos de nós e as animações procedurais existentes; importado o baseline (`f144b2b`).
 - **Resultado:** contrato de integração documentado; nenhum asset importado ou código alterado.
 - **Commits:** `f144b2b` — feat(prototipo): importar baseline do protótipo Godot 4.8
@@ -22,7 +22,7 @@
 ## 2026-12-29 — Elenco 3D animado integrado (jogadora policial, NPCs e infectados)
 
 - **Harness/modelo:** OpenCode / DeepSeek V4.1 Flash
-- **Plano:** [`2026-12-27-personagem-rigging.md`](../../planos/em-execucao/2026-12-27-personagem-rigging.md)
+- **Plano:** [`2026-12-27-personagem-rigging.md`](../../planos/executados/2026-12-27-personagem-rigging.md)
 - **Bíblia de referências:** consultada (`docs/BIBLIA_REFERENCIAS.md` + prancha `docs/referencias/biblia-de-referencias-preview.jpg`); bloco conferido: **Geometria (personagens)** — sobrevivente feminina, homem mais velho barbudo, sobrevivente tático, policial infectado, infectado de colete "POLICE", paciente de roupa clara — e **Época 2003** para o vestuário/equipamento.
 - **Referências, agentes e skills:** usados a bíblia, o histórico/memórias do agente `personagem-rigging` e a imagem de referência da policial fornecida pelo humano; a skill `blender-image-to-3d` foi carregada, mas o Blender 4.2+ não está instalado na máquina, então a modelagem 3D foi feita pela pipeline procedural do repositório (texturas de variante por zonas de UV + equipamentos `CharacterGear` em código) sobre os rigs Quaternius CC0.
 - **O que foi feito:**
@@ -35,3 +35,14 @@
 - **Resultado:** elenco 3D animado em jogo; `Main.tscn` headless (`--quit-after 120`) sem erros/warnings; verificação de clipes do jogador, variantes de infectados (dano/morte) e atores OK; renderizações em GL Compatibility aprovadas visualmente (elenco, close-ups, TPS da jogadora, infectado no mundo).
 - **Commits:** `6be0f0b` (assets Quaternius + texturas procedurais), `4002e84` (modelo/animações/gear + wrappers), `7e68683` (cenas/scripts + `Cabana07.tscn`), commit de docs desta entrega; branch `frente/personagem-rigging` com push.
 - **Próximo passo:** `coordenacao` integrar em `main`; `godot-prototipo` revisar `scripts/player.gd` (compartilhado) e o dano de arma em infectados; opcionalmente instalar Blender para refinar com `blender-image-to-3d`.
+
+## 2026-12-29 — Integração na `main` atual (`a81309a`) autorizada pelo humano
+
+- **Harness/modelo:** OpenCode / DeepSeek V4.1 Flash
+- **Bíblia de referências:** consultada de novo (`docs/BIBLIA_REFERENCIAS.md` + prancha); blocos conferidos: **Geometria (personagens)** e **Época 2003** do vestuário/equipamento.
+- **Decisão humana:** o humano pediu explicitamente para trabalhar com os modelos Quaternius já entregues ("esses estão melhores") e fazer a remodelagem dos personagens na `main` atual, autorizando exceção pontual à pausa de produção do `origin/main` (`a81309a`). Sem runtime supervisionado Sol/Luna nesta exceção; nenhuma outra frente/prioridade alterada.
+- **O que foi feito:** merge de `origin/main` (`a81309a`) em `frente/personagem-rigging` (`ebb50ea`), com conflito resolvido apenas em `HANDOFF.md`; incorporados os 41 commits (regras, conceitos, prioridades, contrato, testes de integração), preservando as mudanças de rig em `player.gd`, `actor.gd`, `infected.gd`, `Cabana07.tscn` (2 `archetype`) e o teste de pose do rig.
+- **Validação pós-merge:** `--import`; `Main.tscn` headless `--quit-after 120` (exit 0, só warning pré-existente de UID do glTF Poly Haven); `tests/pose_paciente.gd` (`resultado=true`); `tests/integracao_cabana.gd` (31 verificações, 0 falhas, incluindo agachamento, câmera em mira, ruído/rádio, portas, conversa, documentos, resgate, decisão do sobrevivente, gerador, extração e reinício). `.import` alterados pelo import foram restaurados.
+- **Integração:** `frente/personagem-rigging` e `main` atualizados por fast-forward a partir de `a81309a`; plano movido para `docs/planos/executados/2026-12-27-personagem-rigging.md` com Resultado; matriz e índice de agentes atualizados.
+- **Commits:** `ebb50ea` (merge `origin/main`), commit de encerramento/documentação desta integração e push para `origin/frente/personagem-rigging` e `origin/main`.
+- **Próximo passo:** revisão visual presencial humana e medição de FPS no hardware real; `godot-prototipo` revisar `player.gd` e o dano de arma em infectados; opcionalmente Blender para refinar malhas/gear.

@@ -1,6 +1,6 @@
 # Personagem principal e elenco — rigging, animações e modelagem procedural
 
-- **Status:** em execução — entrega concluída na branch, aguardando integração da `coordenacao`
+- **Status:** concluído — entrega integrada em `main` em 2026-12-29
 - **Dono:** `personagem-rigging`
 - **Branch:** `frente/personagem-rigging` · **Worktree:** `.worktrees/personagem-rigging`
 - **Criado em:** 2026-12-27
@@ -56,5 +56,6 @@ Substituir as malhas primitivas de jogador, NPCs e infectados por personagens 3D
 
 - **Data:** 2026-12-29
 - **Entregue:** jogadora policial feminina (corpo feminino Quaternius, cabelo em coque, uniforme naval, cinto de serviço com coldre/bolsas/algemas, distintivo, rádio com antena e patches de ombro), NPC funcionário barbudo, sobrevivente ferida de camisola manchada e infectados com arquétipos `police`/`patient`/`tactical` (colete escuro com "POLICE" e ombreiras). Todos com animações UAL1/UAL2 (jogador: 15 clipes; infectados: idle/walk/attack/hit/death; NPC: idle/talk) e arma presa ao osso `hand_r`.
-- **Commits/links:** `6be0f0b` (packs Quaternius CC0 + texturas procedurais), `4002e84` (CharacterModel/CharacterAnimations/CharacterGear + wrappers), `7e68683` (integração de cenas/scripts + 2 `archetype` em `Cabana07.tscn`), commit de docs desta entrega.
+- **Commits/links:** `6be0f0b` (packs Quaternius CC0 + texturas procedurais), `4002e84` (CharacterModel/CharacterAnimations/CharacterGear + wrappers), `7e68683` (integração de cenas/scripts + 2 `archetype` em `Cabana07.tscn`), `a8a2ac6` (docs/memória/teste da entrega), `ebb50ea` (merge com `origin/main` `a81309a`, preservando 31 verificações de `tests/integracao_cabana.gd`) e commit de encerramento desta integração.
+- **Integração e aceite:** autorizada explicitamente pelo humano no chat em 2026-12-29 ("usar esses modelos que já me deu... quero a remodelagem dos personagens lá"), como exceção pontual à pausa de produção do `origin/main` (`a81309a`); registrada em `HANDOFF.md`/`HISTORICO.md`/`MEMORIAS.md` da frente. Validação pós-merge: `--import`, `Main.tscn` headless `--quit-after 120` (exit 0, apenas o warning pré-existente de UID do glTF Poly Haven), `tests/pose_paciente.gd` (resultado=true) e `tests/integracao_cabana.gd` (31 verificações, 0 falhas). Prioridade: P1/P4 funcional (elenco 3D); bíblia conferida no bloco **geometria** e **época 2003**. Sem medição formal de FPS e sem revisão gráfica presencial humana após o merge.
 - **Aprendizados duráveis:** ver [`MEMORIAS.md`](../../agentes/personagem-rigging/MEMORIAS.md) (frente do modelo = +Z no esqueleto; `BoneAttachment3D` sob nó filho exige `use_external_skeleton` + `external_skeleton` + `bone_name` após entrar na árvore; `archetype` separado de `variant`; Blender ausente na máquina).

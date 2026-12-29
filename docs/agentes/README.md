@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `coordenacao` | [`coordenacao/`](coordenacao/HANDOFF.md) | Plano-mestre, escopos, handoffs, branches e integração em `main` | ativo | OpenCode / DeepSeek V4.1 Flash |
 | `godot-prototipo` | [`godot-prototipo/`](godot-prototipo/HANDOFF.md) | Render mais leve, mundo visualmente menos quadrado e integração de rigging e assets no jogo | ativo (aguardando chat) | — |
-| `personagem-rigging` | [`personagem-rigging/`](personagem-rigging/HANDOFF.md) | Personagens 3D, rig, animações e equipamentos procedurais | ativo (entrega aguardando integração) | OpenCode / DeepSeek V4.1 Flash |
+| `personagem-rigging` | [`personagem-rigging/`](personagem-rigging/HANDOFF.md) | Personagens 3D, rig, animações e equipamentos procedurais | ativo (entrega integrada em `main`) | OpenCode / DeepSeek V4.1 Flash |
 | `ui` | [`ui/`](ui/HANDOFF.md) | Finalização de HUD, menus, diálogos, prompts, minimapa e identidade visual | ativo (aguardando chat) | — |
 | `interfaces-jogador` | [`interfaces-jogador/`](interfaces-jogador/HANDOFF.md) | Inventário, diário de evidências, leitor de documentos e apresentação/ações dos itens | ativo (aguardando chat) | — |
 | `correcao-bugs` | [`correcao-bugs/`](correcao-bugs/HANDOFF.md) | Diagnóstico e correção de bugs/erros, backlog em `docs/BUGS.md` e testes de regressão | ativo (aguardando chat) | — |
@@ -25,7 +25,7 @@ Frentes de código trabalham nas branches `frente/<slug>` e nas worktrees `.work
 | --- | --- | --- | --- |
 | `coordenacao` | `main` | pasta principal do repositório | [`2026-12-27-fase-1-prototipo.md`](../planos/em-execucao/2026-12-27-fase-1-prototipo.md) |
 | `godot-prototipo` | `frente/godot-prototipo` | `.worktrees/godot-prototipo` | [`2026-12-27-prototipo-godot.md`](../planos/em-execucao/2026-12-27-prototipo-godot.md) |
-| `personagem-rigging` | `frente/personagem-rigging` | `.worktrees/personagem-rigging` | [`2026-12-27-personagem-rigging.md`](../planos/em-execucao/2026-12-27-personagem-rigging.md) |
+| `personagem-rigging` | `frente/personagem-rigging` | `.worktrees/personagem-rigging` | [`2026-12-27-personagem-rigging.md`](../planos/executados/2026-12-27-personagem-rigging.md) (concluído) |
 | `ui` | `frente/ui` | `.worktrees/ui` | [`2026-12-27-ui.md`](../planos/em-execucao/2026-12-27-ui.md) |
 | `interfaces-jogador` | `frente/interfaces-jogador` | `.worktrees/interfaces-jogador` | [`2026-12-27-interfaces-jogador.md`](../planos/em-execucao/2026-12-27-interfaces-jogador.md) |
 | `correcao-bugs` | `frente/correcao-bugs` | `.worktrees/correcao-bugs` | [`2026-12-27-correcao-bugs.md`](../planos/em-execucao/2026-12-27-correcao-bugs.md) |
