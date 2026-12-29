@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = Path(__file__).resolve().parent / "fonte"
 VARIANT = os.environ.get("DEADCASE_VARIANT", "protagonista")
 SUITS = {"stalker":"male_casualsuit03", "brute":"male_casualsuit05"}
-if VARIANT not in ("protagonista", "sobrevivente", "infectado", *SUITS):
+CAST = {"paciente": ("seated",), "parceiro": ("idle","walk")}
+if VARIANT not in ("protagonista", "sobrevivente", "infectado", *SUITS, *CAST):
     raise ValueError(VARIANT)
 OUTPUT = ROOT / f"assets/characters/{VARIANT}/{VARIANT}.glb"
 SCALE = 1.85 / 16.9455
@@ -53,6 +54,9 @@ def convert(v):
     elif VARIANT == "infectado":
         x = v.x * (0.92 + 0.15*head)
         z = v.z * (0.97 + 0.05*head)
+    elif VARIANT in CAST:
+        x = v.x * (1.0 + (.036 if VARIANT == "parceiro" else -.04)*head)
+        z = v.z * (1.0 + (.02 if VARIANT == "parceiro" else -.03)*head)
     elif VARIANT == "sobrevivente":
         x = v.x * (1.03 - 0.10*head)
         z = v.z * (1.0 + 0.07*head)
@@ -174,14 +178,14 @@ def in_sleeve(point):
 for g, face in faces:
     center = sum((vertices[i] for i, _ in face), Vector()) / len(face)
     x, y, z = center
-    if VARIANT in ("protagonista", *SUITS) and "eye" in g and "lash" not in g:
+    if VARIANT in ("protagonista", *SUITS, *CAST) and "eye" in g and "lash" not in g:
         continue
     if g != "body":
         layer = "Olhos" if "eye" in g and "lash" not in g else ("Cabelo" if "lash" in g else "Dentes")
     else:
         if (-0.65 < y < 5.88 and abs(x) < 2.5) or y <= -0.65:
             continue
-        if VARIANT not in ("protagonista", *SUITS) and y > 6.7 and y > 7.78 - max(0, 0.8-z) * 0.65:
+        if VARIANT not in ("protagonista", *SUITS, *CAST) and y > 6.7 and y > 7.78 - max(0, 0.8-z) * 0.65:
             layer = "Cabelo"
         else:
             layer = "Pele"
@@ -307,8 +311,10 @@ def add_garment(folder, name, texture, mat):
     obj.parent = arm
     surface = materials[mat]
     image = bpy.data.images.load(str(directory / texture), check_existing=True)
-    if VARIANT in SUITS and name == "Botas":
+    if VARIANT in (*SUITS, *CAST) and name == "Botas":
         image.scale(512,512)
+    elif VARIANT in CAST and max(image.size) > 1024:
+        image.scale(1024,1024)
     image.pack()
     nodes = surface.node_tree.nodes
     tex = nodes.new("ShaderNodeTexImage")
@@ -339,7 +345,7 @@ def add_garment(folder, name, texture, mat):
     mod = obj.modifiers.new("Deformacao", "ARMATURE")
     mod.object = arm
 
-if VARIANT in ("protagonista", *SUITS):
+if VARIANT in ("protagonista", *SUITS, *CAST):
     materials["Pelos"] = material("Pelos", (.04,.03,.02), .7)
     add_garment("sobrancelha","Sobrancelha","eyebrow001.png","Pelos")
     add_garment("olhos","Olho","Castanho.png","Olhos")
@@ -347,11 +353,11 @@ if VARIANT in ("protagonista", *SUITS):
     if VARIANT == "protagonista":
         add_garment("rabo", "Rabo", "Fios.png", "Fios")
     else:
-        add_garment("short01" if VARIANT == "brute" else "short04", "Curto", "Fios.png", "Fios")
+        add_garment("short01" if VARIANT in ("brute","parceiro") else "short04", "Curto", "Fios.png", "Fios")
 if VARIANT in SUITS:
     add_garment(SUITS[VARIANT], "Traje", "tecido.jpg", "Jaqueta")
 else:
-    shirt = {"protagonista": "Polo_Patrulha.png", "sobrevivente": "Polo_Sobrevivente.png", "infectado": "Polo_Infectado.png"}[VARIANT]
+    shirt = {"paciente":"Polo_Sobrevivente.png", "parceiro":"Polo_Patrulha.png", "protagonista": "Polo_Patrulha.png", "sobrevivente": "Polo_Sobrevivente.png", "infectado": "Polo_Infectado.png"}[VARIANT]
     add_garment("polo", "Camisa", shirt, "Jaqueta")
     add_garment("calca", "Calca", "Pants_wool.png", "Calca")
 add_garment("botas", "Botas", "BootsAnkleM.png", "Botas")
@@ -377,7 +383,7 @@ iris = material("Iris castanho", (0.055, 0.036, 0.019), 0.32)
 pupil = material("Pupila", (0.008, 0.006, 0.004), 0.22)
 for sign in (-1, 1):
     eye = convert(Vector((sign * .3077, 7.284, 1.390)))
-    if VARIANT not in ("protagonista", *SUITS):
+    if VARIANT not in ("protagonista", *SUITS, *CAST):
         head_detail("Iris", eye, (.0067, .0025, .0067), iris)
         head_detail("Pupila", eye + Vector((0, -.002, 0)), (.003, .0015, .003), pupil)
 for key, scale, strength in (("Pele", 170, .12), ("Cabelo", 190, .35)):
@@ -552,6 +558,8 @@ def patrol_kit():
             v.co.x -= math.copysign(.032*bend,x)
             v.co.z += .012*bend
 
+    if VARIANT == "parceiro":
+        return
     # Flexão no espaço da mão para não alterar o rig nem as outras animações.
     body = bpy.data.objects["Pele"]
     body.shape_key_add(name="Basis")
@@ -580,9 +588,9 @@ def patrol_kit():
                 z -= .046*strength
             grip.data[vertex.index].co = rest + rotation.inverted() @ Vector((x,y,z))
 
-if VARIANT == "protagonista":
+if VARIANT in ("protagonista","parceiro"):
     patrol_kit()
-elif VARIANT not in SUITS:
+elif VARIANT not in (*SUITS, *CAST):
     pack_piece("Mochila", (0, .205, 1.27), (.34, .19, .44), .065)
     pack_piece("Bolso externo", (0, .315, 1.19), (.27, .08, .21), .035)
     pack_piece("Tampa", (0, .23, 1.48), (.33, .18, .085), .035)
@@ -609,6 +617,8 @@ def rotate_world(name, axis, angle, frame):
 for clip, length in (("idle", 48), ("walk", 24), ("run", 16),
                      ("crouch_walk", 32), ("strafe", 24), ("crouch_idle", 48),
                      ("infected_idle", 48), ("infected_walk", 28), ("infected_run", 18), ("seated", 48)):
+    if VARIANT in CAST and clip not in CAST[VARIANT]:
+        continue
     if VARIANT in SUITS and not (clip.startswith("infected") or clip == "death"):
         continue
     action = bpy.data.actions.new(clip)
@@ -625,6 +635,12 @@ for clip, length in (("idle", 48), ("walk", 24), ("run", 16),
             lean = .41 if VARIANT == "stalker" else .14
             rotate_world("spine01", (1,0,0), lean + .04*math.sin(t), frame+1)
             rotate_world("head", (0,0,1), (.14 if VARIANT == "stalker" else -.08)*math.cos(t), frame+1)
+        if VARIANT == "paciente":
+            rotate_world("spine01", (1,0,0), .21 + .031*math.sin(t), frame+1)
+            rotate_world("head", (1,0,.35), .19 + .066*math.cos(t), frame+1)
+        elif VARIANT == "parceiro" and clip == "idle":
+            rotate_world("head", (0,0,1), .19*math.sin(t), frame+1)
+            rotate_world("spine01", (1,0,0), .045 + .015*math.cos(t), frame+1)
         if crouch:
             root = arm.pose.bones["root"]
             basis = arm_data.bones["root"].matrix_local.to_3x3()
@@ -647,6 +663,20 @@ for clip, length in (("idle", 48), ("walk", 24), ("run", 16),
                 pb.rotation_quaternion = basis.inverted() @ q @ basis
                 pb.keyframe_insert(data_path="rotation_quaternion", frame=frame+1)
             rotate_world("lowerarm01"+side, (1, 0, 0), -0.16 + phase * 0.20, frame+1)
+            if VARIANT == "paciente":
+                # Cotovelos próximos ao tronco, mãos convergindo para as coxas.
+                parent = Quaternion((1,0,0), .21 + .031*math.sin(t))
+                for part,target in zip(("upperarm01","lowerarm01","wrist"),
+                                       ((.043*sign,-.066,-.235),(-.054*sign,-.208,-.12),
+                                        (-.073*sign,-.205,-.057))):
+                    b = arm_data.bones[part+side]
+                    local = b.matrix_local.to_quaternion()
+                    world = (b.tail_local-b.head_local).rotation_difference(Vector(target))
+                    pose = arm.pose.bones[part+side]
+                    pose.rotation_mode = "QUATERNION"
+                    pose.rotation_quaternion = local.inverted() @ parent.inverted() @ world @ local
+                    pose.keyframe_insert(data_path="rotation_quaternion", frame=frame+1)
+                    parent = world
             rotate_world("upperleg01"+side, (1, 0, 0),
                          (-1.50 if clip == "seated" else phase + (-0.65 if crouch else 0)), frame+1)
             rotate_world("lowerleg01"+side, (1, 0, 0),
@@ -670,6 +700,8 @@ for clip, poses in {
     "infected_hit": [(0, 0, 0), (3, -.8, .3), (8, -.45, -.2), (15, 0, 0)],
     "death": [(0, 0, 0), (8, -.25, .1), (22, -.65, .15), (30, -.65, .15)],
 }.items():
+    if VARIANT in CAST and clip not in CAST[VARIANT]:
+        continue
     if VARIANT in SUITS and not (clip.startswith("infected") or clip == "death"):
         continue
     action = bpy.data.actions.new(clip)

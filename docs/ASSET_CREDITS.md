@@ -98,3 +98,6 @@ Gavetas, etiquetas, ferragens e modelos digitais de coleta são composições or
 
 ### Vestuário dos infectados
 Do mesmo [pacote oficial MakeHuman](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) já registrado acima. Conferidos os cabeçalhos CC0 de male_casualsuit03, male_casualsuit05, short01 e short04, Data Collection AB, Joel Palmius e Jonas Hauquier. Malhas e mapas de pesos em tools/personagem/fonte/vestuario, tecido a 1024 e cabelo a 512. Adaptação de proporções, postura e movimento no gerador Blender existente, DEADCASE_VARIANT=stalker ou brute.
+
+### Parceiro e paciente
+Variantes originais do gerador com as fontes MakeHuman, short01, short04, olhos, sobrancelhas, polo, calça, botas e materiais de patrulha creditados acima. Animações próprias de caminhada e repouso na chegada e postura sentada do paciente.

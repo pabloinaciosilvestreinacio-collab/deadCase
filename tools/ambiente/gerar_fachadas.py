@@ -75,6 +75,9 @@ def interiors():
         roundwood("metal",(x-1.3,2.77,z-.96),(x+1.3,2.77,z-.96),.032)
         for i in range(26):
             px=x-1.27+.1*i
+            if x == 17:
+                # Abrir ao centro para liberar os joelhos e o acesso ao paciente.
+                px = x + (-1 if i < 13 else 1) * (.83 + .036 * abs(i - 12.5))
             pz=z-.96+.055*(-1)**i
             box("tecido",(px,1.64,pz),(.115,2.08+.025*math.sin(i),.088))
             if i%3==0:
