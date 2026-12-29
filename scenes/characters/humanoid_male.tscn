@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/character_model.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/characters/base/Superhero_Male_FullBody.gltf" id="2_body"]
+
+[node name="HumanoidMale" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Body" parent="." instance=ExtResource("2_body")]
+
+[node name="HandR" type="BoneAttachment3D" parent="Body/Armature/Skeleton3D"]
+bone_name = "hand_r"
+
+[editable path="Body"]
