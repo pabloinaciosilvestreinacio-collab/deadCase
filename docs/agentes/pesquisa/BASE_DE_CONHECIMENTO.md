@@ -46,4 +46,8 @@ Antes de substituir protagonistas/infectados: abrir referência geométrica, con
 
 ## Campanha e continuidade narrativa (28/12, 22h34)
 
-[Proposta de campanha narrativa V2](../../em-desenvolvimento/2026-12-28-campanha-narrativa-v2.md): leitura obrigatória para consultas sobre roteiro completo; cruzamento da história original com D-01–D-06, correção da janela de cinco horas, sete capítulos e três hubs, duração de design 6–7h, casos A–O, estado dos personagens e quatro finais modulares, referências primárias e verificações. Proposta para Pablo e coautora, **não novo cânone ou expansão autorizada da frente**. A implementação da Cabana 07 permanece no passo atual A/B e P0–P7. A identidade V-07 continua não confirmada, não identificar Sam como V-07.
+[Proposta de campanha narrativa V2](../../em-desenvolvimento/2026-12-28-campanha-narrativa-v2.md): leitura obrigatória para consultas sobre roteiro completo; cruzamento da história original com D-01–D-06, correção da janela de cinco horas, sete capítulos e três hubs, duração de design 6–7h, casos A–O, estado dos personagens e quatro finais modulares, referências primárias e verificações. Proposta para a autora da história e Pablo Inácio (coautor), **não novo cânone ou expansão autorizada da frente**. A implementação da Cabana 07 permanece no passo atual A/B e P0–P7. A identidade V-07 continua não confirmada, não identificar Sam como V-07.
+
+## Expansão narrativa V3 (28/12, 22h52)
+
+[História expandida V3](../../em-desenvolvimento/2026-12-28-historia-expandida-v3.md) aprofunda prólogo de Amy, arcos de Sam/July/Yuna/enfermeira, investigação, caso antigo opcional, conflito AMSC e desfechos. A autora original mantém autoridade criativa; Pablo é coautor. Alvo sugerido 7–8h principal e 9–10h explorador, não verificado; manter V2 e suas fontes como base de continuidade. Proposta editorial para revisão humana, não iniciar expansão de fases ou mudar os documentos canônicos por conta própria.

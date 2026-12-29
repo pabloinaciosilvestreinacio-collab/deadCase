@@ -1,8 +1,8 @@
 # DEAD CASE — Campanha: bíblia narrativa proposta V2
 
-**Revisão:** 28/12/2026, Fortaleza • **Estado:** proposta de narrativa e level design para Pablo e a coautora. Não é canon novo aprovado, nem ordem de produzir outras fases antes da vertical slice.  
+**Revisão:** 28/12/2026, Fortaleza • **Estado:** proposta de narrativa e level design para a autora original da história e Pablo Inácio, coautor. Não é canon novo aprovado, nem ordem de produzir outras fases antes da vertical slice.  
 **Premissa preservada:** Canadá, 2003; survival horror TPS semiaberto, single-player, investigação, terror forte, combate moderado, 16+, protagonista policial personalizável com parceiro/parceira, Amy semi-protagonista, AMSC, Albert foragido, Sam infectada, escolhas reais, finais e segredos.  
-**Fontes internas:** história original fornecida por Pablo e coautora (conversa de planejamento), [Bíblia narrativa](../narrativa/BIBLIA_NARRATIVA.md), [continuidade](../narrativa/CONTINUIDADE_E_LACUNAS.md), [mapa de pistas](../narrativa/MAPA_DE_PISTAS.md), [prancha](../referencias/biblia-de-referencias-preview.jpg) consultada nesta revisão, AGENTS e handoff pesquisa. Documentos D-01–D-06 conferidos no [checkpoint c920302](https://github.com/pabloinaciosilvestreinacio-collab/deadCase/blob/c920302cd01dcd68c9c8cdabd8b77cec90a0a0bb/scenes/world/Cabana07.tscn). Base main b329000.
+**Fontes internas:** história original da autora, fornecida por Pablo Inácio (coautor) (conversa de planejamento), [Bíblia narrativa](../narrativa/BIBLIA_NARRATIVA.md), [continuidade](../narrativa/CONTINUIDADE_E_LACUNAS.md), [mapa de pistas](../narrativa/MAPA_DE_PISTAS.md), [prancha](../referencias/biblia-de-referencias-preview.jpg) consultada nesta revisão, AGENTS e handoff pesquisa. Documentos D-01–D-06 conferidos no [checkpoint c920302](https://github.com/pabloinaciosilvestreinacio-collab/deadCase/blob/c920302cd01dcd68c9c8cdabd8b77cec90a0a0bb/scenes/world/Cabana07.tscn). Base main b329000.
 
 ## 1. Identidade dramática, promessa e escopo
 
@@ -145,14 +145,14 @@ Implementar um mesmo clímax, quatro envelopes de conclusão, epílogo modular (
 | Amy e ocultismo | Personalidade e observações, não origem sobrenatural. Sem força ou imunidade por albinismo. |
 | Autor do corte / ligação policial | D06 não identifica o autor, D04 não comprova execução. Revelação posterior com evidência dupla, possível conexão anterior opcional. |
 | Cabana piloto versus capítulo | O piloto é fase independente/testável. Reaproveitar mapa e sistemas depois; relatório de extração é conclusivo no piloto, checkpoint/ponte na campanha, nunca apagar trabalho existente. |
-| Província, nome da policial, parceiro, enfermeira, identidade V07 | Sugestão Colúmbia Britânica rural fictícia (RCMP plausível); escolha da coautora necessária para fixar nomes e biografias. Localização não oficializada. |
+| Província, nome da policial, parceiro, enfermeira, identidade V07 | Sugestão Colúmbia Britânica rural fictícia (RCMP plausível); escolha da autora necessária para fixar nomes e biografias. Localização não oficializada. |
 | Motivo preciso do Albert | Proposta: transformar promessa de cura em vantagem comercial e legado científico, sem vilão onipotente; definir com autora e evitar monólogo expositivo. |
 | Propagação externa | Mostrar consequências ficcionais no epílogo, não ampliar produção para cidade aberta ou descrever processos biológicos reais. |
 
 ## 9. Produção e critérios de revisão
 
 1. Terminar Cabana 07 como fase de teste independente, seguindo P0–P7, A/B e remodelagem. Não criar mapa de campanha agora. Não reescrever os documentos já testados sem revisão de cânone e regressões.
-2. Com aprovação da coautora/Pablo, consolidar cronologia, biografias, regras, destinos possíveis e matriz de pistas nos documentos canônicos. Fixar nomes/província e a conexão opcional.
+2. Com aprovação da autora e do coautor Pablo, consolidar cronologia, biografias, regras, destinos possíveis e matriz de pistas nos documentos canônicos. Fixar nomes/província e a conexão opcional.
 3. Greybox capítulos 0/2 com a mesma cena reutilizada/kit; playtest cego de duração, orientação e investigação; só então abrir os demais hubs.
 4. Vertical slice de representação da campanha: transição Amy → polícia, caso da Cabana, escolha, objetivo seguinte; testar saves entre sessões e mudança de personagens. Implementar sistema genérico de estado/episódios, sem inventar segunda arquitetura.
 5. Conteúdo: por capítulo, ficha de pergunta central, duas provas independentes, recompensa narrativa e gesto, cena de tensão e respiro, recurso e rota alternativa; comprovar 720p, controle e sem assistência dita na cara. Validar 5–8 jogadores novos por rodada (se possível), compreensão, tempo por setor, decisões reais, percentual de rotas travadas, 100% progresso pelos necessários. Marcar hipóteses.
@@ -173,4 +173,6 @@ Implementar um mesmo clímax, quatro envelopes de conclusão, epílogo modular (
 - [Health Canada — revisão do sistema de ensaios clínicos](https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/consultation/review-regulatory-framework-clinical-trials.html) confirma regras federais vigentes desde 1º/09/2001; [regulamento de 2001](https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/good-clinical-practices/regulations/amending-food-drug-regulations-1024-clinical-trials.html). Narrativa deve representar abuso como crime, não medicina legítima.
 - [RCMP — policiamento por contrato](https://rcmp.ca/en/contract-policing/about) e [RCMP BC](https://rcmp.ca/en/bc/corporate-information/about-bcrcmp): justificam escolha ficcional de região rural da Colúmbia Britânica, verificar detalhes de uniforme/viatura de 2003 separadamente; não afirmar um destacamento real.
 
-**Resultado:** proposta de roteiro, cronologia, fases, investigações, quatro finais, lacunas e orçamento de duração. Não é história final assinada pela coautora, playtest ou build. Preserve os fatos originais e registre decisões de aprovação antes de promover a versão.
+**Resultado:** proposta de roteiro, cronologia, fases, investigações, quatro finais, lacunas e orçamento de duração. Não é história final assinada pela autora, playtest ou build. Preserve os fatos originais e registre decisões de aprovação antes de promover a versão.
+
+**Nota de autoria (28/12, 22h52):** Pablo esclareceu: ela é a autora original da história; ele é o coautor. [Expansão V3](2026-12-28-historia-expandida-v3.md) é uma proposta para revisão dos dois, não cânone novo, nem mudança automática de escopo. O V2 preserva a pesquisa, matriz e cronologia; a V3 amplia a prosa e propõe duração 7–8h.
