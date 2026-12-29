@@ -1,0 +1,162 @@
+{
+  "versao": "1.0",
+  "projeto": "DEAD CASE - Cabana 07",
+  "instrucao": "Copiar por asset ou setor, não alterar original. Estados: 0 reprova, 1 parcial, 2 atende com prova, NE não avaliado, NA não aplicável justificadamente. Não aprovar se houver gate crítico diferente de 2 ou aplicável 0/NE. Ver rubrica no controle_visual.md.",
+  "asset_ou_setor": "",
+  "prioridade": "",
+  "sha_base": "",
+  "sha_candidato": "",
+  "data": "",
+  "avaliador": "",
+  "ambiente": {
+    "godot": "4.8",
+    "renderer": "GL Compatibility",
+    "cpu": "",
+    "gpu": "",
+    "ram_gb": null,
+    "resolucao_interna": "",
+    "janela": "",
+    "preset": "",
+    "fov": "",
+    "camera_transform": "",
+    "estado_jogo": "",
+    "seed": null
+  },
+  "gates": [
+    {
+      "id": "H01",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "H02",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "H03",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "H04",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "H05",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "H06",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "H07",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E01",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E02",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E03",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E04",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E05",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E06",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E07",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E08",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E09",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    },
+    {
+      "id": "E10",
+      "estado": "NE",
+      "evidencia": [],
+      "observacao": "",
+      "acao": ""
+    }
+  ],
+  "provas": {
+    "antes": [],
+    "depois": [],
+    "video": [],
+    "logs": [],
+    "teste_humano": false,
+    "medicao": {
+      "mediana_ms": null,
+      "p95_ms": null,
+      "memoria_mb": null,
+      "draw_calls": null
+    }
+  },
+  "resultado": "pendente",
+  "proxima_acao": "",
+  "aceite_humano": "pendente"
+}

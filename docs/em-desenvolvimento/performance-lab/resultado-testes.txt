@@ -1,0 +1,13 @@
+Godot 4.8 stable / Compatibility headless, checkpoint c920302 (base e piloto isolado).
+1. integracao_cabana: 31 verificações, 0 falhas em ambos.
+2. percurso: 6 documentos, resgate true, extração true em ambos.
+3. percurso alternativo: 6 documentos, resgate false, extração true em ambos.
+4. trilhas: CAIS true em ambos.
+5. energia: reserva 0.74, rede 3.2 em ambos.
+Importação headless: base e piloto concluídos.
+Aviso não fatal ObjectDB: 2 instâncias no encerramento da integração piloto; reavaliar.
+Inventário: 3.224.290 -> 1.648.546 triângulos-base instanciados; 1.874 nós em ambos.
+Guard --mode=view com headless: exit 2, recusou produzir FPS.
+Script resumo: inventários reais verificados; fixture sintética 30 FPS, p95=70ms, um hitch, primitivos=null: PASS.
+Render isolado Blender: inspeção comparativa visual semelhante; ainda requer aprovação TPS.
+Sem display gráfico disponível; sem medição nova de FPS, draw calls, VRAM ou desempenho no PC de Pablo.

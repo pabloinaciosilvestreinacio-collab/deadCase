@@ -17,6 +17,15 @@ Este arquivo é a porta de entrada e a fonte única de verdade para qualquer age
 - Ao registrar uma entrega, indique no histórico/handoff que a bíblia foi consultada e qual bloco foi conferido (iconografia/UI, mood cores, geometria, ambiência ou época 2003).
 - Não edite nem substitua os arquivos de `docs/referencias/` por conta própria: mudanças na bíblia passam pela `coordenacao` e pelo humano.
 
+## Prioridades e tomada de decisão (leitura obrigatória)
+ 
+- **Todos os agentes, inclusive orquestradores e subagentes, devem ler o [plano de prioridades P0–P7 da Operação Cabana 07](docs/planos/em-execucao/2026-12-28-cabana07-prioridades.md) antes de decidir, planejar, executar ou revisar uma tarefa.** O orquestrador inclui o link e a prioridade aplicável em cada delegação. Consulte também a [matriz de rastreabilidade](docs/MATRIZ_RASTREABILIDADE.md), `docs/BUGS.md`, o handoff e a direção de produção (`docs/PRODUCAO_07.md`, quando presente na branch).
+- Se estiver em uma frente que ainda não recebeu o plano, consulte a versão publicada em `origin/main` ou no GitHub, sem sobrescrever alterações locais. Incorpore a documentação quando for seguro, sem reset, rebase ou push forçado. Não abra outra frente de planejamento para isso.
+- **Consulta obrigatória ao agente de pesquisa:** leia [handoff](docs/agentes/pesquisa/HANDOFF.md), [memórias](docs/agentes/pesquisa/MEMORIAS.md), [base de conhecimento](docs/agentes/pesquisa/BASE_DE_CONHECIMENTO.md) e o [guia pesquisado integral](docs/em-desenvolvimento/2026-12-28-guia-avanco-cabana07.md) ao iniciar a produção; releia os trechos pertinentes antes de cada decisão relevante. Quando suportado, delegue consultas de design, arte, assets/animações, engenharia, UX, áudio e QA ao perfil Codex `dead_case_research` ([configuração](.codex/agents/dead-case-research.toml)); se indisponível, assuma esse perfil de leitura diretamente. Registre parecer/evidência e decisão no handoff; o agente é consultor, não bloqueia o ciclo nem cria uma nova frente de produção. Não invoque outro agente para cada alteração trivial.
+- **Campanha narrativa futura ADORMECIDA (decisão humana em 28/12/2026, 23h25):** V2, V3, tratamento V4 e pipeline narrativo de estúdio ficam preservados em `docs/em-desenvolvimento/` como pesquisa arquivada para depois. Não aprofundá-los, implementá-los ou incorporar suas propostas ao cânone, nem exigir a consulta nesta fase, até pedido explícito de reativação. A Cabana 07, cânone confirmado e P0–P7 continuam normalmente, inclusive investigações, puzzles, documentos e UI já aprovados. O consultor de pesquisa permanece ativo para as prioridades atuais.
+- Use as skills de game design, level/arte, engenharia Godot, pipeline de assets, UX e QA/produção conforme a tarefa. Se alguma não estiver instalada, aplique os critérios equivalentes do plano. Respeite o pedido explícito mais recente do humano, a Bíblia visual, o cânone e as dependências; corrija desvios reversíveis com testes, preservando as outras frentes.
+- Cada decisão e entrega informa evidência, lacuna, prioridade, próxima ação e critério reproduzível no handoff/matriz. Não confunda teste automatizado, percurso humano, qualidade artística e desempenho no hardware real. **Não encerre a produção apenas porque um plano foi escrito ou testes automatizados passaram.** Registre progresso e siga para a próxima implementação elegível até cumprir o objetivo ou haver bloqueio real.
+ 
 ## Hierarquia
 
 1. **Orquestrador** — o agente principal da sessão no harness. Entende o objetivo, consulta os planos, delega, integra o resultado, mantém a memória em dia e responde pelos commits. Se tiver um papel permanente (não apenas a sessão atual), também tem pasta própria.
@@ -114,7 +123,7 @@ docs(agentes): registrar handoff inicial do agente de gameplay
 **Ao começar**
 
 1. Leia este arquivo inteiro e, em seguida, [`docs/BIBLIA_REFERENCIAS.md`](docs/BIBLIA_REFERENCIAS.md); abra a prancha original ou o preview de `docs/referencias/` antes de agir. Se você for subagente, o orquestrador garante que esse material está no seu briefing.
-2. Leia o índice em `docs/agentes/README.md` e, se for um agente de longo prazo, seu `HANDOFF.md`, `MEMORIAS.md` e as últimas entradas do `HISTORICO.md`.
+2. Leia o [plano P0–P7](docs/planos/em-execucao/2026-12-28-cabana07-prioridades.md), a matriz, os bugs, os planos ativos e o handoff para definir a próxima ação. Leia o índice em `docs/agentes/README.md` e, se for um agente de longo prazo, seu `HANDOFF.md`, `MEMORIAS.md` e as últimas entradas do `HISTORICO.md`.
 3. Verifique o estado do Git (`git status`, branch/worktree atual) e os planos ativos em `docs/planos/em-execucao/`.
 4. Se o trabalho nasceu agora, crie o plano a partir do modelo em `docs/em-desenvolvimento/` e promova-o para `em-execucao/` quando estiver aprovado.
 

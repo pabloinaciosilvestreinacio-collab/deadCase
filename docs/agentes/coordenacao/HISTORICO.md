@@ -68,3 +68,14 @@
 - Auditadas e integradas as branches de rigging, bugs e coordenação. O [relatório](../../RELATORIO_INTEGRACAO.md) registra mudanças e limites.
 - Acrescentados ruído por passos, distração pelo rádio e sequência do gerador. A decisão do sobrevivente agora é protegida contra repetição.
 - Godot 4.8 gráfico concluiu 31 verificações automatizadas. O controle de janela ficou indisponível e o percurso manual permanece pendente.
+
+## 2026-12-28 — Prioridades Cabana 07 como leitura obrigatória
+
+- Bíblia e preview consultados nos quatro blocos (iconografia/UI, mood cores, geometria, ambiência e época 2003). Revisão independente das seis disciplinas de game dev confirmou lacuna de P0–P7 em AGENTS.md.
+- Versionado o [plano P0–P7](../../planos/em-execucao/2026-12-28-cabana07-prioridades.md) e vinculado ao AGENTS.md e índices. Inclui rejeição dos modelos, gerador/extração, investigações, critérios de decisão e aceite. Apenas documentação, sem alterar cenário, código ou branch de produção.
+- Próximo passo: a frente de produção lê/incorpora esta documentação com segurança ao retomar, preservando seu checkpoint e os testes.
+
+## 2026-12-28 — Agente de pesquisa permanente
+
+- Bíblia revisada no texto e preview (geometria, ambiência, paleta, iconografia e época 2003). Criado o papel [pesquisa](../pesquisa/HANDOFF.md) a pedido do humano, com perfil Codex, memória, histórico, índice de pesquisa e ligação obrigatória ao guia integral no AGENTS.md.
+- Consultor em leitura e recomendação; sem alterações ao jogo ou à frente cloud. Próximo passo: consultar na retomada e incorporar documentação sem descartar o checkpoint.

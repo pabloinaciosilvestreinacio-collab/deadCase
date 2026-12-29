@@ -1,0 +1,67 @@
+[
+  {
+    "asset": "metal_office_desk",
+    "source": 6898,
+    "candidate": null,
+    "meshes": [
+      "metal_office_desk_drawer_06",
+      "metal_office_desk_tray_01",
+      "metal_office_desk",
+      "metal_office_desk_drawer_04",
+      "metal_office_desk_drawer_03",
+      "metal_office_desk_drawer_05",
+      "metal_office_desk_drawer_02",
+      "metal_office_desk_drawer_01",
+      "metal_office_desk_tray_02"
+    ]
+  },
+  {
+    "asset": "old_bed_frame",
+    "source": 49990,
+    "candidate": 11999,
+    "meshes": [
+      "old_bed_frame"
+    ]
+  },
+  {
+    "asset": "painted_wooden_cabinet",
+    "source": 2227,
+    "candidate": null,
+    "meshes": [
+      "painted_wooden_cabinet",
+      "painted_wooden_cabinet_door_02",
+      "painted_wooden_cabinet_door_01",
+      "painted_wooden_cabinet_drawer_02",
+      "painted_wooden_cabinet_drawer_01"
+    ]
+  },
+  {
+    "asset": "vintage_radio_transceiver",
+    "source": 42350,
+    "candidate": 9987,
+    "meshes": [
+      "vintage_radio_transceiver",
+      "vintage_radio_transceiver_dial",
+      "vintage_radio_transceiver_cable",
+      "vintage_radio_transceiver_antenna",
+      "vintage_radio_transceiver_antenna_plug_a",
+      "vintage_radio_transceiver_antenna_plug_b",
+      "vintage_radio_transceiver_microphone",
+      "vintage_radio_transceiver_microphone_plug",
+      "vintage_radio_transceiver_morse_key_arm",
+      "vintage_radio_transceiver_morse_key_base",
+      "vintage_radio_transceiver_morse_key_plug",
+      "vintage_radio_transceiver_speaker",
+      "vintage_radio_transceiver_speaker_plug",
+      "vintage_radio_transceiver_cables"
+    ]
+  },
+  {
+    "asset": "wheelchair_01",
+    "source": 40252,
+    "candidate": 14000,
+    "meshes": [
+      "wheelchair_01"
+    ]
+  }
+]

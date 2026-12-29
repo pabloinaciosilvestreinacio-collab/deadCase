@@ -1,0 +1,36 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ASSET res://models/Business_Female_01.glb 8966 tri 80 bones 0 clips / 0 changing / [1.21731722354889, 1.74035930633545, 0.30503472685814] pass=true
+ASSET res://models/Infectado_Civil.glb 7312 tri 80 bones 5 clips / 5 changing / [1.348228931427, 1.8227447271347, 0.3395032286644] pass=true
+ASSET res://models/Infectado_Medico.glb 7581 tri 80 bones 5 clips / 5 changing / [1.34822869300842, 1.80645275115967, 0.37378650903702] pass=true
+ASSET res://models/Infectado_Policial.glb 9787 tri 80 bones 5 clips / 5 changing / [1.35236191749573, 1.84326994419098, 0.38505095243454] pass=true
+ASSET res://models/Male_Adult_02.glb 7312 tri 80 bones 0 clips / 0 changing / [1.3482278585434, 1.82274520397186, 0.33950316905975] pass=true
+ASSET res://models/Medical_Male_01.glb 7581 tri 80 bones 0 clips / 0 changing / [1.34822809696198, 1.80645287036896, 0.3737864792347] pass=true
+ASSET res://models/Police_Female_01.glb 9583 tri 80 bones 0 clips / 0 changing / [1.35625755786896, 1.85319530963898, 0.46599102020264] pass=true
+ASSET res://models/Police_Male_02.glb 9787 tri 80 bones 0 clips / 0 changing / [1.35236203670502, 1.84326994419098, 0.38505098223686] pass=true
+ASSET res://models/Security_Female_01.glb 8426 tri 80 bones 0 clips / 0 changing / [1.21731734275818, 1.73881030082703, 0.33856031298637] pass=true
+ASSET res://models/props/metal_office_desk/metal_office_desk_1k.gltf 6898 tri 0 bones 0 clips / 0 changing / [2.00000047683716, 0.78750002384186, 0.94721353054047] pass=true
+ASSET res://models/props/old_bed_frame/old_bed_frame_1k.gltf 49990 tri 0 bones 0 clips / 0 changing / [0.90465784072876, 1.20148384571075, 2.0017261505127] pass=true
+ASSET res://models/props/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf 2227 tri 0 bones 0 clips / 0 changing / [1.19467449188232, 1.18186974525452, 0.61663562059402] pass=true
+ASSET res://models/props/pilots/old_bed_frame-pilot.glb 11999 tri 0 bones 0 clips / 0 changing / [0.90465748310089, 1.20155620574951, 2.00185084342957] pass=true
+ASSET res://models/props/pilots/vintage_radio_transceiver-pilot.glb 9987 tri 0 bones 0 clips / 0 changing / [0.61817961931229, 0.43439275026321, 0.41791325807571] pass=true
+ASSET res://models/props/pilots/wheelchair_01-pilot.glb 14000 tri 0 bones 0 clips / 0 changing / [0.82405185699463, 1.10336589813232, 1.09091830253601] pass=true
+ASSET res://models/props/vintage_radio_transceiver/vintage_radio_transceiver_1k.gltf 42350 tri 0 bones 0 clips / 0 changing / [0.61818033456802, 0.43439278006554, 0.41787406802177] pass=true
+ASSET res://models/props/wheelchair_01/wheelchair_01_1k.gltf 40252 tri 0 bones 0 clips / 0 changing / [0.8240909576416, 1.10350155830383, 1.09086692333221] pass=true
+ASSET res://models/zombie_bathrobe.glb 18917 tri 52 bones 5 clips / 5 changing / [1.32178783416748, 1.30000007152557, 0.47892171144485] pass=true
+ASSET res://models/zombie_bloater.glb 9483 tri 52 bones 5 clips / 5 changing / [1.74882984161377, 1.75, 0.92413753271103] pass=true
+ASSET res://models/zombie_brute.glb 10477 tri 52 bones 5 clips / 5 changing / [2.00789642333984, 1.94999992847443, 0.92718088626862] pass=true
+ASSET res://models/zombie_butcher.glb 9586 tri 52 bones 5 clips / 5 changing / [1.8802672624588, 1.85000002384186, 0.9906153678894] pass=true
+ASSET res://models/zombie_chef.glb 7584 tri 52 bones 5 clips / 5 changing / [1.87440419197083, 1.85000002384186, 0.54464852809906] pass=true
+ASSET res://models/zombie_cop.glb 11437 tri 52 bones 5 clips / 5 changing / [1.87861895561218, 1.79999995231628, 0.50488841533661] pass=true
+ASSET res://models/zombie_green_sweater.glb 10496 tri 52 bones 5 clips / 5 changing / [1.73969650268555, 1.72000002861023, 0.47720062732697] pass=true
+ASSET res://models/zombie_grocer.glb 15317 tri 52 bones 5 clips / 5 changing / [1.99486100673676, 1.85000002384186, 0.55085468292236] pass=true
+ASSET res://models/zombie_office_clerk.glb 13033 tri 52 bones 5 clips / 5 changing / [1.80595111846924, 1.75, 0.5184953212738] pass=true
+ASSET res://models/zombie_overalls.glb 7809 tri 52 bones 5 clips / 5 changing / [1.37012386322021, 1.25, 0.43349888920784] pass=true
+ASSET res://models/zombie_ragged.glb 11176 tri 52 bones 5 clips / 5 changing / [1.7180951833725, 1.70000004768372, 0.62464785575867] pass=true
+ASSET res://models/zombie_red_dress.glb 9650 tri 52 bones 5 clips / 5 changing / [1.80799126625061, 1.64999997615814, 0.45024061203003] pass=true
+ASSET res://models/zombie_red_hoodie.glb 12888 tri 52 bones 5 clips / 5 changing / [1.31732654571533, 1.29999995231628, 0.41655766963959] pass=true
+ASSET res://models/zombie_rotten_suit.glb 7310 tri 52 bones 5 clips / 5 changing / [1.77949237823486, 1.75, 0.42834937572479] pass=true
+ASSET res://models/zombie_runner.glb 8126 tri 52 bones 5 clips / 5 changing / [1.98354959487915, 1.79999995231628, 0.59292256832123] pass=true
+ASSET res://models/zombie_yellow_hoodie.glb 19839 tri 52 bones 5 clips / 5 changing / [1.64756798744202, 1.64999997615814, 0.37798064947128] pass=true
+LAB V2 RESULTADO 33/33

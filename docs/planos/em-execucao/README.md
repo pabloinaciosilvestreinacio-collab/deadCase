@@ -17,5 +17,6 @@ Planos aprovados e em andamento agora. Um arquivo por plano, seguindo [`../_mode
 | [`2026-12-27-interfaces-jogador.md`](2026-12-27-interfaces-jogador.md) | `interfaces-jogador` | Inventário, diário de evidências, leitor de documentos e itens |
 | [`2026-12-27-correcao-bugs.md`](2026-12-27-correcao-bugs.md) | `correcao-bugs` | Backlog [`docs/BUGS.md`](../../BUGS.md), correção de bugs/erros e regressões |
 | [`2026-12-27-assets-procedurais.md`](2026-12-27-assets-procedurais.md) | `assets-procedurais` | Catálogo e entrega em lotes dos assets do Asset Forge |
+| [`2026-12-28-cabana07-prioridades.md`](2026-12-28-cabana07-prioridades.md) | `coordenacao` | Prioridades P0–P7 e critérios obrigatórios de decisão e aceite para Operação Cabana 07 |
 
 Branches, worktrees e status de cada agente ficam no índice [`docs/agentes/README.md`](../../agentes/README.md).
