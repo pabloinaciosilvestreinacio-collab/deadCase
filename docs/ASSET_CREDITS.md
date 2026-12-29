@@ -123,3 +123,5 @@ Modelagem original desta frente em Blender 4.3.2. Os sete GLBs bagagem, cabana_e
 Complemento do piloto Rocketbox (MIT) com movimentos da mesma Universal Animation Library 1 Standard de Quaternius (CC0, licença em tools/personagem/fonte/ual). Retarget em tools/personagem/ual_rocketbox.py com sprint, agachamento parado, recarga, interação, coleta, impacto, ataques, esquiva e queda.
 
 Margem do lago derivada de rock_moss_set_01 do Poly Haven (CC0) já creditado acima. Redução de geometria em tools/ambiente/rochas_lago.py. Material, texturas e glTF original preservados.
+
+Ícones SVG originais para o menu de operação, atadura, munição e equipamento em assets/ui/icons. Desenhados por caminhos vetoriais sem biblioteca externa.

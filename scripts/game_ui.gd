@@ -670,7 +670,17 @@ func _build_ui() -> void:
 	start_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	start_view.texture = preload("res://assets/interface/janela.jpg")
 	root_control.add_child(start_view)
-	start_panel = _make_center_panel(Vector2(484, 620), Color(.021,.034,.04,.91),Color(.45,.38,.27,.46))
+	var shade := TextureRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	var wash := GradientTexture2D.new()
+	wash.gradient = Gradient.new()
+	wash.gradient.offsets = PackedFloat32Array([0,.34,.72,1])
+	wash.gradient.colors = PackedColorArray([Color("0b1318"),Color("0b1318ef"),Color("0b13182b"),Color("0b131800")])
+	shade.texture = wash
+	start_view.add_child(shade)
+	start_panel = _make_center_panel(Vector2(484,620),Color.TRANSPARENT,Color.TRANSPARENT)
 	root_control.add_child(start_panel)
 	start_panel.set_anchors_preset(Control.PRESET_CENTER_LEFT)
 	start_panel.offset_left = 58
@@ -680,11 +690,11 @@ func _build_ui() -> void:
 	var s_box := VBoxContainer.new()
 	s_box.add_theme_constant_override("separation", 11)
 	start_panel.add_child(s_box)
-	s_box.add_child(_label("P I N E W O O D     /     C A N A D Á     •     2 0 0 3", 13, Color("d9ab72")))
-	s_box.add_child(_label("DEAD CASE", 58, Color("f3ede0")))
-	s_box.add_child(_label("OPERAÇÃO CABANA 07", 19, Color("cedbd6")))
+	s_box.add_child(_label("PINEWOOD    /    CANADÁ     •     OUT  2003", 16, Color("91bdc4")))
+	s_box.add_child(_label("DEAD CASE", 64, Color("f0ede3")))
+	s_box.add_child(_label("OPERAÇÃO CABANA 07", 19, Color("d6a365")))
 	s_box.add_child(_divider())
-	start_body = _label("", 17, Color("dddcd4"))
+	start_body = _label("", 18, Color("f0ede3"))
 	start_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	start_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	s_box.add_child(start_body)
@@ -705,6 +715,11 @@ func _build_ui() -> void:
 	s_box.add_child(settings_slot)
 	menu_back = _styled_button("VOLTAR", 320)
 	menu_back.pressed.connect(_start_page.bind(0))
+	var marks := ["continuar","operacao","ajustes","creditos","sair","voltar"]
+	var actions := start_options.get_children()
+	actions.append(menu_back)
+	for i in actions.size():
+		_style_operation(actions[i],marks[i])
 	s_box.add_child(menu_back)
 	_start_page(0)
 	# --- MORTE ---
@@ -756,6 +771,26 @@ func _divider() -> ColorRect:
 	r.custom_minimum_size = Vector2(0, 1)
 	r.color = Color(0.55, 0.42, 0.28, 0.55)
 	return r
+
+func _style_operation(button: Button, mark: String) -> void:
+	button.icon = load("res://assets/ui/icons/"+mark+".svg")
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.add_theme_constant_override("h_separation",16)
+	button.add_theme_font_size_override("font_size",22)
+	button.add_theme_color_override("font_color",Color("f0ede3"))
+	button.add_theme_color_override("font_focus_color",Color("ffd292"))
+	button.add_theme_color_override("font_hover_color",Color("ffd292"))
+	for mode in ["normal","focus","hover","pressed"]:
+		var marked: bool = mode!="normal"
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("192529dc") if marked else Color.TRANSPARENT
+		style.border_width_left = 4
+		style.border_color = Color("d6a365") if marked else Color.TRANSPARENT
+		style.content_margin_left = 16
+		style.content_margin_top = 6
+		style.content_margin_bottom = 6
+		button.add_theme_stylebox_override(mode,style)
+
 
 func _styled_button(text_value: String, min_w: int = 160) -> Button:
 	var b := Button.new()
@@ -1026,7 +1061,7 @@ func _on_inventory_changed(items: Array) -> void:
 			var qty: int = int(entry.get("quantity", 1))
 			var col := _item_color(item_id)
 			btn.text = "\n\n%s%s" % [String(entry.get("name", "Item")).left(12), ("\nx%d" % qty if qty > 1 else "")]
-			var icon_name: String = {"medkit":"medico", "bandage":"medico", "fuse":"fusivel", "service_key":"chave"}.get(item_id, "item")
+			var icon_name: String = {"medkit":"medico", "bandage":"atadura", "key_07":"chave", "ammo_9mm":"municao", "pistol":"equipamento", "fuse":"fusivel", "service_key":"chave"}.get(item_id, "item")
 			var icon := TextureRect.new()
 			icon.texture = load("res://assets/ui/icons/%s.svg" % icon_name)
 			icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

@@ -52,3 +52,5 @@
 - Cloud. P1 avançou retarget e transições sem trocar a malha ativa. Bíblia conferida em postura e leitura TPS. Comparação em docs/evidencias/rocketbox/acoes.
 
 - Cloud. P7 reproduziu Lab04 e comparou a margem em Main. Bíblia conferida em ambiência e geometria. Provas em docs/evidencias/lago.
+
+- P6 cloud. Bíblia de iconografia e direção Arquivo Pinewood consultadas. Menu em gradiente, foco e nove ícones, teste em Main 720p em docs/evidencias/menu-v2.
